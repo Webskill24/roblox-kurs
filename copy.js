@@ -29,7 +29,18 @@
         btn.textContent = label; btn.classList.add("done");
         setTimeout(function () { btn.textContent = "Копіювати"; btn.classList.remove("done"); }, 1800);
       }
-      function fallback() { selectText(code); done("Виділено: Ctrl + C"); }
+      function fallback() {
+        // Older way: copy through a hidden text field; if even that is blocked, leave the code selected.
+        var ok = false;
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+        if (ok) { done("Скопійовано"); } else { selectText(code); done("Виділено: Ctrl + C"); }
+      }
       try {
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(function () { done("Скопійовано"); }, fallback);
