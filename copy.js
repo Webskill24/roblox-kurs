@@ -23,7 +23,7 @@
   }
   document.querySelectorAll(".copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var code = btn.parentElement.querySelector("code");
+      var code = btn.closest(".code").querySelector("code");
       var text = code.dataset.raw;
       function done(label) {
         btn.textContent = label; btn.classList.add("done");
