@@ -113,7 +113,7 @@ main.wrap { display: flex; flex-direction: column; gap: 22px; padding-block: 28p
 /* Картинки вписуються в один екран: не вищі за ~70% висоти вікна */
 .shot img { display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh; border-radius: 14px; background: var(--code-bg); }
 .pair .shot img { max-height: 58vh; }
-.code-side .pair .shot img { max-height: 34vh; }
+.code-side .pair .shot img { max-height: 30vh; }
 .shot figcaption { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
 .two.media-first { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
