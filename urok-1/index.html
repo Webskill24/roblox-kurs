@@ -19,17 +19,39 @@
     <ul class="meta">
       <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
     </ul>
-    <nav class="toc" aria-label="Зміст">
-      <a href="#teoriya">Теорія</a>
-      <a href="#praktyka">Практика</a>
-      <a href="#kod">Код для копіювання</a>
-      <a href="#pomylky">Помилки</a>
-      <a href="#bonus">Бонуси</a>
-    </nav>
   </div>
 </header>
 
-<main class="wrap">
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що таке Studio</a>
+  <a href="#pochatok">Як почати</a>
+  <a href="#interfeis">Інтерфейс</a>
+  <a href="#kamera">Камера</a>
+  <a href="#detali">Деталі</a>
+  <a href="#instrumenty">Інструменти</a>
+  <a href="#vlastyvosti">Властивості</a>
+  <a href="#anchored">Anchored</a>
+  <a href="#play">Play і Stop</a>
+  <a href="#skrypt">Що таке скрипт</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Безодня</a>
+  <a href="#krok-2">Крок 2 · Острів</a>
+  <a href="#krok-3">Крок 3 · Платформи</a>
+  <a href="#krok-4">Крок 4 · Скриня</a>
+  <a href="#krok-5">Крок 5 · Скрипт 1</a>
+  <a href="#krok-6">Крок 6 · Скрипт 2</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
 
 <section id="teoriya" class="block">
   <p class="eyebrow">Частина 1 · Теорія</p>
@@ -43,7 +65,7 @@
   </ul>
 </section>
 
-<section class="block">
+<section id="pochatok" class="block">
   <h3>Як почати роботу</h3>
   <ol class="steps">
     <li>Відкрий <b>Roblox Studio</b> (завантажити можна на create.roblox.com).</li>
@@ -54,9 +76,11 @@
   <p class="callout info"><b>Правило безпеки:</b> свій пароль від Roblox не кажи нікому — навіть друзям.</p>
 </section>
 
-<section class="block">
+<section id="interfeis" class="block">
   <h3>З чого складається Studio</h3>
+  <div class="two media-first">
   <figure class="shot"><img src="media/T1.png" alt="Вікно Roblox Studio: цифрами 1–6 позначено вкладки, Toolbox, Viewport, Explorer, Properties і Output" loading="lazy"></figure>
+  <div class="stack">
   <ol class="legend">
     <li><b>Вкладки</b> — кнопки інструментів</li>
     <li><b>Toolbox</b> — готові моделі</li>
@@ -66,9 +90,11 @@
     <li><b>Output</b> — повідомлення й помилки</li>
   </ol>
   <p class="note">Зникло вікно? Вкладка <b>View</b> → Explorer, Properties або Output.</p>
+  </div>
+  </div>
 </section>
 
-<section class="block">
+<section id="kamera" class="block">
   <h3>Як літати по світу</h3>
   <div class="two">
     <table class="keys">
@@ -83,13 +109,15 @@
   </div>
 </section>
 
-<section class="block">
+<section id="detali" class="block">
   <h3>Part — цеглинка, з якої будують усе</h3>
+  <div class="two">
   <p>Вкладка <b>Home</b> → кнопка <b>Part</b> → вибери форму: <b>Block</b> (блок), <b>Sphere</b> (куля), <b>Wedge</b> (клин), <b>Cylinder</b> (циліндр).</p>
   <figure class="shot"><img src="media/T3.png" alt="Відкрите меню кнопки Part: Block, Sphere, Wedge, Corner Wedge, Cylinder" loading="lazy"></figure>
+  </div>
 </section>
 
-<section class="block">
+<section id="instrumenty" class="block">
   <h3>Чотири головні інструменти</h3>
   <div class="two">
     <table class="keys">
@@ -105,7 +133,7 @@
   </div>
 </section>
 
-<section class="block">
+<section id="vlastyvosti" class="block">
   <h3>Властивості деталі (вікно Properties)</h3>
   <div class="two">
     <table class="props">
@@ -123,28 +151,37 @@
   <p class="note"><b>Стад (stud)</b> — одиниця довжини в Roblox. Персонаж має зріст приблизно 5 стадів.</p>
 </section>
 
-<section class="block accent">
+<section id="anchored" class="block accent">
+  <div class="two">
+  <div class="stack">
   <p class="eyebrow">Головне правило будівника</p>
   <h3>Anchored — «приклей» деталь до світу</h3>
   <p>Без галочки <b>Anchored</b> деталь падає, щойно починається гра. А в нашій грі внизу — безодня!</p>
+  </div>
   <figure class="shot"><img src="media/T6.gif" alt="Зелена деталь з Anchored = true висить на місці, помаранчева з Anchored = false падає" loading="lazy"></figure>
+  </div>
 </section>
 
-<section class="block">
+<section id="play" class="block">
   <h3>Play і Stop</h3>
-  <figure class="shot slim"><img src="media/T7.png" alt="Кнопки Play, Pause і Stop у лівому верхньому куті Studio" loading="lazy"></figure>
+  <div class="two">
+  <div class="stack">
   <table class="keys">
     <tr><td><b>Play</b> <kbd>F5</kbd></td><td>ти з’являєшся у грі як персонаж</td></tr>
     <tr><td><b>Stop</b> <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>повертаєшся в режим будівника</td></tr>
   </table>
   <p class="callout warn"><b>Увага!</b> Усе, що ти змінив під час гри, зникне після Stop. Будуй тільки після Stop.</p>
+  </div>
+  <figure class="shot"><img src="media/T7.png" alt="Кнопки Play, Pause і Stop у лівому верхньому куті Studio" loading="lazy"></figure>
+  </div>
 </section>
 
-<section class="block">
+<section id="skrypt" class="block">
   <h3>Що таке скрипт?</h3>
+  <div class="two">
+  <div class="stack">
   <p>Скрипт — це список команд для гри. Як рецепт: крок за кроком. Мова скриптів у Roblox — <b>Luau</b>.</p>
   <p><b>Як додати скрипт:</b> в Explorer наведи на деталь → натисни <b>+</b> → вибери <b>Script</b>.</p>
-  <figure class="shot"><img src="media/T8.png" alt="Explorer: біля Part натиснуто плюс, у меню першим стоїть Script" loading="lazy"></figure>
   <div class="code"><button class="copy" type="button" id="copy-red">Копіювати</button><pre><code>-- зроби деталь червоною
 local part = script.Parent
 part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
@@ -153,6 +190,9 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
     <li><code>Color3.fromRGB(червоний, зелений, синій)</code> — кожне число від 0 до 255</li>
     <li><code>--</code> на початку рядка — коментар, гра його не читає</li>
   </ul>
+  </div>
+  <figure class="shot"><img src="media/T8.png" alt="Explorer: біля Part натиснуто плюс, у меню першим стоїть Script" loading="lazy"></figure>
+  </div>
 </section>
 
 <section id="praktyka" class="block dark">
@@ -162,7 +202,7 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
   <figure class="shot"><img src="media/M0.gif" alt="Готова гра: персонаж перестрибує шість платформ і торкається скрині, яка стає золотою" loading="lazy"></figure>
 </section>
 
-<section class="block step">
+<section id="krok-1" class="block step">
   <p class="pill">Крок 1 з 7 · 5 хв</p>
   <h3>Новий світ і безодня</h3>
   <ol class="chips"><li>New → Baseplate</li><li><kbd>Ctrl</kbd> + <kbd>S</kbd>, назва «Острів скарбів»</li><li>Explorer → Workspace → Baseplate → <kbd>Delete</kbd></li><li>SpawnLocation залишаємо</li></ol>
@@ -173,7 +213,7 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
   <p class="note">Без Baseplate внизу безодня: хто впав — з’являється на старті. Гра працює взагалі без коду!</p>
 </section>
 
-<section class="block step">
+<section id="krok-2" class="block step">
   <p class="pill">Крок 2 з 7 · 10 хв</p>
   <h3>Стартовий острів</h3>
   <ol class="chips"><li>Home → Part → Block</li><li>Size <b>40, 4, 40</b> · Material <b>Grass</b></li><li><b>Anchored</b></li><li>Name: <b>StartIsland</b></li><li>Острів під SpawnLocation</li></ol>
@@ -183,7 +223,7 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
   </div>
 </section>
 
-<section class="block step">
+<section id="krok-3" class="block step">
   <p class="pill">Крок 3 з 7 · 15 хв</p>
   <h3>Платформи над безоднею</h3>
   <ol class="chips"><li>Part <b>6, 1, 6</b> · Anchored</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — копія</li><li>Move: 6 платформ</li><li>Різні кольори</li><li><kbd>F5</kbd> — перевір стрибки</li></ol>
@@ -194,7 +234,7 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
   <p class="note">Відстань між платформами: 4–8 стадів — легко, 9–12 — складно, 13 і більше — майже неможливо.</p>
 </section>
 
-<section class="block step">
+<section id="krok-4" class="block step">
   <p class="pill">Крок 4 з 7 · 10 хв</p>
   <h3>Острів скарбів і скриня</h3>
   <ol class="chips"><li><kbd>Ctrl</kbd> + <kbd>D</kbd> острова</li><li>Sand · Name: <b>TreasureIsland</b></li><li>Скриня <b>4, 3, 3</b> · Wood</li><li>Anchored · Name: <b>Treasure</b></li></ol>
@@ -204,10 +244,12 @@ part.Color = Color3.fromRGB(255, 0, 0)</code></pre></div>
   </div>
 </section>
 
-<section id="kod" class="block step">
+<section id="krok-5" class="block step">
   <p class="pill">Крок 5 з 7 · 10 хв · Скрипт 1</p>
   <h3>Чарівна платформа-хамелеон</h3>
   <ol class="chips"><li>Вибери платформу</li><li>Explorer → <b>+</b> → <b>Script</b></li><li>Видали <code>print("Hello world!")</code></li><li>Скопіюй код і встав <kbd>Ctrl</kbd> + <kbd>V</kbd></li><li><kbd>F5</kbd></li></ol>
+  <div class="two code-side">
+  <div class="stack">
   <div class="code"><button class="copy" type="button" id="copy-chameleon">Копіювати</button><pre><code>-- Чарівна платформа: міняє колір!
 local platform = script.Parent
 while true do
@@ -222,16 +264,20 @@ end</code></pre></div>
     <li><code>math.random(0, 255)</code> — випадкове число від 0 до 255</li>
     <li><code>task.wait(0.5)</code> — пауза пів секунди. <b class="warn-text">Без неї гра зависне!</b></li>
   </ul>
+  </div>
   <div class="pair">
     <figure class="shot"><figcaption>Скрипт у платформі</figcaption><img src="media/S5a.png" alt="Explorer: Script лежить усередині Platform3" loading="lazy"></figure>
     <figure class="shot"><figcaption>Результат</figcaption><img src="media/S5b.gif" alt="Платформа кожні пів секунди міняє колір" loading="lazy"></figure>
   </div>
+  </div>
 </section>
 
-<section class="block step">
+<section id="krok-6" class="block step">
   <p class="pill">Крок 6 з 7 · 10 хв · Скрипт 2</p>
   <h3>Скриня, яка знає переможця</h3>
   <ol class="chips"><li>Explorer → <b>Treasure</b> → <b>+</b> → <b>Script</b></li><li>Видали <code>print</code></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — дострибай до скрині</li></ol>
+  <div class="two code-side">
+  <div class="stack">
   <div class="code"><button class="copy" type="button" id="copy-treasure">Копіювати</button><pre><code>-- Скриня: хто торкнеться — знайшов скарб!
 local treasure = script.Parent
 local found = false
@@ -252,13 +298,15 @@ end)</code></pre></div>
     <li><code>found</code> пам’ятає, що скарб уже знайдено</li>
     <li><code>Sparkles</code> — блискітки</li>
   </ul>
+  </div>
   <div class="pair">
     <figure class="shot"><figcaption>Скрипт у скрині</figcaption><img src="media/S6a.png" alt="Explorer: Script лежить усередині Treasure" loading="lazy"></figure>
     <figure class="shot"><figcaption>Результат</figcaption><img src="media/S6b.gif" alt="Персонаж торкається скрині, вона стає золотою й блищить" loading="lazy"></figure>
   </div>
+  </div>
 </section>
 
-<section class="block step">
+<section id="krok-7" class="block step">
   <p class="pill">Крок 7 з 7 · 5 хв</p>
   <h3>Тестуємо й зберігаємо</h3>
   <ol class="chips"><li>View → Output</li><li><kbd>F5</kbd> — пройди гру</li><li><kbd>Shift</kbd> + <kbd>F5</kbd></li><li><kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Пройди острів сусіда</li></ol>
@@ -304,7 +352,7 @@ end)</code></pre></div>
   </div>
 </section>
 
-<section class="block dark">
+<section id="pidsumok" class="block dark">
   <p class="eyebrow">Підсумок</p>
   <h2>Сьогодні ти навчився</h2>
   <ul class="tags"><li>Інтерфейс Studio</li><li>Деталі й 4 інструменти</li><li>Properties і Anchored</li><li>Play і Stop</li><li>Цикл while</li><li>Подія Touched</li></ul>
@@ -312,7 +360,9 @@ end)</code></pre></div>
 </section>
 
 </main>
+</div>
 <footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 1. Обидва скрипти перевірено в Roblox Studio.</p></footer>
 <script src="../copy.js"></script>
+<script src="../nav.js"></script>
 </body>
 </html>
