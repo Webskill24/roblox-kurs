@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 11. Інтерфейс — міні-гра «Гонка на час»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 11: інтерфейс гри — ScreenGui, TextLabel, TextButton, Frame, Scale і Offset, LocalScript, таймер і кнопка ТУРБО.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 11 з 20 · Roblox Studio · Інтерфейс</p>
+    <h1>Гонка на час</h1>
+    <p class="lead">Досі все в наших іграх було <b>у світі</b>: деталі, лава, монети. Сьогодні малюємо <b>на екрані</b> — таймер угорі, велику кнопку ТУРБО й табличку «Фініш!». Це і є інтерфейс гри.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#screengui">ScreenGui</a>
+  <a href="#scale">Scale і Offset</a>
+  <a href="#localscript">LocalScript</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Траса</a>
+  <a href="#krok-2">Крок 2 · Таймер</a>
+  <a href="#krok-3">Крок 3 · Кнопка ТУРБО</a>
+  <a href="#krok-4">Крок 4 · Табличка «Фініш!»</a>
+  <a href="#krok-5">Крок 5 · Скрипт гонки</a>
+  <a href="#krok-6">Крок 6 · Скрипт ТУРБО</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Робимо <span class="hl">гонку на час</span>: біжиш дорогою до зеленого фінішу, таймер рахує секунди, а кнопка ТУРБО дає ривок.</p>
+      <ul class="facts">
+        <li><b>ScreenGui</b> — «скло» перед камерою, на якому малюємо</li>
+        <li><b>TextLabel</b> — напис · <b>TextButton</b> — кнопка · <b>Frame</b> — рамка</li>
+        <li><b>LocalScript</b> — скрипт, що живе на комп’ютері гравця</li>
+        <li><b>Activated</b> — кнопку натиснули</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Траса й інтерфейс у Studio</figcaption><img src="media/S0.jpg" alt="Довга сіра дорога з білою розміткою веде до зеленого фінішу під аркою; угорі по центру темний напис «Час: 0.0», унизу праворуч помаранчева кнопка ТУРБО" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="screengui" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>ScreenGui — екран гравця</h3>
+      <p>Усе, що лежить у <b>StarterGui</b>, на старті копіюється кожному гравцю на екран. Спершу кладемо туди <b>ScreenGui</b>, а вже в нього — написи й кнопки.</p>
+      <table class="keys">
+        <tr><td><b>TextLabel</b></td><td>напис: таймер, рахунок</td></tr>
+        <tr><td><b>TextButton</b></td><td>кнопка, яку можна натиснути</td></tr>
+        <tr><td><b>Frame</b></td><td>рамка-контейнер, вікно</td></tr>
+        <tr><td><b>UICorner</b></td><td>заокруглює кути</td></tr>
+        <tr><td><b>UIStroke</b></td><td>обведення</td></tr>
+      </table>
+      <p class="callout info"><b>Порада:</b> <code>TextScaled</code> = ✓ — текст сам підлаштовується під розмір.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Усе в StarterGui → HUD</figcaption><img src="media/EX.png" alt="Explorer: StarterGui, у ньому ScreenGui HUD з LocalScript Race, рамкою WinFrame (UICorner, WinText), кнопкою TurboButton (UICorner, UIStroke, LocalScript Turbo) і написом TimerLabel" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="scale" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головна хитрість</p>
+      <h3>Scale і Offset</h3>
+      <p>Розмір і місце задаємо <b>UDim2</b>: <code>{Scale, Offset}, {Scale, Offset}</code></p>
+      <table class="keys">
+        <tr><td><b>Scale</b></td><td>частка екрана: 0.5 = половина</td></tr>
+        <tr><td><b>Offset</b></td><td>точні пікселі</td></tr>
+        <tr><td><b>AnchorPoint</b></td><td>за яку точку «тримаємо» елемент</td></tr>
+      </table>
+      <ol class="chips"><li>Таймер: Position <b>{0.5, 0}, {0, 16}</b>, AnchorPoint <b>0.5, 0</b> — по центру вгорі</li><li>ТУРБО: Position <b>{1, -24}, {1, -24}</b>, AnchorPoint <b>1, 1</b> — у правому нижньому куті</li></ol>
+      <p class="note">Так кнопка стоїть на місці і на ноутбуці, і на телефоні.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Properties кнопки ТУРБО</figcaption><img src="media/S1a.png" alt="Properties TurboButton: AnchorPoint 1, 1; BackgroundColor3 [255, 140, 30]; Name TurboButton; Parent HUD; Position {1, -24}, {1, -24}; Size {0, 200}, {0, 80}" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="localscript" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>LocalScript — скрипт гравця</h3>
+      <table class="props">
+        <tr><th></th><th>Script</th><th>LocalScript</th></tr>
+        <tr><td>Де працює</td><td>на сервері</td><td>у гравця</td></tr>
+        <tr><td>Бачить</td><td>усіх гравців</td><td><code>LocalPlayer</code> — себе</td></tr>
+        <tr><td>Для чого</td><td>лава, монети, двері</td><td>екран, кнопки, камера</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td><code>button.Activated</code></td><td>кнопку натиснули (мишкою чи пальцем)</td></tr>
+        <tr><td><code>string.format("%.1f", 21.66)</code></td><td>→ "21.7" — одна цифра після крапки</td></tr>
+        <tr><td><code>"Час: " .. 5</code></td><td>дві крапки склеюють текст</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>LocalScript у кнопці ТУРБО</figcaption><img src="media/ED_TURBO.png" alt="Редактор скриптів: LocalScript Turbo — button.Activated, WalkSpeed 40, текст «ЛЕЧУ!», через 3 секунди WalkSpeed 16 і зворотний відлік «Зачекай»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Гонка на час»</h2>
+      <p>Біжи дорогою до зеленого фінішу якомога швидше. Тисни ТУРБО — 3 секунди мчиш удвічі швидше, а потім кнопка 5 секунд перезаряджається.</p>
+      <ul class="tags"><li>7 кроків</li><li>2 LocalScript</li><li>4 елементи інтерфейсу</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Повний забіг: таймер рахує, натиск на ТУРБО, персонаж мчить, кнопка сіріє й рахує «Зачекай», на фініші з’являється зелена табличка з часом" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Траса</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd>; Folder <b>Track</b></li><li>Дорога: Part <b>150, 1, 12</b> · Asphalt, Position <b>80, 0.5, 0</b> → <b>Road</b></li><li>Розмітка: білі смужки <b>6, 0.1, 0.6</b> уздовж дороги</li><li>Фініш: Part <b>10, 1.2, 12</b> · Neon зелений, Position <b>156, 0.6, 0</b> → Name <b>Finish</b>, просто у Workspace</li><li>Для краси — арка зі стовпів над фінішем</li></ol>
+      <p class="note">Усе Anchored! Назва <b>Finish</b> важлива — її шукає скрипт.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Старт: таймер уже рахує</figcaption><img src="media/START.gif" alt="Персонаж біжить дорогою від спавну, угорі таймер рахує секунди" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 10 хв</p>
+      <h3>ScreenGui і таймер</h3>
+      <ol class="chips"><li>StarterGui → <b>+</b> → <b>ScreenGui</b> → Name <b>HUD</b>; зніми галочку <b>ResetOnSpawn</b></li><li>HUD → <b>+</b> → <b>TextLabel</b> → <b>TimerLabel</b></li><li>AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 16}</b> · Size <b>{0, 240}, {0, 60}</b></li><li>Фон темний, BackgroundTransparency <b>0.15</b>; Text <b>Час: 0.0</b>, білий, GothamBold, TextScaled ✓</li><li>TimerLabel → <b>+</b> → <b>UICorner</b>, CornerRadius <b>0, 14</b></li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Дерево інтерфейсу</figcaption><img src="media/EX.png" alt="Explorer: StarterGui → HUD з Race, WinFrame, TurboButton і TimerLabel" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Кнопка ТУРБО</h3>
+      <ol class="chips"><li>HUD → <b>+</b> → <b>TextButton</b> → <b>TurboButton</b></li><li>AnchorPoint <b>1, 1</b> · Position <b>{1, -24}, {1, -24}</b> · Size <b>{0, 200}, {0, 80}</b></li><li>Колір <b>[255, 140, 30]</b>; Text <b>ТУРБО</b>, білий, GothamBlack, TextScaled ✓</li><li>+ <b>UICorner</b> (0, 18) і + <b>UIStroke</b>: білий, Thickness <b>3</b>, ApplyStrokeMode <b>Border</b></li></ol>
+      <p class="note">UIStroke без <b>Border</b> обведе літери, а не кнопку.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Кнопка в правому нижньому куті</figcaption><img src="media/S1a.png" alt="Properties TurboButton: AnchorPoint 1, 1; колір [255, 140, 30]; Position {1, -24}, {1, -24}; Size {0, 200}, {0, 80}" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв</p>
+      <h3>Табличка «Фініш!»</h3>
+      <ol class="chips"><li>HUD → <b>+</b> → <b>Frame</b> → <b>WinFrame</b></li><li>AnchorPoint <b>0.5, 0.5</b> · Position <b>{0.5, 0}, {0.5, 0}</b> · Size <b>{0, 460}, {0, 180}</b> · зелений <b>[40, 170, 80]</b> + UICorner (0, 20)</li><li>WinFrame → <b>+</b> → <b>TextLabel</b> → <b>WinText</b></li><li>WinText: Position <b>{0, 20}, {0, 20}</b> · Size <b>{1, -40}, {1, -40}</b> · BackgroundTransparency <b>1</b> · Text <b>Фініш!</b>, TextScaled ✓</li><li>У WinFrame зніми галочку <b>Visible</b> — табличку покаже скрипт</li></ol>
+      <p class="note">Size <b>{1, -40}</b> — «уся ширина рамки мінус 40 пікселів»: відступ по 20 з кожного боку.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Табличка поки що ввімкнена, щоб її налаштувати</figcaption><img src="media/GUI.jpg" alt="Посеред екрана зелена заокруглена табличка «Фініш!», навколо виділеного WinText жовті мітки відступів 20 і розміру 420 x 140" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 15 хв · LocalScript 1</p>
+      <h3>Скрипт гонки</h3>
+      <ol class="chips"><li><b>HUD</b> → <b>+</b> → <b>LocalScript</b> → <b>Race</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript 1</span><button class="copy" type="button" id="copy-race">Копіювати</button></div><pre><code>-- Гонка на час: таймер і фініш
+local player = game.Players.LocalPlayer
+local gui = script.Parent
+local timerLabel = gui.TimerLabel
+local winFrame = gui.WinFrame
+local finish = workspace:WaitForChild("Finish")
+local seconds = 0
+local finished = false
+finish.Touched:Connect(function(hit)
+	if hit.Parent == player.Character and not finished then
+		finished = true
+		winFrame.WinText.Text = "Фініш! Твій час: " .. string.format("%.1f", seconds) .. " с"
+		winFrame.Visible = true
+	end
+end)
+while not finished do
+	task.wait(0.1)
+	seconds = seconds + 0.1
+	timerLabel.Text = "Час: " .. string.format("%.1f", seconds)
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>hit.Parent == player.Character</code> — фініш торкнувся саме <b>я</b></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Фініш: таймер зупинився</figcaption><img src="media/WIN.gif" alt="Персонаж забігає на зелений фініш, таймер зупиняється, посеред екрана з’являється табличка «Фініш! Твій час: 21.7 с»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · LocalScript 2</p>
+      <h3>Скрипт ТУРБО</h3>
+      <ol class="chips"><li><b>TurboButton</b> → <b>+</b> → <b>LocalScript</b> → <b>Turbo</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript 2</span><button class="copy" type="button" id="copy-turbo">Копіювати</button></div><pre><code>-- Кнопка ТУРБО: 3 секунди швидкості, потім перезарядка
+local player = game.Players.LocalPlayer
+local button = script.Parent
+local ready = true
+button.Activated:Connect(function()
+	if ready then
+		ready = false
+		local humanoid = player.Character.Humanoid
+		humanoid.WalkSpeed = 40
+		button.Text = "ЛЕЧУ!"
+		task.wait(3)
+		humanoid.WalkSpeed = 16
+		button.BackgroundColor3 = Color3.fromRGB(120, 120, 120)
+		for i = 5, 1, -1 do
+			button.Text = "Зачекай " .. i
+			task.wait(1)
+		end
+		button.Text = "ТУРБО"
+		button.BackgroundColor3 = Color3.fromRGB(255, 140, 30)
+		ready = true
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>ready</code> не дає натискати знову, поки кнопка перезаряджається</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>ТУРБО → «ЛЕЧУ!» → «Зачекай 5…1»</figcaption><img src="media/TURBO.gif" alt="Натиск на ТУРБО: напис «ЛЕЧУ!», персонаж мчить дорогою, потім кнопка стає сірою й рахує «Зачекай 5», «Зачекай 4»…" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Біжи до фінішу, тисни ТУРБО</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Таймер рахує з першої секунди</li>
+        <li>ТУРБО прискорює, потім сіріє й рахує 5…1</li>
+        <li>На фініші — табличка з часом</li>
+        <li>Таймер зупинився</li>
+      </ul>
+      <p class="note">Змагайтеся з сусідом по парті: хто швидший?</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Уся гонка від старту до фінішу</figcaption><img src="media/FULL.gif" alt="Персонаж пробігає всю трасу з ТУРБО до фінішу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>На екрані нічого немає</td><td>HUD має лежати в <b>StarterGui</b>, а написи — всередині HUD</td></tr>
+    <tr><td>Таймер стоїть на 0.0</td><td>Потрібен саме <b>LocalScript</b>, а не Script</td></tr>
+    <tr><td>Табличку видно одразу</td><td>У WinFrame зніми галочку <b>Visible</b></td></tr>
+    <tr><td>Фініш нічого не робить</td><td>Деталь має зватися <b>Finish</b> і лежати просто у Workspace</td></tr>
+    <tr><td>Кнопка «втекла» за край</td><td>Перевір <b>AnchorPoint 1, 1</b> і мінуси в Offset: <b>-24</b></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Ракета:</b> <code>WalkSpeed = 60</code> у Скрипті 2</p>
+      <p><b>Свій стиль:</b> зміни кольори, шрифт і кути кнопки та таблички</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Старт 3‑2‑1:</b> у Скрипті 1 встав <b>перед</b> <code>while not finished do</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-count">Копіювати</button></div><pre><code>for i = 3, 1, -1 do
+	timerLabel.Text = "Старт через " .. i
+	task.wait(1)
+end</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Поспішай!</b> Після 20 секунд таймер червоніє. Встав у цикл після <code>timerLabel.Text = …</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-red">Копіювати</button></div><pre><code>if seconds &gt; 20 then
+	timerLabel.TextColor3 = Color3.fromRGB(255, 80, 80)
+end</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>StarterGui і ScreenGui</li><li>TextLabel, TextButton, Frame</li><li>UICorner і UIStroke</li><li>Scale, Offset, AnchorPoint</li><li>LocalScript і LocalPlayer</li><li>Activated</li><li>string.format</li></ul>
+  <p><b>Наступного уроку:</b> Інструменти — меч, ліхтарик чи чарівна паличка в руках гравця (Tools).</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 11. Обидва LocalScript і бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
