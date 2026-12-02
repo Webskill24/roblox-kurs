@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 3. Природа й ландшафт</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 3: Terrain Editor — острів з горою, озером і печерою, чарівний кристал і портал.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 3 з 20 · Roblox Studio</p>
+    <h1>Природа й ландшафт</h1>
+    <p class="lead">Малюємо острів у Terrain Editor: гора зі сніговою вершиною, озеро й печера, а в ній — чарівний кристал. Портал перенесе на вершину!</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що таке Terrain</a>
+  <a href="#redaktor">Terrain Editor</a>
+  <a href="#instrumenty">Інструменти</a>
+  <a href="#penzel">Пензель</a>
+  <a href="#materialy">Матеріали</a>
+  <a href="#cframe">CFrame у коді</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Острів</a>
+  <a href="#krok-2">Крок 2 · Гора</a>
+  <a href="#krok-3">Крок 3 · Озеро</a>
+  <a href="#krok-4">Крок 4 · Печера</a>
+  <a href="#krok-5">Крок 5 · Кристал</a>
+  <a href="#krok-6">Крок 6 · Портал</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що таке Terrain?</h2>
+      <p class="big">Part — це цеглинки. <span class="hl">Terrain — це пластилін.</span></p>
+      <ul class="facts">
+        <li><b>Terrain</b> — живий ландшафт: гори, пагорби, вода, печери</li>
+        <li>Його не будують з деталей, а <b>малюють пензлем</b></li>
+        <li>Трава росте сама, вода хвилюється й у ній можна плавати</li>
+        <li>У Explorer увесь ландшафт — це один об’єкт <b>Terrain</b></li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Такий острів ти намалюєш</figcaption><img src="media/G0.gif" alt="Камера облітає острів з горою, сніговою вершиною, озером і порталом посеред океану" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="redaktor" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Terrain Editor</h3>
+      <p>Відкрий: вкладка <b>Home</b> → кнопка <b>Terrain</b>. Зліва з’явиться вікно з двома вкладками.</p>
+      <table class="keys">
+        <tr><td><b>Create</b></td><td>створити ландшафт цілком</td></tr>
+        <tr><td><b>Generate</b></td><td>згенерувати світ автоматично: гори, рівнини, острови</td></tr>
+        <tr><td><b>Import</b></td><td>створити з картинки-карти висот</td></tr>
+        <tr><td><b>Clear</b></td><td>стерти весь ландшафт</td></tr>
+        <tr><td><b>Edit</b></td><td>малювати й змінювати руками</td></tr>
+      </table>
+      <p class="callout warn"><b>Обережно з Clear!</b> Він стирає все. Якщо натиснув випадково — <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Вкладка Create</figcaption><img src="media/TTCREATE.png" alt="Terrain Editor, вкладка Create: Import, Generate, Clear" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="instrumenty" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Інструменти вкладки Edit</h3>
+      <table class="keys">
+        <tr><td><b>Draw</b></td><td>малює ландшафт (Add) або стирає його (Subtract)</td></tr>
+        <tr><td><b>Sculpt</b></td><td>піднімає й опускає, як ліпка</td></tr>
+        <tr><td><b>Smooth</b></td><td>згладжує гострі краї</td></tr>
+        <tr><td><b>Flatten</b></td><td>робить рівний майданчик</td></tr>
+        <tr><td><b>Paint</b></td><td>перефарбовує матеріал, не змінюючи форму</td></tr>
+        <tr><td><b>Sea Level</b></td><td>заливає водою до потрібної висоти</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Вкладка Edit</figcaption><img src="media/TTEDIT.png" alt="Terrain Editor, вкладка Edit: Select, Transform, Fill, Sea Level, Draw, Sculpt, Smooth, Paint, Flatten" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="penzel" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Налаштування пензля</h3>
+      <table class="keys">
+        <tr><td><b>Add</b></td><td>додає ландшафт</td></tr>
+        <tr><td><b>Subtract</b></td><td>вирізає — так роблять озера й печери</td></tr>
+        <tr><td><b>Brush Shape</b></td><td>куля, куб або циліндр</td></tr>
+        <tr><td><b>Brush Size</b></td><td>розмір пензля</td></tr>
+      </table>
+      <p class="note">Малюй <b>затиснутою лівою кнопкою миші</b>. Камера при цьому рухається, як завжди: <kbd>ПКМ</kbd> + <kbd>W A S D</kbd>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Brush Settings інструмента Draw</figcaption><img src="media/TTDRAW.png" alt="Налаштування пензля: Brush Mode Add або Subtract, форма, розмір" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="materialy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Матеріали ландшафту</h3>
+      <p>Унизу налаштувань — <b>Material Settings</b>. Клацни на кульку, і пензель малюватиме цим матеріалом.</p>
+      <ul class="facts">
+        <li><b>Grass</b> — трава, яка росте сама</li>
+        <li><b>Sand</b> — пісок для пляжу</li>
+        <li><b>Rock</b> — скелі для гори</li>
+        <li><b>Snow</b> — сніг на вершині</li>
+        <li><b>Water</b> — вода, у якій можна плавати</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Material Settings</figcaption><img src="media/TTMAT.png" alt="Сітка матеріалів ландшафту в Terrain Editor" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cframe" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Новий код</p>
+      <h3>CFrame — де стоїть і куди дивиться</h3>
+      <p><b>CFrame</b> зберігає і <b>місце</b>, і <b>поворот</b> деталі. Змінюючи CFrame у циклі, ми крутимо кристал.</p>
+      <p><code>CFrame.Angles(0, math.rad(5), 0)</code> — поворот на 5° навколо вертикальної осі.</p>
+      <p>А якщо записати новий CFrame гравцю, він миттєво перенесеться — так працює портал.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Кристал крутиться завдяки CFrame</figcaption><img src="media/S5b.gif" alt="Блакитний неоновий кристал обертається в печері" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Острів-пригода»</h2>
+      <p>Знайди в горі печеру з чарівним кристалом, а потім стрибни в портал біля озера — він перенесе тебе на снігову вершину!</p>
+      <ul class="tags"><li>7 кроків</li><li>2 нові скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/M0.gif" alt="Персонаж заходить у печеру до кристала, потім іде в портал і опиняється на вершині гори" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Острів у морі</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Baseplate → <kbd>Delete</kbd></li><li>Terrain → Edit → <b>Sea Level</b> — море</li><li><b>Draw</b> · Add · матеріал <b>Sand</b></li><li>Намалюй коло-острів</li><li>Матеріал <b>Grass</b> — трава всередині</li></ol>
+      <p class="note">SpawnLocation постав на траву, щоб не з’являтися у воді.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/TTDRAW.png" alt="Інструмент Draw з режимом Add" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S1b.gif" alt="Посеред моря з’являється піщаний острів, а на ньому трава" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 15 хв</p>
+      <h3>Гора зі снігом</h3>
+      <ol class="chips"><li>Матеріал <b>Rock</b></li><li>Draw: великий пензель внизу</li><li>Менший — вище, ще менший — на верху</li><li>Матеріал <b>Snow</b> — шапка на вершині</li><li><b>Smooth</b> — згладь гору</li></ol>
+      <p class="note">Будуй гору знизу вгору, зменшуючи Brush Size.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/TTMAT.png" alt="Вибір матеріалів Rock і Snow" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S2b.gif" alt="На острові виростає скеляста гора зі сніговою шапкою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Озеро</h3>
+      <ol class="chips"><li>Draw → <b>Subtract</b></li><li>Форма — <b>циліндр</b></li><li>Виріж яму в траві</li><li>Draw → Add · матеріал <b>Water</b></li><li>Налий воду в яму</li></ol>
+      <p class="note">Subtract не стирає воду моря — він вирізає саме ландшафт під пензлем.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/TTSUB.png" alt="Інструмент Draw у режимі Subtract" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S3b.gif" alt="У траві з’являється яма, і її заповнює вода" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв</p>
+      <h3>Печера в горі</h3>
+      <ol class="chips"><li>Draw → <b>Subtract</b> · форма куля</li><li>Виріж вхід збоку гори</li><li>Веди пензель усередину — тунель</li><li>Великий пензель у центрі — зала</li><li><b>Flatten</b> — рівна підлога</li></ol>
+      <p class="note">Перевір <kbd>F5</kbd>: персонаж має пройти в печеру, не застрягнувши.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/TTEDIT.png" alt="Інструменти Draw і Flatten у вкладці Edit" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S4b.jpg" alt="Вхід у печеру в боці гори, всередині світиться кристал" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · Скрипт 1</p>
+      <h3>Чарівний кристал</h3>
+      <ol class="chips"><li>Part <b>2, 5, 2</b> у печеру → <b>Crystal</b></li><li>Material <b>Neon</b>, блакитний, Anchored</li><li>Crystal → <b>+</b> → <b>PointLight</b></li><li>Crystal → <b>+</b> → <b>Script</b></li><li><kbd>F5</kbd></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-crystal">Копіювати</button></div><pre><code>-- Чарівний кристал: крутиться і світиться!
+local crystal = script.Parent
+while true do
+	crystal.CFrame = crystal.CFrame * CFrame.Angles(0, math.rad(5), 0)
+	task.wait(0.03)
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>crystal.CFrame * CFrame.Angles(...)</code> — повертаємо від поточного положення</li>
+        <li><code>math.rad(5)</code> — 5 градусів (код рахує кути в радіанах)</li>
+        <li><code>task.wait(0.03)</code> — маленька пауза: обертання плавне</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>PointLight і Script у Crystal</figcaption><img src="media/S5a.png" alt="Explorer: у Crystal лежать PointLight і Script" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S5b.gif" alt="Кристал обертається й світиться в печері" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · Скрипт 2</p>
+      <h3>Портал на вершину</h3>
+      <ol class="chips"><li>Part <b>6, 1, 6</b> на вершину → <b>Peak</b>, Anchored</li><li>Part <b>1, 8, 6</b> біля озера → <b>Portal</b></li><li>Portal: Neon, фіолетовий, Transparency <b>0.25</b>, CanCollide <b>вимк.</b></li><li>Portal → <b>+</b> → <b>Script</b></li><li><kbd>F5</kbd> — зайди в портал</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-portal">Копіювати</button></div><pre><code>-- Портал: перенесе тебе на вершину гори!
+local portal = script.Parent
+local peak = workspace.Peak
+portal.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		local root = hit.Parent.HumanoidRootPart
+		root.CFrame = peak.CFrame + Vector3.new(0, 5, 0)
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>workspace.Peak</code> — знаходимо майданчик на вершині за назвою</li>
+        <li><code>HumanoidRootPart</code> — «центр» персонажа; рухаємо саме його</li>
+        <li><code>+ Vector3.new(0, 5, 0)</code> — на 5 стадів вище, щоб не застрягнути</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт у Portal</figcaption><img src="media/S6a.png" alt="Explorer: Script лежить усередині Portal" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S6b.gif" alt="Персонаж заходить у фіолетовий портал і з’являється на сніговій вершині" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 5 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Знайди печеру й кристал</li><li>Скупайся в озері</li><li>Зайди в портал</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Острів з піском і травою</li>
+        <li>Гора зі сніговою вершиною</li>
+        <li>Озеро з водою</li>
+        <li>У печеру можна зайти, кристал крутиться</li>
+        <li>Портал переносить на вершину</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Увесь острів</figcaption><img src="media/G0.gif" alt="Камера облітає готовий острів" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Випадково стер ландшафт</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> — скасувати, працює й для Terrain</td></tr>
+    <tr><td>Пензель нічого не малює</td><td>Перевір режим: Add, а не Subtract; збільш Brush Size</td></tr>
+    <tr><td>Персонаж застрягає в печері</td><td>Розшир тунель пензлем Subtract і вирівняй підлогу Flatten</td></tr>
+    <tr><td>Кристал не крутиться</td><td>Script має лежати всередині Crystal; Anchored увімкнено</td></tr>
+    <tr><td>Портал не переносить</td><td>Назва Peak має точно збігатися з кодом; HumanoidRootPart — з великих літер</td></tr>
+    <tr><td>Персонаж з’являється у воді</td><td>Перемісти SpawnLocation на траву</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Пляж:</b> Paint-ом перефарбуй край острова в Sand</p>
+      <p><b>Свій колір</b> кристала: властивість Color</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Другий острів</b> поруч і міст між ними</p>
+      <p><b>Водоспад</b> з гори в озеро матеріалом Water</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Швидший кристал:</b> у Скрипті 1 заміни кут</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-fast">Копіювати</button></div><pre><code>crystal.CFrame = crystal.CFrame * CFrame.Angles(0, math.rad(15), 0)</code></pre></div>
+      <p><b>Портал вище:</b> у Скрипті 2 заміни висоту</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-high">Копіювати</button></div><pre><code>root.CFrame = peak.CFrame + Vector3.new(0, 30, 0)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Terrain Editor</li><li>Draw: Add і Subtract</li><li>Матеріали ландшафту</li><li>Вода й печери</li><li>CFrame: поворот</li><li>Телепорт гравця</li></ul>
+  <p><b>Наступного уроку:</b> Перший Obby — паркур з перешкодами й чекпоінтами.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 3. Обидва скрипти перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
