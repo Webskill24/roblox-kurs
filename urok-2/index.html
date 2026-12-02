@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 2. Архітектор</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 2: будуємо замок із вежами, маяком і таємними дверима.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 2 з 20 · Roblox Studio</p>
+    <h1>Архітектор</h1>
+    <p class="lead">Будуємо замок із вежами, зубцями й маяком, а всередині ховаємо скарбницю за таємними дверима.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що збудуємо</a>
+  <a href="#tochno">Точне будування</a>
+  <a href="#materialy">Матеріали</a>
+  <a href="#hrupy">Групування</a>
+  <a href="#prozorist">Прозорість</a>
+  <a href="#svitlo">Світло</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Стіни</a>
+  <a href="#krok-2">Крок 2 · Вежі</a>
+  <a href="#krok-3">Крок 3 · Зубці</a>
+  <a href="#krok-4">Крок 4 · Скарбниця</a>
+  <a href="#krok-5">Крок 5 · Маяк</a>
+  <a href="#krok-6">Крок 6 · Таємні двері</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що збудуємо сьогодні?</h2>
+      <p class="big">Сьогодні ти — <span class="hl">архітектор.</span></p>
+      <ul class="facts">
+        <li>Замок зі <b>стінами</b> й <b>воротами</b></li>
+        <li><b>4 вежі</b> з прапорами і <b>зубці</b> на стіні</li>
+        <li><b>Маяк</b> на вежі, який блимає</li>
+        <li><b>Скарбниця</b> за таємними дверима</li>
+      </ul>
+      <p class="note">З уроку 1 знадобляться: Part, Move / Scale / Rotate, Anchored, цикл <code>while</code> і подія <code>Touched</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Такий замок ти збудуєш</figcaption><img src="media/G0.gif" alt="Камера облітає готовий замок з чотирма вежами, а маяк на вежі блимає" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tochno" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Будуємо точно: крок і кут</h3>
+      <p>На вкладці <b>Home</b> поруч з інструментами є два поля. Вони роблять будування рівним, без щілин.</p>
+      <table class="keys">
+        <tr><td><b>1 studs</b></td><td>Move рухає деталь рівно на 1 стад — стіни стикуються без щілин</td></tr>
+        <tr><td><b>45°</b></td><td>Rotate повертає на 45°: два «клацання» = 90°</td></tr>
+        <tr><td>Без галочки</td><td>рух і поворот вільні, без кроку</td></tr>
+      </table>
+      <p class="note">Для замку зручно: крок <b>1</b> або <b>2</b> стади, кут <b>45°</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/SNAP.png" alt="Поля кроку переміщення «1 studs» і кута повороту «45°» на вкладці Home" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="materialy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Матеріали й кольори</h3>
+      <p><b>Material</b> — це «з чого зроблено»: цегла, камінь, дерево, скло, неон.</p>
+      <ol class="steps">
+        <li>Виділи деталь.</li>
+        <li><b>Home</b> → стрілочка біля <b>Material</b> → вкладка <b>Default</b>.</li>
+        <li>Клацни на кульку з потрібним матеріалом.</li>
+        <li>Колір — кнопка <b>Color</b> або властивість <b>Color</b>.</li>
+      </ol>
+      <p class="note">У замку: стіни — <b>Brick</b>, вежі — <b>Cobblestone</b>, підлога — <b>Slate</b>, маяк — <b>Neon</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Одна стіна — шість матеріалів</figcaption><img src="media/MAT.gif" alt="Одна стіна по черзі з матеріалами Brick, Cobblestone, WoodPlanks, Marble, Glass і Neon" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Меню Material</figcaption><img src="media/MATMENU.png" alt="Відкрите меню кнопки Material з кульками-матеріалами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="hrupy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Групування: Model</h3>
+      <p>Вежа складається з кількох деталей: тіло, верх, древко, прапор. Щоб рухати її <b>цілою</b>, деталі групують.</p>
+      <table class="keys">
+        <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>згрупувати виділене в <b>Model</b></td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>розгрупувати</td></tr>
+        <tr><td>Клік з <kbd>Ctrl</kbd></td><td>виділити кілька деталей</td></tr>
+      </table>
+      <p class="note">Дай групі назву, наприклад <b>Tower</b>, — в Explorer одразу видно, що де.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Група Tower в Explorer</figcaption><img src="media/GROUP.jpg" alt="Вежа виділена цілою, в Explorer група Tower з деталями Body, Flag, Pole, Top" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Уся вежа рухається разом</figcaption><img src="media/GROUPMOVE.gif" alt="Згрупована вежа переміщується цілою інструментом Move" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prozorist" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Прозорість і CanCollide</h3>
+      <table class="props">
+        <tr><th>Властивість</th><th>Що робить</th></tr>
+        <tr><td>Transparency</td><td>0 — видно, 0.5 — напівпрозоре, 1 — невидимо</td></tr>
+        <tr><td>CanCollide</td><td>увімкнено — тверда стіна; вимкнено — крізь неї можна пройти</td></tr>
+      </table>
+      <p class="callout info"><b>Секрет таємних дверей:</b> скрипт робить стіну напівпрозорою й вимикає CanCollide — і гравець проходить крізь неї.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/TRANSP.gif" alt="Стіна стає дедалі прозорішою, за нею видно скриню" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="svitlo" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Новий об’єкт</p>
+      <h3>Світло: PointLight</h3>
+      <p><b>PointLight</b> — це лампочка, яку кладуть усередину деталі. Вона світить на все довкола.</p>
+      <p>Як додати: в Explorer наведи на деталь → <b>+</b> → <b>PointLight</b>.</p>
+      <p><b>Range</b> — як далеко світить, <b>Brightness</b> — яскравість, <b>Color</b> — колір світла.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Маяк уночі</figcaption><img src="media/LIGHT.gif" alt="Увечері маяк на вежі блимає й освітлює замок" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Замок із секретом»</h2>
+      <p>Збудуй замок, сховай скарбницю за таємними дверима й запроси друга: чи знайде він секрет?</p>
+      <ul class="tags"><li>7 кроків</li><li>2 нові скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/M0.gif" alt="Персонаж заходить у ворота замку, проходить крізь таємні двері, і скриня стає золотою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Підлога й стіни</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Підлога <b>40, 1, 40</b> · Slate</li><li>Стіна <b>40, 12, 2</b> · Brick</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> → бокові стіни <b>2, 12, 40</b></li><li>Передня: 2 шматки <b>15, 12, 2</b> + перемичка <b>10, 4, 2</b></li><li>Усе <b>Anchored</b></li></ol>
+      <p class="note">Проміжок між шматками передньої стіни — це ворота.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S1a.png" alt="Properties стіни WallBack: Brick, Size 40, 12, 2, Anchored" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S1b.gif" alt="Камера облітає підлогу й чотири стіни з воротами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 15 хв</p>
+      <h3>Вежі</h3>
+      <ol class="chips"><li>Part → <b>Cylinder</b></li><li>Size <b>18, 9, 9</b> · Cobblestone</li><li>Rotate: <b>2 × 45°</b> — вежа стає</li><li>Верх, древко, прапор</li><li>Виділи все → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Tower</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> × 3 → у кути</li></ol>
+      <p class="note">Циліндр у Roblox лежить на боці, тому його треба повернути на 90°.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S2a.png" alt="Explorer: група Tower з деталями Body, Flag, Pole, Top" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S2b.jpg" alt="Замок з чотирма вежами по кутах" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Зубці на стіні</h3>
+      <ol class="chips"><li>Part <b>2, 2, 2</b> · Brick на стіну</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd></li><li>Move на <b>4 стади</b></li><li>Повтори до кінця стіни</li><li>Виділи всі → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Battlements</b></li></ol>
+      <p class="note">Крок Move 1 стад допомагає ставити зубці рівно.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S3a.gif" alt="Зубці копіюються один за одним і стають у ряд на стіні" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S3b.jpg" alt="Передня стіна замку із зубцями над воротами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв</p>
+      <h3>Скарбниця й таємні двері</h3>
+      <ol class="chips"><li>Внутрішня стіна з проходом <b>6 × 8</b></li><li>Part <b>6, 8, 2</b> у прохід → <b>SecretDoor</b></li><li>Такий самий Brick — щоб не видно!</li><li>Дах скарбниці <b>36, 1, 10</b></li><li>Скриня → <b>Treasure</b></li></ol>
+      <p class="note">Скриню можна скопіювати з уроку 1 разом зі скриптом.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S4a.png" alt="Explorer: у Castle є SecretDoor і Treasure" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S4b.jpg" alt="Двір замку: внутрішня стіна, у якій не видно таємних дверей" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · Скрипт 1</p>
+      <h3>Маяк на вежі</h3>
+      <ol class="chips"><li>Part → <b>Sphere</b> на вежу → <b>Beacon</b></li><li>Beacon → <b>+</b> → <b>PointLight</b></li><li>Beacon → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-beacon">Копіювати</button></div><pre><code>-- Маяк на вежі: блимає вогнем!
+local beacon = script.Parent
+local light = beacon.PointLight
+while true do
+	beacon.Material = Enum.Material.Neon
+	light.Enabled = true
+	task.wait(1)
+	beacon.Material = Enum.Material.SmoothPlastic
+	light.Enabled = false
+	task.wait(1)
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>beacon.PointLight</code> — знаходимо лампочку всередині маяка</li>
+        <li><code>Enum.Material.Neon</code> — деталь світиться</li>
+        <li><code>light.Enabled = true / false</code> — вмикає й вимикає світло</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>PointLight і Script у Beacon</figcaption><img src="media/S5a.png" alt="Explorer: у Beacon лежать PointLight і Script" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/LIGHT.gif" alt="Маяк блимає й освітлює замок" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · Скрипт 2</p>
+      <h3>Таємні двері</h3>
+      <ol class="chips"><li>Explorer → <b>SecretDoor</b> → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — торкнись стіни</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-door">Копіювати</button></div><pre><code>-- Таємні двері: торкнись — і пройдеш крізь стіну!
+local door = script.Parent
+local open = false
+door.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and open == false then
+		open = true
+		door.Transparency = 0.7
+		door.CanCollide = false
+		task.wait(3)
+		door.Transparency = 0
+		door.CanCollide = true
+		open = false
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>Transparency = 0.7</code> — двері стають напівпрозорими</li>
+        <li><code>CanCollide = false</code> — крізь них можна пройти</li>
+        <li><code>task.wait(3)</code> — 3 секунди відчинено, потім знову стіна</li>
+        <li><code>open</code> — щоб двері не спрацьовували двічі</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт у SecretDoor</figcaption><img src="media/S6a.png" alt="Explorer: Script лежить усередині SecretDoor" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S6b.gif" alt="Персонаж проходить крізь напівпрозору стіну до скрині" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 5 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Зайди у ворота</li><li>Знайди таємні двері</li><li>Торкнись скрині</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Стіни й вежі не падають (Anchored)</li>
+        <li>Кожна вежа — окрема група Tower</li>
+        <li>Маяк блимає</li>
+        <li>Таємні двері пропускають і знову зачиняються</li>
+        <li>Скриня засяяла</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Готовий замок</figcaption><img src="media/G0.gif" alt="Камера облітає готовий замок" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Вежа лежить на боці</td><td>Поверни циліндр інструментом Rotate на 90° (два клацання по 45°)</td></tr>
+    <tr><td>Вежа розсипається, коли її рухаєш</td><td>Виділи всі її деталі й натисни Ctrl + G, рухай уже групу</td></tr>
+    <tr><td>Щілини між стінами</td><td>Увімкни крок Move 1 стад і посунь стіну впритул</td></tr>
+    <tr><td>Маяк не світиться</td><td>PointLight має лежати всередині Beacon, а назва в коді — точно PointLight</td></tr>
+    <tr><td>Таємні двері не відкриваються</td><td>Script має лежати всередині SecretDoor; перевір великі літери: Touched, CanCollide</td></tr>
+    <tr><td>Деталі падають на старті</td><td>Увімкни Anchored у кожної деталі</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Вікна:</b> зроби деталь Glass з Transparency 0.5 у стіні</p>
+      <p><b>Свої прапори:</b> перефарбуй прапори в кольори своєї команди</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Сходи на стіну</b> з деталей Wedge</p>
+      <p><b>Міст до воріт</b> і рів довкола замку</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Двері відчинені довше:</b> у Скрипті 2 заміни рядок</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-wait">Копіювати</button></div><pre><code>task.wait(6)</code></pre></div>
+      <p><b>Маяк-веселка:</b> у Скрипт 1, одразу після <code>while true do</code></p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-rainbow">Копіювати</button></div><pre><code>beacon.Color = Color3.fromRGB(math.random(0, 255), math.random(0, 255), math.random(0, 255))</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Крок і кут</li><li>Матеріали й кольори</li><li>Групування Model</li><li>Transparency і CanCollide</li><li>Світло PointLight</li><li>Таємні двері</li></ul>
+  <p><b>Наступного уроку:</b> Природа й ландшафт — гори, вода й печери в Terrain Editor.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 2. Обидва скрипти перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
