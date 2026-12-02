@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 5. Змінні й властивості</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 5: print, змінні, числа й текст — кнопка-лічильник і ракета.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 5 з 20 · Roblox Studio</p>
+    <h1>Змінні й властивості</h1>
+    <p class="lead">Розбираємося, як «думає» скрипт: виводимо повідомлення, зберігаємо числа в змінних і змінюємо деталі кодом. Збудуємо кнопку-лічильник і ракету!</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#output">print і Output</a>
+  <a href="#zminni">Змінні</a>
+  <a href="#typy">Числа й текст</a>
+  <a href="#vlastyvosti">Властивості кодом</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Кнопка</a>
+  <a href="#krok-2">Крок 2 · Табличка</a>
+  <a href="#krok-3">Крок 3 · Ракета</a>
+  <a href="#krok-4">Крок 4 · Лічильник</a>
+  <a href="#krok-5">Крок 5 · Запуск</a>
+  <a href="#krok-6">Крок 6 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Ми вже писали скрипти. Сьогодні розберемося, <span class="hl">як вони працюють.</span></p>
+      <ul class="facts">
+        <li><b>print</b> — скрипт «говорить» з нами</li>
+        <li><b>Змінні</b> — скрипт щось запам’ятовує</li>
+        <li><b>Числа й текст</b> — з чим скрипт працює</li>
+        <li><b>Властивості</b> — як код змінює деталі</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Кнопка-лічильник і ракета</figcaption><img src="media/S0.jpg" alt="Червона кнопка з табличкою «Натиснуто: 6», персонаж і біла ракета на стартовому майданчику" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="output" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>print і вікно Output</h3>
+      <p><code>print("Привіт!")</code> — виводить текст у вікно <b>Output</b>. Гравці його не бачать, а ти — бачиш.</p>
+      <p>Відкрий: вкладка <b>View</b> → <b>Output</b>.</p>
+      <ul class="facts">
+        <li>Чорний текст — повідомлення від <code>print</code></li>
+        <li><b>Червоний</b> текст — помилка й номер рядка</li>
+        <li><code>Script:12</code> — повідомлення з 12-го рядка скрипта</li>
+      </ul>
+      <p class="callout info"><b>Порада:</b> не працює скрипт? Додай <code>print</code> і подивись, до якого рядка він доходить.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Output після натискань кнопки</figcaption><img src="media/OUTPUT.png" alt="Вікно Output: «Кнопку натиснули 1 раз», «2 раз», «3 раз»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zminni" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Змінні — скринька з назвою</h3>
+      <p><b>Змінна</b> — це скринька, у яку скрипт кладе щось, щоб використати пізніше.</p>
+      <table class="keys">
+        <tr><td><code>local count = 0</code></td><td>створи скриньку <b>count</b>, поклади 0</td></tr>
+        <tr><td><code>count = count + 1</code></td><td>візьми, додай 1, поклади назад</td></tr>
+        <tr><td><code>local button = script.Parent</code></td><td>скринька зберігає деталь</td></tr>
+      </table>
+      <p class="note">Назва — латинськими літерами, без пробілів: <code>count</code>, <code>myScore</code>, <code>rocketSpeed</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Змінні у скрипті кнопки</figcaption><img src="media/EDITOR.png" alt="Редактор скриптів: рядки local button, local label, local count = 0, local ready = true" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="typy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Числа, текст і так/ні</h3>
+      <table class="props">
+        <tr><th>Тип</th><th>Приклад</th></tr>
+        <tr><td>Число</td><td><code>10</code>, <code>0.5</code>, <code>-3</code></td></tr>
+        <tr><td>Текст</td><td><code>"Привіт"</code> — завжди в лапках</td></tr>
+        <tr><td>Так / ні</td><td><code>true</code> або <code>false</code></td></tr>
+      </table>
+      <p><b>Дії з числами:</b> <code>+</code> <code>-</code> <code>*</code> <code>/</code></p>
+      <p><b>Склеїти текст:</b> <code>"Натиснуто: " .. count</code> → «Натиснуто: 5»</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Число в змінній росте</figcaption><img src="media/COUNTER.gif" alt="Персонаж стає на кнопку, вона зеленіє, а табличка показує 4, потім 5" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vlastyvosti" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + деталі</p>
+      <h3>Змінюємо властивості кодом</h3>
+      <p>Усе, що є у вікні Properties, можна змінити з коду через крапку:</p>
+      <p><code>button.Color = Color3.fromRGB(70, 220, 90)</code></p>
+      <p><code>label.Text = "Натиснуто: 5"</code></p>
+      <p>А цілу модель (ракету) рухають командою <code>PivotTo</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Ракета рухається кодом</figcaption><img src="media/ROCKET.gif" alt="Персонаж стає на майданчик, ракета злітає в небо й повертається" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Ракетний полігон»</h2>
+      <p>Скільки разів ти натиснеш кнопку? Табличка порахує! А на стартовому майданчику чекає ракета — стань на нього, і вона полетить.</p>
+      <ul class="tags"><li>6 кроків</li><li>2 скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/ROCKET.gif" alt="Запуск ракети" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 6 · 10 хв</p>
+      <h3>Кнопка</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Основа <b>8, 1, 8</b> · Slate</li><li>Кнопка <b>5, 1, 5</b> на основу</li><li>Material <b>Neon</b>, червона</li><li>Name <b>Button</b>, Anchored</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S1a.png" alt="Properties кнопки: Neon, колір [255, 70, 70], Name Button, Size 5, 1, 5, Anchored" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 6 · 10 хв</p>
+      <h3>Табличка над кнопкою</h3>
+      <ol class="chips"><li>Button → <b>+</b> → <b>BillboardGui</b> → Name <b>Sign</b></li><li>Size: <b>{0, 240}, {0, 70}</b></li><li>StudsOffset: <b>0, 5, 0</b></li><li>Sign → <b>+</b> → <b>TextLabel</b> → Name <b>Label</b></li><li>Label: Size <b>{1,0},{1,0}</b>, TextScaled, Text «Натиснуто: 0»</li></ol>
+      <p class="note"><b>BillboardGui</b> — табличка, що висить над деталлю й завжди повернута до гравця.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S2a.png" alt="Explorer: у Button лежать Sign, а в ньому Label" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S2b.jpg" alt="Над кнопкою висить табличка «Натиснуто: 0»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 6 · 10 хв</p>
+      <h3>Ракета й стартовий майданчик</h3>
+      <ol class="chips"><li>Body: Cylinder <b>10, 4, 4</b>, повернутий стоячи</li><li>Nose: Sphere <b>3, 3, 3</b> червона</li><li>4 крила Fin</li><li>Виділи все → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Rocket</b></li><li>Майданчик <b>10, 1, 10</b> · DiamondPlate → <b>LaunchPad</b></li><li>Усе Anchored</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S3a.png" alt="Explorer: модель Rocket з деталями Body, Fin1–Fin4, Nose; поруч LaunchPad" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S0.jpg" alt="Ракета на базі поруч зі стартовим майданчиком" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 6 · 15 хв · Скрипт 1</p>
+      <h3>Кнопка-лічильник</h3>
+      <ol class="chips"><li>Button → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li>View → <b>Output</b></li><li><kbd>F5</kbd> — стрибай на кнопку</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-counter">Копіювати</button></div><pre><code>-- Кнопка-лічильник: рахує, скільки разів її натиснули!
+local button = script.Parent
+local label = button.Sign.Label
+local count = 0
+local ready = true
+button.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and ready then
+		ready = false
+		count = count + 1
+		label.Text = "Натиснуто: " .. count
+		print("Кнопку натиснули " .. count .. " раз")
+		button.Color = Color3.fromRGB(70, 220, 90)
+		task.wait(1)
+		button.Color = Color3.fromRGB(255, 70, 70)
+		ready = true
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>count</code> — змінна-лічильник, на старті 0</li>
+        <li><code>ready</code> — «кнопка готова»: поки false, дотики не рахуються</li>
+        <li><code>..</code> склеює текст і число для таблички</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у Button</figcaption><img src="media/S4a.png" alt="Explorer: Script лежить усередині Button" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/COUNTER.gif" alt="Кнопка зеленіє, і число на табличці збільшується" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 6 · 15 хв · Скрипт 2</p>
+      <h3>Запуск ракети</h3>
+      <ol class="chips"><li>LaunchPad → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — стань на майданчик</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-rocket">Копіювати</button></div><pre><code>-- Стартовий майданчик: стань — і ракета полетить!
+local pad = script.Parent
+local rocket = workspace.Rocket
+local height = 60
+local flying = false
+pad.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and flying == false then
+		flying = true
+		local fire = Instance.new("Fire")
+		fire.Parent = rocket.Body
+		for i = 1, height do
+			rocket:PivotTo(rocket:GetPivot() + Vector3.new(0, 1, 0))
+			task.wait(0.03)
+		end
+		task.wait(1)
+		rocket:PivotTo(rocket:GetPivot() - Vector3.new(0, height, 0))
+		fire:Destroy()
+		flying = false
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>height = 60</code> — на скільки стадів злетить ракета</li>
+        <li><code>GetPivot()</code> — де зараз ракета; <code>PivotTo</code> — перенести її</li>
+        <li><code>Fire</code> — вогонь, <code>Destroy()</code> — прибрати його</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у LaunchPad</figcaption><img src="media/S5a.png" alt="Explorer: Script лежить усередині LaunchPad" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/ROCKET.gif" alt="Ракета з вогнем злітає й повертається на місце" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 6 з 6 · 5 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li>View → Output</li><li><kbd>F5</kbd></li><li>Натисни кнопку 5 разів</li><li>Запусти ракету</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Табличка рахує натискання</li>
+        <li>У Output з’являються повідомлення</li>
+        <li>Кнопка блимає зеленим</li>
+        <li>Ракета злітає з вогнем і повертається</li>
+        <li>Гру збережено</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Так має виглядати Output</figcaption><img src="media/OUTPUT.png" alt="Вікно Output з повідомленнями про натискання" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Табличка не змінюється</td><td>Назви мають бути точно Sign і Label — як у коді <code>button.Sign.Label</code></td></tr>
+    <tr><td>Лічильник стрибає на 5–10 за раз</td><td>Перевір змінну <code>ready</code>: без неї кожен дотик ноги рахується окремо</td></tr>
+    <tr><td>У Output червоний текст «nil»</td><td>Скрипт не знайшов деталь: перевір назву (Rocket, Body, LaunchPad)</td></tr>
+    <tr><td>Ракета розлітається на шматки</td><td>Усі деталі мають бути в моделі Rocket і Anchored</td></tr>
+    <tr><td>Ракета не повертається</td><td>Перевір рядок з <code>- Vector3.new(0, height, 0)</code>: там мінус</td></tr>
+    <tr><td>Текст замість числа «count»</td><td>Без лапок: <code>.. count</code>, а не <code>.. "count"</code></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Вище!</b> Зміни <code>height</code> на 120</p>
+      <p><b>Свій текст</b> таблички: «Кліків: »</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Друга кнопка</b> зі своїм лічильником (скопіюй Button)</p>
+      <p><b>Повільніша ракета:</b> <code>task.wait(0.06)</code></p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Рекорд:</b> після 10 натискань — повідомлення. Встав у Скрипт 1 після <code>count = count + 1</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-record">Копіювати</button></div><pre><code>if count == 10 then
+	print("Рекорд! 10 натискань!")
+end</code></pre></div>
+      <p><b>Дим після польоту:</b> у Скрипт 2 перед <code>fire:Destroy()</code></p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-smoke">Копіювати</button></div><pre><code>Instance.new("Smoke").Parent = rocket.Body</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>print і Output</li><li>Змінні local</li><li>Числа, текст, true/false</li><li>Склеювання тексту ..</li><li>Властивості кодом</li><li>BillboardGui</li></ul>
+  <p><b>Наступного уроку:</b> Пастки й події — лава, батут і прискорювач.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 5. Обидва скрипти перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
