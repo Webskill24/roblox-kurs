@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 6. Пастки й події</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 6: подія Touched, властивості Humanoid — прискорювач, батут і платформи, що зникають.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 6 з 20 · Roblox Studio</p>
+    <h1>Пастки й події</h1>
+    <p class="lead">Деталі, які щось роблять із гравцем: прискорювач розганяє, батут підкидає до неба, а скляні платформи зникають просто з-під ніг!</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#humanoid">Humanoid</a>
+  <a href="#batut">Батут</a>
+  <a href="#znykannya">Зникнення</a>
+  <a href="#busy">Змінна busy</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Прискорювач</a>
+  <a href="#krok-2">Крок 2 · Батут і вежа</a>
+  <a href="#krok-3">Крок 3 · Платформи</a>
+  <a href="#krok-4">Крок 4 · Скрипт швидкості</a>
+  <a href="#krok-5">Крок 5 · Скрипт батута</a>
+  <a href="#krok-6">Крок 6 · Скрипт платформ</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">парк пасток</span>: кожна деталь реагує, коли гравець її торкається.</p>
+      <ul class="facts">
+        <li><b>Touched</b> — подія «мене торкнулися»</li>
+        <li><b>Humanoid</b> — швидкість і стрибок гравця</li>
+        <li><b>Transparency і CanCollide</b> — деталь зникає</li>
+        <li><b>busy</b> — щоб пастка не спрацьовувала 100 разів</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Парк пасток</figcaption><img src="media/S0.jpg" alt="Зелений прискорювач, синій батут, вежа, три фіолетові платформи й друга вежа з жовтим прапорцем" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="humanoid" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Humanoid — «двигун» персонажа</h3>
+      <p>У кожного персонажа є <b>Humanoid</b>. Його властивості керують рухом:</p>
+      <table class="keys">
+        <tr><td><code>WalkSpeed</code></td><td>швидкість ходьби, звичайна <b>16</b></td></tr>
+        <tr><td><code>JumpPower</code></td><td>сила стрибка, звичайна <b>50</b></td></tr>
+        <tr><td><code>Jump = true</code></td><td>змусити персонажа стрибнути</td></tr>
+      </table>
+      <p>Скрипт міняє число → гравець біжить швидше. Через 3 секунди повертаємо 16.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Прискорювач: WalkSpeed = 45</figcaption><img src="media/SPEED.gif" alt="Персонаж забігає на зелений прискорювач, той жовтіє, і персонаж мчить уперед" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="batut" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Батут: великий стрибок</h3>
+      <p>Коли гравець торкається батута:</p>
+      <ol class="chips"><li><code>JumpPower = 120</code> — дуже сильний стрибок</li><li><code>Jump = true</code> — стрибай!</li><li>Через 1 секунду знову <code>50</code></li></ol>
+      <p class="callout info"><b>Чому 120?</b> З такою силою персонаж злітає на вежу заввишки 24 стади.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Батут підкидає на вежу</figcaption><img src="media/TRAMP.gif" alt="Персонаж стрибає на синій батут, злітає високо й приземляється на вежу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="znykannya" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + деталі</p>
+      <h3>Як деталь «зникає»</h3>
+      <table class="props">
+        <tr><th>Властивість</th><th>Що робить</th></tr>
+        <tr><td><code>Transparency</code></td><td>0 — видно, 1 — невидима</td></tr>
+        <tr><td><code>CanCollide</code></td><td>false — крізь деталь падаєш</td></tr>
+      </table>
+      <p>Цикл <code>for i = 1, 10</code> робить прозорість 0.1, 0.2 … 1 — платформа плавно тане.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Платформа тане під ногами</figcaption><img src="media/VANISH.gif" alt="Персонаж стрибає з вежі на фіолетову платформу, вона зникає, і персонаж падає вниз" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="busy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Змінна busy — «зайнято»</h3>
+      <p>Touched спрацьовує на <b>кожен дотик</b> ноги чи руки — десятки разів за секунду!</p>
+      <table class="keys">
+        <tr><td><code>local busy = false</code></td><td>на старті пастка вільна</td></tr>
+        <tr><td><code>busy == false</code></td><td>працюємо, тільки якщо вільна</td></tr>
+        <tr><td><code>busy = true</code></td><td>зайнято — інші дотики чекають</td></tr>
+        <tr><td><code>busy = false</code></td><td>наприкінці знову вільна</td></tr>
+      </table>
+      <p class="note">У прискорювачі ту саму роль грає перевірка <code>WalkSpeed == 16</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>busy у скрипті платформи</figcaption><img src="media/EDITOR.png" alt="Редактор скриптів: скрипт платформи з рядками local busy = false, busy = true і busy = false" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Парк пасток»</h2>
+      <p>Розженися на прискорювачі, злети з батута на вежу й пробіжи по скляних платформах до прапорця, поки вони не зникли!</p>
+      <ul class="tags"><li>7 кроків</li><li>3 скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/RUN.gif" alt="Персонаж пробігає прискорювач, стрибає на батуті й приземляється на вежу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Прискорювач</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Explorer: Workspace → <b>+</b> → <b>Folder</b> → <b>Park</b></li><li>Part у Park: Size <b>14, 1, 10</b></li><li>Material <b>Neon</b>, колір <b>[60, 220, 90]</b></li><li>Name <b>SpeedPad</b>, Anchored</li><li>Постав поруч зі SpawnLocation</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S1a.png" alt="Properties прискорювача: колір [60, 220, 90], Neon, Name SpeedPad, Size 14, 1, 10, Anchored" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 10 хв</p>
+      <h3>Батут і вежа</h3>
+      <ol class="chips"><li>Part → Shape <b>Cylinder</b></li><li>Size <b>1, 10, 10</b>, Orientation <b>0, 0, 90</b> — лежить «млинцем»</li><li>Material <b>Fabric</b>, синій, Name <b>Trampoline</b></li><li>Вежа: Part <b>12, 24, 12</b> · Slate → <b>Tower</b></li><li>Вежа — одразу за батутом</li><li>Усе Anchored</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S2a.png" alt="Properties батута: Fabric, Name Trampoline, Size 1, 10, 10, Anchored, Shape Cylinder" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Скляні платформи й фініш</h3>
+      <ol class="chips"><li>Part <b>6, 1, 6</b> · <b>Glass</b>, фіолетова</li><li>Name <b>Vanish1</b>, Anchored</li><li>Постав на висоті вершини вежі</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> двічі → <b>Vanish2</b>, <b>Vanish3</b>, розстав із проміжками</li><li>Друга вежа <b>Goal</b> + жовтий Neon-прапорець <b>Flag</b></li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S3a.png" alt="Properties платформи: Glass, колір [170, 120, 255], Name Vanish1, Size 6, 1, 6, Anchored" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S0.jpg" alt="Готовий парк: прискорювач, батут, вежа, три платформи й фініш" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв · Скрипт 1</p>
+      <h3>Прискорювач</h3>
+      <ol class="chips"><li>SpeedPad → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — пробіжи по зеленому</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-speed">Копіювати</button></div><pre><code>-- Прискорювач: 3 секунди супершвидкості!
+local pad = script.Parent
+pad.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and humanoid.WalkSpeed == 16 then
+		humanoid.WalkSpeed = 45
+		pad.Color = Color3.fromRGB(255, 220, 50)
+		task.wait(3)
+		humanoid.WalkSpeed = 16
+		pad.Color = Color3.fromRGB(60, 220, 90)
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>WalkSpeed == 16</code> — прискорюємо, тільки якщо ще не прискорений</li>
+        <li>Жовтий колір — прискорювач «працює»</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у SpeedPad</figcaption><img src="media/S4a.png" alt="Explorer: у папці Park деталь SpeedPad, а в ній Script" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/SPEED.gif" alt="Прискорювач жовтіє, і персонаж біжить утричі швидше" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · Скрипт 2</p>
+      <h3>Батут</h3>
+      <ol class="chips"><li>Trampoline → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — розженися й стрибни на батут</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-tramp">Копіювати</button></div><pre><code>-- Батут: підкидає високо вгору!
+local trampoline = script.Parent
+local power = 120
+trampoline.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.UseJumpPower = true
+		humanoid.JumpPower = power
+		humanoid.Jump = true
+		task.wait(1)
+		humanoid.JumpPower = 50
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>power</code> — сила стрибка: зміни й подивись, що буде</li>
+        <li><code>UseJumpPower = true</code> — використовуй саме JumpPower</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у Trampoline</figcaption><img src="media/S5a.png" alt="Explorer: Script лежить усередині Trampoline" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/TRAMP.gif" alt="Персонаж злітає з батута на вежу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 15 хв · Скрипт 3</p>
+      <h3>Платформи, що зникають</h3>
+      <ol class="chips"><li>Vanish1 → <b>+</b> → <b>Script</b>, встав код</li><li>Script → <kbd>Ctrl</kbd> + <kbd>C</kbd></li><li>Vanish2 → <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>, так само у Vanish3</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 3</span><button class="copy" type="button" id="copy-vanish">Копіювати</button></div><pre><code>-- Платформа, що зникає з-під ніг!
+local platform = script.Parent
+local busy = false
+platform.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and busy == false then
+		busy = true
+		for i = 1, 10 do
+			platform.Transparency = i / 10
+			task.wait(0.05)
+		end
+		platform.CanCollide = false
+		task.wait(3)
+		platform.CanCollide = true
+		platform.Transparency = 0
+		busy = false
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>i / 10</code> — прозорість 0.1, 0.2 … 1</li>
+        <li>Через 3 секунди платформа повертається</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у кожній платформі</figcaption><img src="media/S6a.png" alt="Explorer: Script лежить усередині Vanish1" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/VANISH.gif" alt="Платформа тане, і персонаж падає вниз" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Прискорювач → батут → вежа</li><li>Біжи по платформах до прапорця</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Прискорювач жовтіє й розганяє</li>
+        <li>Батут закидає на вежу</li>
+        <li>Платформи тануть і повертаються</li>
+        <li>До прапорця можна добігти</li>
+        <li>Гру збережено</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Повний пробіг</figcaption><img src="media/RUN.gif" alt="Персонаж пробігає прискорювач і злітає з батута на вежу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Нічого не відбувається</td><td>Script має лежати <b>всередині</b> деталі, а не поруч у Workspace</td></tr>
+    <tr><td>Батут не долітає до вежі</td><td>Збільш <code>power</code> до 140 або постав вежу ближче</td></tr>
+    <tr><td>Прискорювач не вимикається</td><td>Перевір, що в кінці <code>WalkSpeed = 16</code>, а не 45</td></tr>
+    <tr><td>Платформа блимає без кінця</td><td>Немає <code>busy = true</code> на початку або <code>busy = false</code> в кінці</td></tr>
+    <tr><td>Платформа не повертається</td><td>Після <code>task.wait(3)</code> мають бути <code>CanCollide = true</code> і <code>Transparency = 0</code></td></tr>
+    <tr><td>Зникає лише перша платформа</td><td>Встав Script ще у Vanish2 і Vanish3</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Ракета-батут:</b> <code>power = 200</code></p>
+      <p><b>Турбо:</b> <code>WalkSpeed = 80</code> у прискорювачі</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Більше платформ:</b> зроби 6 і розстав зиґзагом</p>
+      <p><b>Швидше тане:</b> <code>task.wait(0.02)</code> у циклі</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Сповільнювач:</b> червона пастка, що робить <code>WalkSpeed = 5</code> на 3 секунди. Скопіюй Скрипт 1 і зміни числа</p>
+      <p><b>Батут блимає:</b> додай у Скрипт 2 після <code>humanoid.Jump = true</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-flash">Копіювати</button></div><pre><code>trampoline.Color = Color3.fromRGB(255, 120, 220)
+task.wait(0.3)
+trampoline.Color = Color3.fromRGB(40, 120, 255)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Подія Touched</li><li>Humanoid: WalkSpeed, JumpPower</li><li>Transparency і CanCollide</li><li>Цикл for</li><li>Змінна busy</li><li>Paste Into</li></ul>
+  <p><b>Наступного уроку:</b> більше подій і взаємодій у грі.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 6. Усі три скрипти перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
