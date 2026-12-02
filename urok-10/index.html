@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 10. Міні-проєкт «Obby 2.0»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 10: міні-проєкт Obby 2.0 — теги CollectionService, чекпоінти з таблицею Stage, відродження на чекпоінті й обертова лава-балка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 10 з 20 · Roblox Studio · Міні-проєкт</p>
+    <h1>Obby 2.0</h1>
+    <p class="lead">Половина курсу позаду! Збираємо все вивчене в справжній обі: лава, камені, обертова балка, чекпоінти й таблиця етапів. А ще вчимося новому трюку — <b>тегам</b>: один скрипт для всієї лави одразу.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 20 хв</li><li>практика 70 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#povtor">Що ми вже вміємо</a>
+  <a href="#tegy">Теги</a>
+  <a href="#etapy">Етапи й відродження</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-проєкт</a>
+  <a href="#krok-1">Крок 1 · Траса</a>
+  <a href="#krok-2">Крок 2 · Теги Lava</a>
+  <a href="#krok-3">Крок 3 · Чекпоінти</a>
+  <a href="#krok-4">Крок 4 · Скрипт лави</a>
+  <a href="#krok-5">Крок 5 · Скрипт етапів</a>
+  <a href="#krok-6">Крок 6 · Скрипт балки</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">обі з етапами</span>: упав у лаву — повертаєшся на останній чекпоінт, а не на старт.</p>
+      <ul class="facts">
+        <li><b>Теги</b> — одна мітка «Lava» на багатьох деталях</li>
+        <li><b>CollectionService</b> — знаходить усі деталі з тегом</li>
+        <li><b>Stage</b> — етап у таблиці очок</li>
+        <li><b>CharacterAdded</b> — гравець відродився</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Траса Obby 2.0</figcaption><img src="media/S0.jpg" alt="Довга помаранчева смуга лави, над нею сірі камені, сині чекпоінти, палуба з червоною обертовою балкою, кам’яні стовпи й жовтий фініш із зеленим прапорцем" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="povtor" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Що ми вже вміємо</h3>
+      <table class="props">
+        <tr><th>Урок</th><th>Що беремо в обі</th></tr>
+        <tr><td>4</td><td>лава: <code>Health = 0</code></td></tr>
+        <tr><td>6</td><td>події <code>Touched</code> і Humanoid</td></tr>
+        <tr><td>7</td><td>обертання <code>CFrame.Angles</code></td></tr>
+        <tr><td>8</td><td>умови <code>if … then</code></td></tr>
+        <tr><td>9</td><td><code>leaderstats</code> і цикл <code>for</code></td></tr>
+      </table>
+      <p class="note">Сьогодні нового небагато — головне скласти все разом і зробити гру, у яку цікаво грати.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Камені над лавою → перший чекпоінт</figcaption><img src="media/STONES.gif" alt="Персонаж стрибає по каменях над лавою, стає на синій чекпоінт, і той загоряється зеленим, а Stage у таблиці стає 1" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tegy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Теги — мітки на деталях</h3>
+      <p>Лава лежить у різних місцях: смуга внизу, обертова балка… Замість скрипта в кожній — ставимо всім <b>тег</b> <code>Lava</code>.</p>
+      <table class="keys">
+        <tr><td><b>Properties → Tags → +</b></td><td>додати тег деталі</td></tr>
+        <tr><td><code>CollectionService</code></td><td>служба, що знає всі теги</td></tr>
+        <tr><td><code>GetTagged("Lava")</code></td><td>список усіх деталей із тегом</td></tr>
+      </table>
+      <p class="callout info"><b>Суперсила:</b> нова лава? Просто додай їй тег — скрипт міняти не треба!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Один скрипт на всю лаву</figcaption><img src="media/ED_LAVA.png" alt="Редактор скриптів: CollectionService, цикл for по GetTagged(&quot;Lava&quot;), Touched ставить Health = 0" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="etapy" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + пам’ять</p>
+      <h3>Етапи й відродження</h3>
+      <ol class="chips"><li>Чекпоінти звуться числами: <b>1</b>, <b>2</b>, <b>3</b></li><li>Торкнувся чекпоінта з більшим числом — <b>Stage</b> росте</li><li>Гравець відродився (<code>CharacterAdded</code>) — переносимо його на чекпоінт із номером Stage</li></ol>
+      <table class="keys">
+        <tr><td><code>tonumber("2")</code></td><td>текст → число 2</td></tr>
+        <tr><td><code>tostring(2)</code></td><td>число → текст "2"</td></tr>
+        <tr><td><code>PivotTo</code></td><td>перенести персонажа</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Упав у лаву — повернувся на чекпоінт</figcaption><img src="media/RESPAWN.gif" alt="Персонаж сходить із зеленого чекпоінта в лаву, розпадається, і за мить з’являється знову на тому ж чекпоінті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 70 хвилин</p>
+      <h2>Міні-проєкт «Obby 2.0»</h2>
+      <p>Камені над лавою, обертова лава-балка, стовпи вгору — і фініш із прапорцем. Таблиця угорі праворуч показує, на якому ти етапі.</p>
+      <ul class="tags"><li>7 кроків</li><li>3 скрипти</li><li>3 етапи</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Повний прохід: камені, чекпоінт 1, падіння в лаву й відродження, обертова балка, чекпоінт 2, стовпи й фініш — Stage 3" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 15 хв</p>
+      <h3>Траса</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd>; Folder <b>Obby</b></li><li>Лава: <b>104, 1, 16</b> · Neon <b>[255, 90, 20]</b>, Position <b>60, 0.1, 0</b> → <b>Lava</b></li><li>Камені <b>5, 2, 5</b> · Slate на X = <b>13, 21, 29</b> → Stone1…3</li><li>Палуба <b>20, 2, 10</b> на X = <b>56</b> → <b>Deck</b></li><li>Балка <b>16, 1, 1</b> · Neon червона, Position <b>56, 2.5, -5</b> → <b>Spinner</b></li><li>Стовпи <b>4, 3, 4</b> (X = 83) і <b>4, 5, 4</b> (X = 91)</li></ol>
+      <p class="note">Усе Anchored! Між деталями — 3–4 стади: перестрибнути можна.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Що лежить в Obby й Checkpoints</figcaption><img src="media/EX_OBBY.png" alt="Explorer: папка Checkpoints з деталями 1, 2, 3 і папка Obby з Deck, Flag, Lava, Pillar1, Pillar2, Post, Spinner зі Script і каменями" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 5 хв</p>
+      <h3>Тег Lava</h3>
+      <ol class="chips"><li>Вибери <b>Lava</b></li><li>Properties → у самому низу <b>Tags</b> → <b>+</b></li><li>Напиши <b>Lava</b>, <kbd>Enter</kbd></li><li>Те саме для <b>Spinner</b></li></ol>
+      <p class="note">Тег пишемо однаково всюди: <b>Lava</b> з великої літери.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Тег у Properties</figcaption><img src="media/S1a.png" alt="Properties лави: Neon, колір [255, 90, 20], Size 104, 1, 16, Anchored, а в розділі Tags — Lava" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Чекпоінти</h3>
+      <ol class="chips"><li>Workspace → <b>+</b> → <b>Folder</b> → <b>Checkpoints</b></li><li>Part <b>8, 2, 8</b> · синій, Position <b>39, 1, 0</b> → Name <b>1</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> → X = <b>73</b>, Name <b>2</b></li><li>Фініш <b>10, 6, 10</b> · жовтий, X = <b>102</b> → Name <b>3</b></li><li>Прапорець на фініші — для краси</li></ol>
+      <p class="note">Назва — це <b>номер етапу</b>. Скрипт читає її як число.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Чекпоінт із назвою «1»</figcaption><img src="media/S2a.png" alt="Properties чекпоінта: колір [90, 120, 200], SmoothPlastic, Name 1, Parent Checkpoints, Size 8, 2, 8, Position 39, 1, 0" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв · Скрипт 1</p>
+      <h3>Уся лава одним скриптом</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Lava</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-lava">Копіювати</button></div><pre><code>-- Лава: усе з тегом Lava вбиває
+local CollectionService = game:GetService("CollectionService")
+for _, part in CollectionService:GetTagged("Lava") do
+	part.Touched:Connect(function(hit)
+		local humanoid = hit.Parent:FindFirstChild("Humanoid")
+		if humanoid then
+			humanoid.Health = 0
+		end
+	end)
+end</code></pre></div>
+      <ul class="explain">
+        <li>Ні слова про смугу чи балку — лише тег</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипти в ServerScriptService</figcaption><img src="media/EX_SSS.png" alt="Explorer: у ServerScriptService лежать скрипти Lava і Stages" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Лава працює</figcaption><img src="media/RESPAWN.gif" alt="Персонаж падає в лаву й гине" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 15 хв · Скрипт 2</p>
+      <h3>Етапи</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Stages</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-stages">Копіювати</button></div><pre><code>-- Етапи: таблиця Stage, чекпоінти й відродження
+local Players = game:GetService("Players")
+local checkpoints = workspace.Checkpoints
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+	local stage = Instance.new("IntValue")
+	stage.Name = "Stage"
+	stage.Value = 0
+	stage.Parent = leaderstats
+	player.CharacterAdded:Connect(function(character)
+		local checkpoint = checkpoints:FindFirstChild(tostring(stage.Value))
+		if checkpoint then
+			task.wait(0.1)
+			character:PivotTo(checkpoint.CFrame + Vector3.new(0, 4, 0))
+		end
+	end)
+end)
+for _, checkpoint in checkpoints:GetChildren() do
+	checkpoint.Touched:Connect(function(hit)
+		local player = Players:GetPlayerFromCharacter(hit.Parent)
+		local number = tonumber(checkpoint.Name)
+		if player and number &gt; player.leaderstats.Stage.Value then
+			player.leaderstats.Stage.Value = number
+			checkpoint.Material = Enum.Material.Neon
+			checkpoint.Color = Color3.fromRGB(80, 220, 100)
+		end
+	end)
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Stage росте, чекпоінт зеленіє</figcaption><img src="media/STONES.gif" alt="Персонаж доходить до чекпоінта 1, той стає зеленим, Stage = 1" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Фініш — Stage 3</figcaption><img src="media/FINISH.gif" alt="Персонаж стрибає по стовпах на жовтий фініш, той стає зеленим, Stage = 3" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 5 хв · Скрипт 3</p>
+      <h3>Обертова лава-балка</h3>
+      <ol class="chips"><li>Spinner → <b>+</b> → <b>Script</b>, встав код</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 3</span><button class="copy" type="button" id="copy-spin">Копіювати</button></div><pre><code>-- Обертова лава-балка
+local bar = script.Parent
+while true do
+	bar.CFrame = bar.CFrame * CFrame.Angles(0, math.rad(1), 0)
+	task.wait()
+end</code></pre></div>
+      <ul class="explain">
+        <li>Убиває балку тег <b>Lava</b> — тут лише обертання</li>
+        <li>Біжи краєм палуби, коли балка далеко</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Проскоч повз балку</figcaption><img src="media/SPIN.gif" alt="Червона балка крутиться над палубою, персонаж чекає й пробігає краєм до чекпоінта 2" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Пройди обі, раз навмисно впади в лаву</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Лава й балка вбивають</li>
+        <li>Чекпоінт зеленіє, Stage росте</li>
+        <li>Після смерті — на останньому чекпоінті</li>
+        <li>На фініші Stage = 3</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Уся траса від старту до фінішу</figcaption><img src="media/FULL.gif" alt="Персонаж проходить усю трасу до фінішу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Балка не вбиває</td><td>Додай їй тег <b>Lava</b> — так само, як смузі</td></tr>
+    <tr><td>Лава не вбиває</td><td>Тег написано по-іншому? Має бути <b>Lava</b> — і в Tags, і в скрипті</td></tr>
+    <tr><td>Stage не росте</td><td>Назви чекпоінтів — лише цифри: <b>1</b>, <b>2</b>, <b>3</b></td></tr>
+    <tr><td>Відроджуєшся на старті</td><td>Чекпоінти мають лежати в папці <b>Checkpoints</b></td></tr>
+    <tr><td>Не вистачає стрибка</td><td>Зменш проміжок між деталями до 3 стадів</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Ще лава:</b> додай тег <b>Lava</b> стовпчику <b>Post</b> — без жодного рядка коду</p>
+      <p><b>Шалена балка:</b> <code>math.rad(2)</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Ще етап:</b> склонуй чекпоінт, назви <b>4</b>, а фініш перейменуй на <b>5</b></p>
+      <p><b>Свій рівень:</b> додай між чекпоінтами пастки з уроків 6–7</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Іскри переможцю:</b> у Скрипті 2 встав після <code>checkpoint.Color = …</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-win">Копіювати</button></div><pre><code>if number == 3 then
+	local sparkles = Instance.new("Sparkles")
+	sparkles.Parent = hit.Parent.HumanoidRootPart
+end</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Теги й CollectionService</li><li>GetTagged</li><li>Stage у leaderstats</li><li>CharacterAdded</li><li>tonumber і tostring</li><li>PivotTo</li></ul>
+  <p><b>Наступного уроку:</b> Інтерфейс — власні кнопки й написи на екрані (ScreenGui).</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 10. Усі три скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
