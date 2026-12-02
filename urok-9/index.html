@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 9. Збирай монети</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 9: таблиця очок leaderstats, цикл for по GetChildren і порівняння &gt;= — монети, лічильник і ворота скарбниці.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 9 з 20 · Roblox Studio</p>
+    <h1>Збирай монети</h1>
+    <p class="lead">У грі з’являється рахунок! Збираємо золоті монети, стежимо за таблицею очок угорі праворуч, а ворота скарбниці пускають лише багатіїв — тих, хто зібрав 10 монет.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#leaderstats">Таблиця очок</a>
+  <a href="#cykl">Цикл по папці</a>
+  <a href="#porivnyannya">Більше чи менше</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Монети</a>
+  <a href="#krok-2">Крок 2 · Скарбниця</a>
+  <a href="#krok-3">Крок 3 · Скрипт очок</a>
+  <a href="#krok-4">Крок 4 · Скрипт монет</a>
+  <a href="#krok-5">Крок 5 · Скрипт воріт</a>
+  <a href="#krok-6">Крок 6 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">доріжку монет</span> і скарбницю, куди пускають лише з 10 монетами.</p>
+      <ul class="facts">
+        <li><b>leaderstats</b> — таблиця очок угорі праворуч</li>
+        <li><b>IntValue</b> — коробочка для цілого числа</li>
+        <li><b>for … in GetChildren()</b> — один скрипт на всі монети</li>
+        <li><b>&gt;=</b> — «більше або дорівнює»</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Доріжка монет і скарбниця</figcaption><img src="media/S0.jpg" alt="Від точки появи тягнеться зигзаг із дванадцяти золотих монет до кам’яної скарбниці із золотими воротами й табличкою «Потрібно 10 монет»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="leaderstats" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Таблиця очок — leaderstats</h3>
+      <p>Roblox сам показує таблицю, якщо в гравці є папка з назвою <code>leaderstats</code> — саме так, маленькими літерами.</p>
+      <table class="keys">
+        <tr><td><code>PlayerAdded</code></td><td>гравець зайшов у гру</td></tr>
+        <tr><td><code>Instance.new("Folder")</code></td><td>створити папку</td></tr>
+        <tr><td><code>Instance.new("IntValue")</code></td><td>створити число</td></tr>
+        <tr><td><code>coins.Value</code></td><td>саме число в коробочці</td></tr>
+      </table>
+      <p class="callout info"><b>Важливо!</b> Цей скрипт лежить у <b>ServerScriptService</b> — він для всієї гри, а не для однієї деталі.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт таблиці очок</figcaption><img src="media/ED_LS.png" alt="Редактор скриптів: PlayerAdded створює папку leaderstats і число Coins зі значенням 0" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Монети рахуються в таблиці</figcaption><img src="media/COINS.gif" alt="Персонаж біжить зигзагом по монетах, вони зникають, а число Coins у таблиці праворуч зростає до 12" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cykl" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Цикл по папці</h3>
+      <p>Монет 12. Писати 12 скриптів? Ні! Один скрипт обходить усі деталі в папці:</p>
+      <p><code>for _, coin in folder:GetChildren() do</code></p>
+      <table class="keys">
+        <tr><td><code>GetChildren()</code></td><td>список усього в папці</td></tr>
+        <tr><td><code>coin</code></td><td>по черзі — кожна монета</td></tr>
+        <tr><td><code>IsA("BasePart")</code></td><td>це деталь? (а не сам скрипт)</td></tr>
+      </table>
+      <p class="note">Додав 13-ту монету в папку — вона теж запрацює, скрипт міняти не треба.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Один скрипт на всі монети</figcaption><img src="media/ED_COINS.png" alt="Редактор скриптів: цикл for по folder:GetChildren(), у кожної монети Touched, який додає 1 до Coins" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="porivnyannya" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + умови</p>
+      <h3>Більше чи менше?</h3>
+      <table class="props">
+        <tr><th>Знак</th><th>Що питає</th></tr>
+        <tr><td><code>==</code></td><td>дорівнює?</td></tr>
+        <tr><td><code>&gt;=</code></td><td>більше або дорівнює?</td></tr>
+        <tr><td><code>&lt;</code></td><td>менше?</td></tr>
+        <tr><td><code>and</code></td><td>обидві умови правда?</td></tr>
+      </table>
+      <p><code>if coins.Value &gt;= 10 then</code> — пустити, якщо монет 10 <b>або більше</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>0 монет — ворота не пускають</figcaption><img src="media/NOCOINS.gif" alt="Персонаж без монет натискає E біля воріт, і табличка пише «Треба ще: 10»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Скарбниця»</h2>
+      <p>Збери монети на доріжці, стеж за рахунком угорі праворуч. Є 10? Біжи до воріт, натисни <kbd>E</kbd> — і заходь до діаманта!</p>
+      <ul class="tags"><li>6 кроків</li><li>3 скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Повна гра: персонаж збирає 12 монет, ворота відчиняються, і він заходить до фіолетового діаманта" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 6 · 15 хв</p>
+      <h3>Золоті монети</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Workspace → <b>+</b> → <b>Folder</b> → <b>Coins</b></li><li>Part у Coins → Shape <b>Cylinder</b>, Size <b>0.6, 3, 3</b></li><li>Orientation <b>0, 90, 0</b>, колір <b>[255, 205, 40]</b></li><li><b>CanCollide — вимкнути</b>, Anchored ✓, Name <b>Coin</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — ще 11 монет зигзагом від X = 10 до 54</li></ol>
+      <p class="note">CanCollide вимкнено — крізь монету можна пробігти, а <code>Touched</code> усе одно спрацює.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Властивості монети</figcaption><img src="media/S1a.png" alt="Properties монети: колір [255, 205, 40], Name Coin, Size 0.6, 3, 3, Orientation 0, 90, 0, CanCollide вимкнено, Anchored, Shape Cylinder" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 6 · 15 хв</p>
+      <h3>Скарбниця й ворота</h3>
+      <ol class="chips"><li>Folder <b>Treasury</b>: підлога <b>16, 1, 16</b> · Marble на X = 68</li><li>Стіни Cobblestone висотою <b>10</b>, у передній — прохід <b>6</b> стадів</li><li>Ворота <b>1, 8, 6</b> · DiamondPlate <b>[215, 170, 60]</b>, Position <b>59.5, 4, 0</b> → <b>Gate</b></li><li>Gate → <b>ProximityPrompt</b>: <b>Відчинити</b> / <b>Ворота</b></li><li>Gate → <b>BillboardGui</b> <b>Sign</b> → <b>TextLabel</b> <b>Label</b>: «Потрібно 10 монет»</li><li>Усередині — діамант <b>Gem</b>: Neon, фіолетовий, + Sparkles</li></ol>
+      <p class="note">Табличку й підказку E робимо так само, як на уроці 8.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Що лежить у Treasury</figcaption><img src="media/EX_GATE.png" alt="Explorer: папка Treasury, у ній Floor, Gate із ProximityPrompt, Script і Sign, Gem і стіни" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 3 з 6 · 10 хв · Скрипт 1</p>
+      <h3>Таблиця очок</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Leaderstats</b></li><li><kbd>F5</kbd> — угорі праворуч з’явиться Coins: 0</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-ls">Копіювати</button></div><pre><code>-- Таблиця очок: у кожного гравця є монети
+game.Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Value = 0
+	coins.Parent = leaderstats
+end)</code></pre></div>
+      <ul class="explain">
+        <li>Назва <code>"leaderstats"</code> — тільки так, інакше таблиці не буде</li>
+        <li><code>"Coins"</code> — так буде підписана колонка</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт у ServerScriptService</figcaption><img src="media/EX_SSS.png" alt="Explorer: у ServerScriptService лежить скрипт Leaderstats" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 6 · 10 хв · Скрипт 2</p>
+      <h3>Монети, що рахуються</h3>
+      <ol class="chips"><li>Папка <b>Coins</b> → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — бігай по монетах</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-coins">Копіювати</button></div><pre><code>-- Монети: торкнись, щоб зібрати
+local folder = script.Parent
+for _, coin in folder:GetChildren() do
+	if coin:IsA("BasePart") then
+		coin.Touched:Connect(function(hit)
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			if player and coin.Transparency == 0 then
+				coin.Transparency = 1
+				player.leaderstats.Coins.Value = player.leaderstats.Coins.Value + 1
+				task.wait(10)
+				coin.Transparency = 0
+			end
+		end)
+	end
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>Transparency == 0</code> — монета видима, тож її ще не взяли</li>
+        <li>Через 10 секунд монета повертається</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script лежить у папці Coins</figcaption><img src="media/EX_COINS.png" alt="Explorer: папка Coins, у ній Script і дванадцять Coin" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/COINS.gif" alt="Монети зникають під персонажем, а рахунок Coins зростає" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 6 · 10 хв · Скрипт 3</p>
+      <h3>Ворота для багатіїв</h3>
+      <ol class="chips"><li>Gate → <b>+</b> → <b>Script</b>, встав код</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 3</span><button class="copy" type="button" id="copy-gate">Копіювати</button></div><pre><code>-- Ворота скарбниці: відчиняються, якщо є 10 монет
+local gate = script.Parent
+local prompt = gate.ProximityPrompt
+local label = gate.Sign.Label
+prompt.Triggered:Connect(function(player)
+	local coins = player.leaderstats.Coins
+	if coins.Value &gt;= 10 then
+		label.Text = "Заходь!"
+		gate.Transparency = 0.8
+		gate.CanCollide = false
+		task.wait(3)
+		gate.Transparency = 0
+		gate.CanCollide = true
+		label.Text = "Потрібно 10 монет"
+	else
+		label.Text = "Треба ще: " .. (10 - coins.Value)
+		task.wait(2)
+		label.Text = "Потрібно 10 монет"
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>10 - coins.Value</code> — скільки ще бракує</li>
+        <li><code>..</code> склеює текст і число</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Без монет</figcaption><img src="media/NOCOINS.gif" alt="З нулем монет табличка пише «Треба ще: 10»" loading="lazy"></figure>
+      <figure class="shot"><figcaption>З 12 монетами</figcaption><img src="media/GATE.gif" alt="З 12 монетами ворота стають прозорими, табличка пише «Заходь!», і персонаж заходить до діаманта" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 6 з 6 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Спершу ворота з 0 монет, потім збери 10</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Угорі праворуч є Coins</li>
+        <li>Монета зникає й додає 1</li>
+        <li>Через 10 секунд монета повертається</li>
+        <li>Без 10 монет: «Треба ще: …»</li>
+        <li>З 10 монетами ворота пускають</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Уся гра від початку до кінця</figcaption><img src="media/FULL.gif" alt="Персонаж збирає монети, відчиняє ворота й заходить до діаманта" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Немає таблиці очок</td><td>Папка має зватися <code>leaderstats</code> — маленькими літерами, без помилок</td></tr>
+    <tr><td>Скрипт 1 не працює</td><td>Він має лежати в <b>ServerScriptService</b>, а не в Workspace</td></tr>
+    <tr><td>Об монету спотикаєшся</td><td>Вимкни <b>CanCollide</b></td></tr>
+    <tr><td>Одна монета дає багато очок</td><td>Перевір <code>coin.Transparency == 0</code> в умові</td></tr>
+    <tr><td>Працює лише одна монета</td><td>Script має лежати в папці Coins, а монети — поруч із ним</td></tr>
+    <tr><td>Помилка «Coins is not a valid member»</td><td>У Скрипті 1 і 2 однакова назва: <code>"Coins"</code></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Швидкі монети:</b> у Скрипті 2 зроби <code>task.wait(3)</code></p>
+      <p><b>Дешевий вхід:</b> у Скрипті 3 заміни обидва <code>10</code> на <code>5</code> (і текст таблички)</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Монети крутяться:</b> додай у папку Coins ще один Script</p>
+      <div class="code"><div class="code-bar"><span>Скрипт</span><button class="copy" type="button" id="copy-spin">Копіювати</button></div><pre><code>-- Монети крутяться
+local folder = script.Parent
+while true do
+	for _, coin in folder:GetChildren() do
+		if coin:IsA("BasePart") then
+			coin.CFrame = coin.CFrame * CFrame.Angles(0, math.rad(3), 0)
+		end
+	end
+	task.wait()
+end</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Діамант +10:</b> встав Script у Gem</p>
+      <div class="code"><div class="code-bar"><span>Скрипт</span><button class="copy" type="button" id="copy-gem">Копіювати</button></div><pre><code>-- Діамант: +10 монет
+local gem = script.Parent
+gem.Touched:Connect(function(hit)
+	local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+	if player and gem.Transparency == 0 then
+		gem.Transparency = 1
+		player.leaderstats.Coins.Value = player.leaderstats.Coins.Value + 10
+		task.wait(15)
+		gem.Transparency = 0
+	end
+end)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>leaderstats</li><li>IntValue і .Value</li><li>PlayerAdded</li><li>for … in GetChildren()</li><li>GetPlayerFromCharacter</li><li>&gt;= і and</li></ul>
+  <p><b>Наступного уроку:</b> міні-проєкт «Obby 2.0» — збираємо все вивчене в одну гру.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 9. Усі три скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
