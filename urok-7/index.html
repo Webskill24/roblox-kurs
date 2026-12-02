@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 7. Рух і цикли</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 7: цикл while, task.wait і TweenService — ліфт, обертова балка, мигаючий міст і рухомі стіни.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 7 з 20 · Roblox Studio</p>
+    <h1>Рух і цикли</h1>
+    <p class="lead">Оживляємо деталі: ліфт сам їздить угору й униз, балка крутиться, міст то з’являється, то зникає, а стіни їздять туди й назад. Усе це — цикли й TweenService!</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#while">Цикл while</a>
+  <a href="#tween">TweenService</a>
+  <a href="#tweeninfo">TweenInfo</a>
+  <a href="#oberty">Обертання</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Ліфт і палуба</a>
+  <a href="#krok-2">Крок 2 · Балка</a>
+  <a href="#krok-3">Крок 3 · Міст і стіни</a>
+  <a href="#krok-4">Крок 4 · Скрипт ліфта</a>
+  <a href="#krok-5">Крок 5 · Скрипт балки</a>
+  <a href="#krok-6">Крок 6 · Скрипт мосту</a>
+  <a href="#krok-7">Крок 7 · Скрипт стін</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">фабрику рухів</span>: деталі рухаються самі, без гравця.</p>
+      <ul class="facts">
+        <li><b>while true do</b> — повторювати вічно</li>
+        <li><b>task.wait</b> — пауза, щоб гра не зависла</li>
+        <li><b>TweenService</b> — плавний рух із точки А в точку Б</li>
+        <li><b>CFrame.Angles</b> — поворот деталі</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Фабрика рухів</figcaption><img src="media/S0.jpg" alt="Старт, жовтий ліфт, палуба з червоною балкою, зелений міст, довга палуба з двома рожевими стінами й фініш із жовтим прапорцем" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="while" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Цикл while — «поки правда, повторюй»</h3>
+      <p><code>while true do … end</code> повторює все всередині <b>без кінця</b>, поки йде гра.</p>
+      <table class="keys">
+        <tr><td><code>while true do</code></td><td>початок вічного циклу</td></tr>
+        <tr><td><code>task.wait(2)</code></td><td>чекати 2 секунди</td></tr>
+        <tr><td><code>end</code></td><td>кінець — і знову на початок</td></tr>
+      </table>
+      <p class="callout info"><b>Важливо!</b> У вічному циклі завжди має бути <code>task.wait</code>. Без нього Studio зависне.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Міст: 2 секунди є, 2 секунди немає</figcaption><img src="media/BRIDGE.gif" alt="Міст стає червоним і прозорим, потім зеленим, і персонаж перебігає по ньому" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Цикл у скрипті мосту</figcaption><img src="media/ED_BRIDGE.png" alt="Редактор скриптів: while true do, зелений міст, task.wait(2), червоний прозорий міст, task.wait(2), end" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tween" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>TweenService — плавний рух</h3>
+      <p><b>Tween</b> (твін) плавно змінює властивість деталі — наприклад, <code>Position</code>.</p>
+      <ol class="chips"><li><code>TweenInfo.new(3)</code> — їхати 3 секунди</li><li><code>TweenService:Create(деталь, info, ціль)</code> — створити рух</li><li><code>:Play()</code> — поїхали!</li><li><code>.Completed:Wait()</code> — дочекатися кінця</li></ol>
+      <p class="note">Ліфт штовхає гравця вгору. А от платформа, що їде вбік, гравця <b>не везе</b> — вона виїде з-під ніг. Тому вбік у нас їздять стіни-перешкоди.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Ліфт підіймає на палубу</figcaption><img src="media/LIFT.gif" alt="Персонаж заходить на жовтий ліфт, той плавно підіймається, і персонаж сходить на палубу" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Скрипт ліфта</figcaption><img src="media/ED_LIFT.png" alt="Редактор скриптів: TweenService, TweenInfo.new(3), твіни up і down у циклі while" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tweeninfo" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + деталі</p>
+      <h3>TweenInfo: як саме рухатися</h3>
+      <p><code>TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)</code></p>
+      <table class="props">
+        <tr><th>Число</th><th>Що означає</th></tr>
+        <tr><td><code>2</code></td><td>секунди в дорозі</td></tr>
+        <tr><td><code>Sine</code>, <code>InOut</code></td><td>плавно розганяється й гальмує</td></tr>
+        <tr><td><code>-1</code></td><td>повторювати вічно</td></tr>
+        <tr><td><code>true</code></td><td>їхати назад</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Стіни їздять туди й назад</figcaption><img src="media/SLIDE.gif" alt="Дві рожеві стіни їздять поперек доріжки, персонаж чекає й проскакує між ними до фінішу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="oberty" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Обертання: CFrame.Angles</h3>
+      <p><code>CFrame</code> — де деталь і куди вона повернута. Множимо на поворот — деталь повертається:</p>
+      <p><code>bar.CFrame = bar.CFrame * CFrame.Angles(0, math.rad(1), 0)</code></p>
+      <table class="keys">
+        <tr><td><code>math.rad(1)</code></td><td>1 градус</td></tr>
+        <tr><td><code>(0, …, 0)</code></td><td>крутимо навколо осі Y — як карусель</td></tr>
+        <tr><td><code>task.wait()</code></td><td>найкоротша пауза: ~60 разів за секунду</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Балка крутиться — проскоч вчасно!</figcaption><img src="media/SPIN.gif" alt="Червона балка крутиться над палубою, персонаж чекає й пробігає, коли вона далеко" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Фабрика рухів»</h2>
+      <p>Підіймись ліфтом, проскоч повз обертову балку, перебіжи міст, поки він зелений, прослизни між стінами — і торкнися прапорця!</p>
+      <ul class="tags"><li>8 кроків</li><li>4 скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Повний пробіг: ліфт, балка, міст, стіни й фініш" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
+      <h3>Ліфт і перша палуба</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Workspace → <b>+</b> → <b>Folder</b> → <b>Factory</b></li><li>Ліфт: Part <b>8, 1, 8</b>, Neon, <b>[255, 150, 40]</b>, Position <b>14, 0.5, 0</b> → <b>Lift</b></li><li>Палуба: Part <b>16, 1, 10</b>, DiamondPlate, Position <b>26, 20, 0</b> → <b>Deck1</b></li><li>Усе Anchored</li></ol>
+      <p class="note">Палуба висить на висоті 20 — ліфт підніме саме туди.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S1a.png" alt="Properties ліфта: Neon, колір [255, 150, 40], Name Lift, Size 8, 1, 8, Position 14, 0.5, 0, Anchored" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 5 хв</p>
+      <h3>Обертова балка</h3>
+      <ol class="chips"><li>Part <b>16, 1, 1</b>, Neon, червона <b>[255, 60, 60]</b></li><li>Position <b>26, 21.5, -5</b> — центр на краю палуби</li><li>Name <b>Spinner</b>, Anchored</li><li>Для краси: стовпчик <b>1.5, 2, 1.5</b> · Metal у тій самій точці → <b>Post</b></li></ol>
+      <p class="note">Центр балки — збоку від доріжки. Тож балка не завжди на шляху: можна вибрати момент і проскочити.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S2a.png" alt="Properties балки: Neon, колір [255, 60, 60], Name Spinner, Size 16, 1, 1, Position 26, 21.5, -5, Anchored" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 10 хв</p>
+      <h3>Міст, стіни й фініш</h3>
+      <ol class="chips"><li>Міст: <b>20, 1, 6</b> · Glass, Position <b>44, 20, 0</b> → <b>Bridge</b></li><li>Палуба: <b>40, 1, 10</b>, Position <b>74, 20, 0</b> → <b>Deck2</b></li><li>Стіна: <b>2, 6, 6</b> · Neon <b>[170, 90, 255]</b>, Position <b>68, 23.5, -8</b> → <b>Slider1</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> → <b>Slider2</b>, X = <b>82</b></li><li>Фініш <b>12, 1, 12</b> на X = 100 → <b>Goal</b> + прапорець <b>Flag</b></li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S3a.png" alt="Properties стіни: Neon, колір [170, 90, 255], Name Slider1, Size 2, 6, 6, Position 68, 23.5, -8, Anchored" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S0.jpg" alt="Готова фабрика рухів" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 10 хв · Скрипт 1</p>
+      <h3>Ліфт</h3>
+      <ol class="chips"><li>Lift → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — стань на ліфт</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-lift">Копіювати</button></div><pre><code>-- Ліфт: возить гравців угору й униз
+local TweenService = game:GetService("TweenService")
+local lift = script.Parent
+local info = TweenInfo.new(3)
+local up = TweenService:Create(lift, info, {Position = lift.Position + Vector3.new(0, 20, 0)})
+local down = TweenService:Create(lift, info, {Position = lift.Position})
+while true do
+	task.wait(2)
+	up:Play()
+	up.Completed:Wait()
+	task.wait(2)
+	down:Play()
+	down.Completed:Wait()
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>up</code> — на 20 стадів вище, <code>down</code> — назад на старт</li>
+        <li><code>Completed:Wait()</code> — чекаємо, поки ліфт доїде</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у Lift</figcaption><img src="media/S4a.png" alt="Explorer: у папці Factory деталь Lift, а в ній Script" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/LIFT.gif" alt="Ліфт підіймає персонажа на палубу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 10 хв · Скрипт 2</p>
+      <h3>Обертова балка</h3>
+      <ol class="chips"><li>Spinner → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — проскоч, коли балка далеко</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-spin">Копіювати</button></div><pre><code>-- Обертова балка: крутиться й збиває гравців
+local bar = script.Parent
+bar.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)
+while true do
+	bar.CFrame = bar.CFrame * CFrame.Angles(0, math.rad(1), 0)
+	task.wait()
+end</code></pre></div>
+      <ul class="explain">
+        <li>Спочатку <code>Touched</code> — пастка, потім вічний цикл обертання</li>
+        <li><code>math.rad(1)</code> — 1 градус за крок</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у Spinner</figcaption><img src="media/S5a.png" alt="Explorer: Script лежить усередині Spinner" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/SPIN.gif" alt="Балка крутиться, персонаж пробігає повз неї" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 10 хв · Скрипт 3</p>
+      <h3>Мигаючий міст</h3>
+      <ol class="chips"><li>Bridge → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — біжи, коли міст зелений</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 3</span><button class="copy" type="button" id="copy-bridge">Копіювати</button></div><pre><code>-- Мигаючий міст: то є, то немає!
+local bridge = script.Parent
+while true do
+	bridge.Transparency = 0
+	bridge.CanCollide = true
+	bridge.Color = Color3.fromRGB(70, 220, 90)
+	task.wait(2)
+	bridge.Transparency = 0.7
+	bridge.CanCollide = false
+	bridge.Color = Color3.fromRGB(255, 70, 70)
+	task.wait(2)
+end</code></pre></div>
+      <ul class="explain">
+        <li>Зелений — можна йти, червоний — провалишся</li>
+        <li>Два <code>task.wait(2)</code> — без них Studio зависне</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у Bridge</figcaption><img src="media/S6a.png" alt="Explorer: Script лежить усередині Bridge" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/BRIDGE.gif" alt="Міст мигає червоним і зеленим, персонаж перебігає по зеленому" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 10 хв · Скрипт 4</p>
+      <h3>Стіни, що їздять</h3>
+      <ol class="chips"><li>Slider1 → <b>+</b> → <b>Script</b>, встав код</li><li>Script → <kbd>Ctrl</kbd> + <kbd>C</kbd></li><li>Slider2 → <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 4</span><button class="copy" type="button" id="copy-slide">Копіювати</button></div><pre><code>-- Стіна, що їздить туди й назад
+local TweenService = game:GetService("TweenService")
+local wall = script.Parent
+local info = TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local goal = {Position = wall.Position + Vector3.new(0, 0, 16)}
+local tween = TweenService:Create(wall, info, goal)
+tween:Play()</code></pre></div>
+      <ul class="explain">
+        <li>Тут немає <code>while</code>: повтор робить сам твін (<code>-1</code> і <code>true</code>)</li>
+        <li>Стіна зіштовхує вниз — чекай, поки вона з краю</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у кожній стіні</figcaption><img src="media/S7a.png" alt="Explorer: Script лежить усередині Slider1" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/SLIDE.gif" alt="Стіни їздять поперек доріжки, персонаж проходить між ними" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Ліфт → балка → міст → стіни → прапорець</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Ліфт сам їздить угору й униз</li>
+        <li>Балка крутиться і збиває</li>
+        <li>Міст мигає зеленим і червоним</li>
+        <li>Обидві стіни їздять</li>
+        <li>До прапорця можна дійти</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Повний пробіг до прапорця</figcaption><img src="media/FULL.gif" alt="Персонаж проходить ліфт, балку, міст і стіни й добігає до прапорця" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Studio зависло після <kbd>F5</kbd></td><td>У циклі <code>while</code> немає <code>task.wait</code> — додай його всередину</td></tr>
+    <tr><td>Деталь падає на землю</td><td>Увімкни <b>Anchored</b></td></tr>
+    <tr><td>Ліфт поїхав і не повертається</td><td>Перевір рядки <code>down:Play()</code> і <code>down.Completed:Wait()</code></td></tr>
+    <tr><td>Стіна стоїть на місці</td><td>Немає <code>tween:Play()</code> в останньому рядку</td></tr>
+    <tr><td>Балка завжди на шляху</td><td>Центр балки має бути збоку: Position Z = <b>-5</b></td></tr>
+    <tr><td>Їздить лише одна стіна</td><td>Встав Script і в Slider2</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Швидкий ліфт:</b> <code>TweenInfo.new(1.5)</code></p>
+      <p><b>Шалена балка:</b> <code>math.rad(2)</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Нервовий міст:</b> обидва <code>task.wait(1)</code></p>
+      <p><b>Різні стіни:</b> у Slider2 зроби <code>TweenInfo.new(3, …)</code></p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Ліфт-пружинка:</b> заміни рядок <code>local info</code> у Скрипті 1</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-bounce">Копіювати</button></div><pre><code>local info = TweenInfo.new(3, Enum.EasingStyle.Bounce)</code></pre></div>
+      <p><b>Попередження:</b> міст жовтіє перед зникненням. Встав у Скрипт 3 перед <code>bridge.Transparency = 0.7</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-warn">Копіювати</button></div><pre><code>bridge.Color = Color3.fromRGB(255, 220, 50)
+task.wait(0.5)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Цикл while true do</li><li>task.wait</li><li>TweenService і TweenInfo</li><li>Completed:Wait()</li><li>CFrame.Angles і math.rad</li><li>Paste Into</li></ul>
+  <p><b>Наступного уроку:</b> Розумні двері — умови <code>if</code> і ProximityPrompt.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 7. Усі чотири скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
