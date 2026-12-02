@@ -7,7 +7,7 @@
 <meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 5: print, змінні, числа й текст — кнопка-лічильник і ракета.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 <header class="hero">
@@ -233,12 +233,13 @@ end)</code></pre></div>
   </div>
 </section>
 
-<section id="krok-5" class="block step">
+<section id="krok-5" class="block step tight">
   <div class="two code-side">
     <div class="text">
       <p class="pill">Крок 5 з 6 · 15 хв · Скрипт 2</p>
       <h3>Запуск ракети</h3>
-      <ol class="chips"><li>LaunchPad → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — стань на майданчик</li></ol>
+
+      <ol class="chips"><li>LaunchPad → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — стань на майданчик</li></ol>
       <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-rocket">Копіювати</button></div><pre><code>-- Стартовий майданчик: стань — і ракета полетить!
 local pad = script.Parent
 local rocket = workspace.Rocket
@@ -261,8 +262,7 @@ pad.Touched:Connect(function(hit)
 	end
 end)</code></pre></div>
       <ul class="explain">
-        <li><code>height = 60</code> — на скільки стадів злетить ракета</li>
-        <li><code>GetPivot()</code> — де зараз ракета; <code>PivotTo</code> — перенести її</li>
+        <li><code>height = 60</code> — висота польоту; <code>GetPivot()</code> — де ракета, <code>PivotTo</code> — перенести її</li>
         <li><code>Fire</code> — вогонь, <code>Destroy()</code> — прибрати його</li>
       </ul>
     </div>

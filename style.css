@@ -171,3 +171,7 @@ th { background: var(--dark); color: var(--dark-fg); font-weight: 800; }
 .lessons .n { font-family: var(--display); font-weight: 700; color: var(--accent); min-width: 2ch; }
 .lessons .soon { color: var(--muted); }
 .lessons a { font-weight: 800; }
+
+/* Довгий код: трохи щільніше, щоб блок вмістився в один екран */
+.block.tight .code pre { font-size: 13px; line-height: 1.38; padding-block: 10px; }
+.block.tight .text { gap: 10px; }
