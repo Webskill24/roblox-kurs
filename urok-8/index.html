@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 8. Розумні двері</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 8: умови if і else, ProximityPrompt і атрибути — ключ-картка, двері, що відчиняються лише з ключем, і скриня зі скарбом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 8 з 20 · Roblox Studio</p>
+    <h1>Розумні двері</h1>
+    <p class="lead">Двері, які думають! Без ключа вони кажуть «Потрібен ключ!», а з ключем — відчиняються. Вчимося ставити грі запитання за допомогою <b>if</b> і натискати <b>E</b> біля предметів.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#if">Умова if … else</a>
+  <a href="#prompt">ProximityPrompt</a>
+  <a href="#atrybuty">Атрибути</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Сховище й двері</a>
+  <a href="#krok-2">Крок 2 · Ключ і скриня</a>
+  <a href="#krok-3">Крок 3 · Підказки E</a>
+  <a href="#krok-4">Крок 4 · Табличка</a>
+  <a href="#krok-5">Крок 5 · Скрипт ключа</a>
+  <a href="#krok-6">Крок 6 · Скрипт дверей</a>
+  <a href="#krok-7">Крок 7 · Скрипт скрині</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">сховище скарбів</span>: знайди ключ-картку, відчини двері й забери скарб.</p>
+      <ul class="facts">
+        <li><b>if … then … else</b> — гра вибирає, що робити</li>
+        <li><b>ProximityPrompt</b> — підказка «натисни E»</li>
+        <li><b>Атрибут</b> — гра запам’ятовує, що в тебе є ключ</li>
+        <li><b>BillboardGui</b> — табличка над дверима</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Сховище скарбів</figcaption><img src="media/S0.jpg" alt="Цегляне сховище з дерев’яними дверима й табличкою «Зачинено», поруч мармуровий постамент із жовтою ключ-карткою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="if" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Умова if — «якщо … то … інакше»</h3>
+      <p>Скрипт ставить запитання. Відповідь <b>так</b> — робить одне, <b>ні</b> — інше.</p>
+      <table class="keys">
+        <tr><td><code>if умова then</code></td><td>якщо правда — роби це</td></tr>
+        <tr><td><code>else</code></td><td>інакше — роби оце</td></tr>
+        <tr><td><code>end</code></td><td>кінець умови</td></tr>
+        <tr><td><code>==</code></td><td>«дорівнює?» — порівняння</td></tr>
+      </table>
+      <p class="callout info"><b>Увага!</b> <code>=</code> — це «поклади значення», а <code>==</code> — «чи рівні?». В умові пишемо <b>два</b> знаки.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт дверей: дві гілки</figcaption><img src="media/ED_DOOR.png" alt="Редактор скриптів: if player:GetAttribute(&quot;HasKey&quot;) == true then — двері відчиняються, else — напис «Потрібен ключ!»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prompt" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>ProximityPrompt — «натисни E»</h3>
+      <p>Поклади <b>ProximityPrompt</b> у деталь — і коли гравець підійде, з’явиться кнопка <kbd>E</kbd>.</p>
+      <table class="props">
+        <tr><th>Властивість</th><th>Що робить</th></tr>
+        <tr><td><b>ActionText</b></td><td>що зробити: «Відчинити»</td></tr>
+        <tr><td><b>ObjectText</b></td><td>що це: «Двері»</td></tr>
+        <tr><td><b>MaxActivationDistance</b></td><td>з якої відстані видно</td></tr>
+        <tr><td><b>HoldDuration</b></td><td>скільки секунд тримати E</td></tr>
+      </table>
+      <p class="note">У скрипті ловимо подію <code>prompt.Triggered</code> — вона каже, <b>який</b> гравець натиснув E.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Без ключа двері не пускають</figcaption><img src="media/NOKEY.gif" alt="Персонаж підходить до дверей, натискає E, і табличка змінюється на «Потрібен ключ!»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="atrybuty" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Код + пам’ять</p>
+      <h3>Атрибути: гра пам’ятає</h3>
+      <p>Атрибут — це <b>наліпка з написом</b> на гравці. Ключ клеїть наліпку, двері її читають.</p>
+      <table class="keys">
+        <tr><td><code>player:SetAttribute("HasKey", true)</code></td><td>наклеїти: «ключ є»</td></tr>
+        <tr><td><code>player:GetAttribute("HasKey")</code></td><td>прочитати наліпку</td></tr>
+      </table>
+      <p class="note">Ключ і двері — це <b>різні</b> скрипти. Атрибут — їхній спосіб «поговорити».</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Ключ узято — наліпка «HasKey» на гравці</figcaption><img src="media/KEY.gif" alt="Персонаж підходить до постаменту, натискає E «Взяти», і жовта ключ-картка зникає" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Сховище скарбів»</h2>
+      <p>Двері зачинені. Знайди ключ-картку на постаменті, повернися до дверей, зайди всередину й відкрий скриню!</p>
+      <ul class="tags"><li>8 кроків</li><li>3 скрипти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Повна гра: двері без ключа не відчиняються, персонаж бере ключ, двері відчиняються, і скриня всередині стає золотою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
+      <h3>Сховище й двері</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Workspace → <b>+</b> → <b>Folder</b> → <b>Vault</b></li><li>Підлога <b>20, 1, 20</b> · WoodPlanks, Position <b>44, 0.5, 0</b> → <b>Floor</b></li><li>Стіни Brick, висота <b>10</b>: задня й дві бокові</li><li>Передня стіна — дві частини з проходом <b>6</b> стадів і перемичка зверху</li><li>Двері: <b>1, 8, 6</b> · WoodPlanks <b>[110, 70, 40]</b>, Position <b>33.5, 4, 0</b> → <b>Door</b></li></ol>
+      <p class="note">Усе Anchored! Двері закривають прохід у передній стіні.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Властивості дверей</figcaption><img src="media/S1a.png" alt="Properties дверей: WoodPlanks, колір [110, 70, 40], Name Door, Size 1, 8, 6, Position 33.5, 4, 0, CanCollide і Anchored увімкнені" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
+      <h3>Ключ і скриня</h3>
+      <ol class="chips"><li>Постамент: <b>3, 3, 3</b> · Marble, Position <b>12, 1.5, 16</b> → <b>Pedestal</b></li><li>Ключ-картка: <b>2.6, 0.4, 1.7</b> · Neon <b>[255, 210, 50]</b>, Position <b>12, 3.7, 16</b> → <b>Key</b></li><li>Скриня: <b>4, 3, 3</b> · Wood <b>[140, 90, 45]</b>, Position <b>49, 2.5, 0</b> → <b>Chest</b></li><li>Усе Anchored</li></ol>
+      <p class="note">Ключ лежить далеко від дверей — треба пошукати!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Властивості ключа</figcaption><img src="media/S2a.png" alt="Properties ключа: Neon, колір [255, 210, 50], Name Key, Size 2.6, 0.4, 1.7, Position 12, 3.7, 16, Anchored" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/S0.jpg" alt="Готове сховище й постамент із ключем" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 10 хв</p>
+      <h3>Підказки «натисни E»</h3>
+      <ol class="chips"><li>Key → <b>+</b> → <b>ProximityPrompt</b></li><li>ActionText <b>Взяти</b>, ObjectText <b>Ключ-картка</b></li><li>Door → ProximityPrompt: <b>Відчинити</b> / <b>Двері</b></li><li>Chest → ProximityPrompt: <b>Відкрити</b> / <b>Скриня</b></li><li>У всіх трьох: MaxActivationDistance <b>10</b>, RequiresLineOfSight — <b>вимкнути</b></li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>ProximityPrompt дверей</figcaption><img src="media/PP.png" alt="Properties ProximityPrompt: ActionText Відчинити, HoldDuration 0, KeyboardKeyCode E, MaxActivationDistance 10, ObjectText Двері, RequiresLineOfSight вимкнено" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 5 хв</p>
+      <h3>Табличка над дверима</h3>
+      <ol class="chips"><li>Door → <b>+</b> → <b>BillboardGui</b> → <b>Sign</b></li><li>Size <b>{0, 240},{0, 60}</b>, StudsOffset <b>0, 6, 0</b>, AlwaysOnTop ✓</li><li>Sign → <b>+</b> → <b>TextLabel</b> → <b>Label</b></li><li>Label: Size <b>{1, 0},{1, 0}</b>, Text <b>Зачинено</b>, TextScaled ✓</li><li>Для краси: шрифт GothamBold, білий текст, темне тло</li></ol>
+      <p class="note">Назви <b>Sign</b> і <b>Label</b> важливі — скрипт шукає саме їх.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Властивості таблички</figcaption><img src="media/S3a.png" alt="Properties BillboardGui Sign: AlwaysOnTop увімкнено, Size {0, 240},{0, 60}, StudsOffset 0, 6, 0" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 10 хв · Скрипт 1</p>
+      <h3>Ключ-картка</h3>
+      <ol class="chips"><li>Key → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — підійди й натисни <kbd>E</kbd></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-key">Копіювати</button></div><pre><code>-- Ключ-картка: натисни E, щоб узяти
+local key = script.Parent
+local prompt = key.ProximityPrompt
+prompt.Triggered:Connect(function(player)
+	player:SetAttribute("HasKey", true)
+	key.Transparency = 1
+	prompt.Enabled = false
+	print(player.Name .. " знайшов ключ!")
+	task.wait(10)
+	key.Transparency = 0
+	prompt.Enabled = true
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>SetAttribute</code> — наліпка «ключ є» на гравці</li>
+        <li>Через 10 секунд ключ з’являється знову — для інших гравців</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипти й підказки в Explorer</figcaption><img src="media/EX.png" alt="Explorer: папка Vault, у Chest, Door і Key лежать ProximityPrompt і Script, у Door ще Sign із Label" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/KEY.gif" alt="Персонаж бере ключ-картку з постаменту" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 15 хв · Скрипт 2</p>
+      <h3>Розумні двері</h3>
+      <ol class="chips"><li>Door → <b>+</b> → <b>Script</b>, встав код</li><li><kbd>F5</kbd> — спершу без ключа, потім із ключем</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-door">Копіювати</button></div><pre><code>-- Розумні двері: відчиняються лише з ключем
+local door = script.Parent
+local prompt = door.ProximityPrompt
+local label = door.Sign.Label
+prompt.Triggered:Connect(function(player)
+	if player:GetAttribute("HasKey") == true then
+		label.Text = "Відчинено!"
+		door.Transparency = 0.8
+		door.CanCollide = false
+		task.wait(3)
+		door.Transparency = 0
+		door.CanCollide = true
+		label.Text = "Зачинено"
+	else
+		label.Text = "Потрібен ключ!"
+		task.wait(2)
+		label.Text = "Зачинено"
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li>Є наліпка → двері прозорі, крізь них можна пройти</li>
+        <li>Немає → табличка просить ключ</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Без ключа</figcaption><img src="media/NOKEY.gif" alt="Без ключа табличка пише «Потрібен ключ!»" loading="lazy"></figure>
+      <figure class="shot"><figcaption>З ключем</figcaption><img src="media/DOOR.gif" alt="З ключем двері стають прозорими, табличка пише «Відчинено!», і персонаж заходить" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 5 хв · Скрипт 3</p>
+      <h3>Скриня зі скарбом</h3>
+      <ol class="chips"><li>Chest → <b>+</b> → <b>Script</b>, встав код</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 3</span><button class="copy" type="button" id="copy-chest">Копіювати</button></div><pre><code>-- Скриня зі скарбом
+local chest = script.Parent
+local prompt = chest.ProximityPrompt
+prompt.Triggered:Connect(function(player)
+	chest.Color = Color3.fromRGB(255, 200, 40)
+	chest.Material = Enum.Material.Neon
+	local sparkles = Instance.new("Sparkles")
+	sparkles.Parent = chest
+	prompt.Enabled = false
+	print(player.Name .. " знайшов скарб!")
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>Instance.new("Sparkles")</code> — створює іскри прямо з коду</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/CHEST.gif" alt="Персонаж у сховищі відкриває скриню, і вона стає золотою з іскрами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Двері → ключ → двері → скриня</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Без ключа: «Потрібен ключ!»</li>
+        <li>Ключ зникає, коли береш</li>
+        <li>З ключем двері відчиняються</li>
+        <li>Через 3 секунди двері знову зачинені</li>
+        <li>Скриня стає золотою з іскрами</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Уся гра від початку до кінця</figcaption><img src="media/FULL.gif" alt="Персонаж пробує двері, бере ключ, відчиняє двері й відкриває скриню" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Не з’являється кнопка <kbd>E</kbd></td><td>ProximityPrompt має лежати <b>всередині</b> деталі; RequiresLineOfSight вимкни</td></tr>
+    <tr><td>Помилка «Sign is not a valid member»</td><td>Перевір назви: <b>Sign</b> і <b>Label</b>, з великої літери</td></tr>
+    <tr><td>Двері не пускають навіть із ключем</td><td>У Скрипті 1 і 2 однакова назва: <code>"HasKey"</code></td></tr>
+    <tr><td>Червона помилка біля <code>if</code></td><td>Після умови має бути <code>then</code>, а в кінці — <code>end</code></td></tr>
+    <tr><td>Табличку не видно</td><td>BillboardGui: Size не 0 і StudsOffset <b>0, 6, 0</b></td></tr>
+    <tr><td>Двері падають</td><td>Увімкни <b>Anchored</b></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Важкі двері:</b> у ProximityPrompt дверей постав HoldDuration <b>1</b> — треба тримати <kbd>E</kbd> секунду</p>
+      <p><b>Свої написи:</b> зміни ActionText і ObjectText</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Довгі двері:</b> у Скрипті 2 зроби <code>task.wait(5)</code></p>
+      <p><b>Ключ на 30 секунд:</b> у Скрипті 1 зроби <code>task.wait(30)</code></p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Кольорова табличка:</b> зелений текст, коли відчинено. Встав у Скрипт 2 після <code>label.Text = "Відчинено!"</code></p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-green">Копіювати</button></div><pre><code>label.TextColor3 = Color3.fromRGB(80, 255, 120)</code></pre></div>
+      <p>Після <code>label.Text = "Потрібен ключ!"</code> — червоний:</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-red">Копіювати</button></div><pre><code>label.TextColor3 = Color3.fromRGB(255, 80, 80)</code></pre></div>
+      <p>А після <b>кожного</b> <code>label.Text = "Зачинено"</code> — знову білий:</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-white">Копіювати</button></div><pre><code>label.TextColor3 = Color3.fromRGB(255, 255, 255)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>if … then … else</li><li>== порівняння</li><li>ProximityPrompt і Triggered</li><li>SetAttribute / GetAttribute</li><li>BillboardGui і TextLabel</li><li>Instance.new</li></ul>
+  <p><b>Наступного уроку:</b> Збирай монети — таблиця очок <code>leaderstats</code>.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 8. Усі три скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
