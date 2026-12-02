@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 4. Перший Obby</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 4: паркур з лавою, чекпоінтами й рухомою перешкодою.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 4 з 20 · Roblox Studio</p>
+    <h1>Перший Obby</h1>
+    <p class="lead">Будуємо справжній паркур: лава, яка повертає назад, чекпоінти, що зберігають прогрес, і перешкода, яка рухається.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що таке Obby</a>
+  <a href="#dyzain">Дизайн рівня</a>
+  <a href="#zdorovia">Здоров’я Health</a>
+  <a href="#chekpointy">Чекпоінти</a>
+  <a href="#ruh">Рухомі перешкоди</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Лава</a>
+  <a href="#krok-2">Крок 2 · Стрибки</a>
+  <a href="#krok-3">Крок 3 · Чекпоінти</a>
+  <a href="#krok-4">Крок 4 · Стежка</a>
+  <a href="#krok-5">Крок 5 · Скрипт лави</a>
+  <a href="#krok-6">Крок 6 · Рухома лава</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що таке Obby?</h2>
+      <p class="big">Obby — від англ. <span class="hl">obstacle</span>, «перешкода».</p>
+      <ul class="facts">
+        <li>Гравець проходить смугу перешкод від <b>старту</b> до <b>фінішу</b></li>
+        <li>Впав або торкнувся лави — починаєш спочатку</li>
+        <li><b>Чекпоінти</b> зберігають прогрес — не треба все з нуля</li>
+        <li>Obby — один із найпопулярніших жанрів у Roblox</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Такий паркур ти збудуєш</figcaption><img src="media/S0.jpg" alt="Паркур над лавою: стартовий майданчик, стрибки, жовтий чекпоінт, стежка з лавою, зелений чекпоінт, сходи до фінішу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="dyzain" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Дизайн рівня</h3>
+      <p>Добрий Obby — це не просто перешкоди, а <b>історія від легкого до складного</b>.</p>
+      <table class="keys">
+        <tr><td><b>Етап 1</b></td><td>легкі стрибки — гравець вчиться</td></tr>
+        <tr><td><b>Етап 2</b></td><td>вузька стежка й лава — треба бути уважним</td></tr>
+        <tr><td><b>Етап 3</b></td><td>сходи вгору — фінальний виклик</td></tr>
+        <tr><td><b>Чекпоінт</b></td><td>між етапами — нагорода за прогрес</td></tr>
+      </table>
+      <p class="note">Перевіряй кожен етап сам (<kbd>F5</kbd>): якщо ти не можеш пройти — друзі теж не зможуть.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Три етапи й два чекпоінти</figcaption><img src="media/PATH.jpg" alt="Крупний план: жовтий чекпоінт, стежка з лавою, зелений чекпоінт і сходи до фінішу" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zdorovia" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Здоров’я: Humanoid.Health</h3>
+      <p>У кожного персонажа є <b>Humanoid</b>, а в нього — властивість <b>Health</b> (здоров’я, від 0 до 100).</p>
+      <table class="keys">
+        <tr><td><code>Health = 100</code></td><td>повне здоров’я</td></tr>
+        <tr><td><code>Health = 0</code></td><td>персонаж падає й з’являється знову</td></tr>
+      </table>
+      <p>Лава — це деталь зі скриптом: торкнувся — <code>Health = 0</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Лава в дії</figcaption><img src="media/LAVA.gif" alt="Персонаж стрибає з майданчика в лаву, падає й з’являється на старті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="chekpointy" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Чекпоінти без коду: Teams</h3>
+      <p>Чекпоінт — це <b>SpawnLocation</b>, прив’язаний до <b>команди</b> (Team). Торкнувся — перейшов у нову команду, і тепер з’являєшся тут.</p>
+      <table class="keys">
+        <tr><td><b>Teams</b></td><td>папка з командами: Етап 1, Етап 2, Етап 3</td></tr>
+        <tr><td><b>TeamColor</b></td><td>колір команди — має збігатися в Team і SpawnLocation</td></tr>
+        <tr><td><b>AllowTeamChangeOnTouch</b></td><td>увімкнено: дотик змінює команду</td></tr>
+        <tr><td><b>Neutral</b></td><td>вимкнено: спавн тільки для своєї команди</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Teams в Explorer</figcaption><img src="media/TEAMS.png" alt="Explorer: у Teams три команди Етап 1, Етап 2, Етап 3" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Розділ Teams у SpawnLocation</figcaption><img src="media/SPAWNPROPS.png" alt="Properties чекпоінта: AllowTeamChangeOnTouch увімкнено, Neutral вимкнено, TeamColor Bright yellow" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ruh" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Новий код</p>
+      <h3>Рухомі перешкоди</h3>
+      <p>Деталь можна рухати кодом: змінювати її <b>Position</b> по трохи в циклі <code>for</code>.</p>
+      <p><code>for i = 0, 40 do … end</code> — повтори 41 раз, а <code>i</code> щоразу більшає на 1.</p>
+      <p><code>for i = 40, 0, -1 do</code> — те саме, але назад.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Лава їздить через стежку</figcaption><img src="media/MOVE.gif" alt="Блок лави їздить туди-сюди поперек вузької стежки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Лава-паркур»</h2>
+      <p>Пройди три етапи над лавою: стрибки, вузьку стежку з рухомою лавою й сходи до золотого фінішу. Чекпоінти не дадуть почати з нуля!</p>
+      <ul class="tags"><li>7 кроків</li><li>2 скрипти</li><li>чекпоінти без коду</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/CP.gif" alt="Персонаж стає на жовтий чекпоінт, падає в лаву й з’являється знову на чекпоінті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Старт і лавова підлога</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Стартовий майданчик <b>14, 6, 14</b> · Slate</li><li>SpawnLocation на нього</li><li>Лава: Part <b>200, 1, 30</b> уздовж траси</li><li>Material <b>CrackedLava</b>, помаранчевий, Name <b>LavaFloor</b></li><li><b>Anchored</b> усе</li></ol>
+      <p class="note">Поки лава не вбиває — скрипт додамо на кроці 5.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/S1a.png" alt="Properties LavaFloor: CrackedLava, колір [255, 90, 20], Size 200, 1, 30, Anchored" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 10 хв</p>
+      <h3>Етап 1: стрибки</h3>
+      <ol class="chips"><li>Part <b>6, 1, 6</b> · синій · Anchored</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> × 2</li><li>Проміжки <b>6 стадів</b></li><li>Майданчик для чекпоінта <b>12, 6, 12</b></li><li><kbd>F5</kbd> — перевір стрибки</li></ol>
+      <p class="note">Перший етап — легкий: гравець має відчути, що в нього виходить.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/JUMPS.jpg" alt="Стартовий майданчик і три сині платформи над лавою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 15 хв</p>
+      <h3>Команди й чекпоінти</h3>
+      <p class="note">Якщо в Explorer немає <b>Teams</b>: View → <b>Command Bar</b>, встав <code>game:GetService("Teams")</code> і натисни <kbd>Enter</kbd>.</p>
+      <ol class="chips"><li>Teams → <b>+</b> → <b>Team</b> × 3</li><li>Назви: Етап 1, 2, 3; кольори: синій, жовтий, зелений</li><li>Етап 1: <b>AutoAssignable</b> увімкн.</li><li>SpawnLocation на кожен майданчик</li><li>У кожному: <b>TeamColor</b> свого етапу, <b>Neutral</b> вимк., <b>AllowTeamChangeOnTouch</b> увімкн.</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Як зробити</figcaption><img src="media/SPAWNPROPS.png" alt="Properties чекпоінта: розділ Teams" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/CP.gif" alt="Після падіння в лаву персонаж з’являється на чекпоінті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв</p>
+      <h3>Етап 2: вузька стежка з лавою</h3>
+      <ol class="chips"><li>Стежка <b>36, 6, 4</b> · Slate</li><li>Лава-цеглини <b>3, 1, 4</b> · Neon, помаранчеві</li><li>Name <b>LavaBrick</b></li><li>Посередині — блок <b>2, 3, 2</b> → <b>MovingLava</b></li><li>Етап 3: сходи вгору й фініш</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/PATH.jpg" alt="Вузька стежка з помаранчевими лава-цеглинами між жовтим і зеленим чекпоінтами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · Скрипт 1</p>
+      <h3>Лава, що повертає назад</h3>
+      <ol class="chips"><li>Explorer → <b>LavaFloor</b> → <b>+</b> → <b>Script</b></li><li>Скопіюй код і встав</li><li>Скопіюй цей Script у кожну <b>LavaBrick</b> і <b>MovingLava</b></li><li><kbd>F5</kbd></li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 1</span><button class="copy" type="button" id="copy-lava">Копіювати</button></div><pre><code>-- Лава: торкнувся — програв!
+local lava = script.Parent
+lava.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>Touched</code> — хтось торкнувся лави</li>
+        <li><code>FindFirstChild("Humanoid")</code> — чи це персонаж</li>
+        <li><code>humanoid.Health = 0</code> — здоров’я на нуль: персонаж з’являється на чекпоінті</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script у LavaFloor</figcaption><img src="media/S5a.png" alt="Explorer: Script лежить усередині LavaFloor у папці Obby" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/LAVA.gif" alt="Персонаж падає в лаву й з’являється на старті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · Скрипт 2</p>
+      <h3>Рухома лава</h3>
+      <ol class="chips"><li>Explorer → <b>MovingLava</b> → <b>+</b> → <b>Script</b></li><li>Перейменуй його на <b>Mover</b></li><li>Скопіюй код і встав</li><li><kbd>F5</kbd> — проскоч, поки лава збоку!</li></ol>
+      <div class="code"><div class="code-bar"><span>Скрипт 2</span><button class="copy" type="button" id="copy-mover">Копіювати</button></div><pre><code>-- Лава, що їздить туди-сюди!
+local lava = script.Parent
+local start = lava.Position
+while true do
+	for i = 0, 40 do
+		lava.Position = start + Vector3.new(0, 0, i * 0.2)
+		task.wait(0.03)
+	end
+	for i = 40, 0, -1 do
+		lava.Position = start + Vector3.new(0, 0, i * 0.2)
+		task.wait(0.03)
+	end
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>start</code> — запам’ятовуємо, звідки лава почала</li>
+        <li><code>Vector3.new(0, 0, i * 0.2)</code> — зсув уздовж осі Z, щоразу на 0.2 стада</li>
+        <li>Перший <code>for</code> везе лаву вперед, другий — назад</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Mover і Script у MovingLava</figcaption><img src="media/S6a.png" alt="Explorer: у MovingLava лежать скрипти Mover і Script" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Результат</figcaption><img src="media/MOVE.gif" alt="Блок лави їздить поперек стежки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · 5 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd></li><li>Пройди етап 1</li><li>Стань на чекпоінт, стрибни в лаву</li><li>Прослизни повз рухому лаву</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Гравець з’являється на старті</li>
+        <li>Лава повертає назад</li>
+        <li>Після чекпоінта з’являєшся вже на ньому</li>
+        <li>Рухома лава їздить і теж «пече»</li>
+        <li>До фінішу можна дійти</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Увесь паркур</figcaption><img src="media/S0.jpg" alt="Огляд усього паркуру" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>З’являюся на випадковому чекпоінті</td><td>У чекпоінтів Neutral має бути вимкнено, а в «Етап 1» — AutoAssignable увімкнено</td></tr>
+    <tr><td>Чекпоінт не спрацьовує</td><td>TeamColor у SpawnLocation і в Team мають бути однакові; AllowTeamChangeOnTouch увімкнено</td></tr>
+    <tr><td>Лава не вбиває</td><td>Script має лежати всередині кожної лави; перевір Humanoid і Health з великих літер</td></tr>
+    <tr><td>Рухома лава не їздить</td><td>Anchored має бути увімкнено, а скрипт — у MovingLava</td></tr>
+    <tr><td>Не можу допригнути</td><td>Зменш проміжок до 4–6 стадів</td></tr>
+    <tr><td>Довго чекати після падіння</td><td>Players → RespawnTime: постав 2 замість 5</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Четвертий етап</b> зі своїм чекпоінтом і командою</p>
+      <p><b>Фініш-кубок:</b> скопіюй скриню-скарб з уроку 1</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Невидимі платформи:</b> Transparency 0.9</p>
+      <p><b>Лава-стіна</b>, через яку треба перестрибнути</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Швидша лава:</b> у Скрипті 2 заміни паузу</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-faster">Копіювати</button></div><pre><code>task.wait(0.015)</code></pre></div>
+      <p><b>Лава, що лише ранить:</b> у Скрипті 1 заміни рядок</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-hurt">Копіювати</button></div><pre><code>humanoid.Health = humanoid.Health - 10</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Дизайн рівня</li><li>Humanoid.Health</li><li>Teams і чекпоінти</li><li>SpawnLocation</li><li>Цикл for</li><li>Рухомі перешкоди</li></ul>
+  <p><b>Наступного уроку:</b> Перший скрипт по-справжньому — змінні, властивості й чарівні платформи.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 4. Обидва скрипти й чекпоінти перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
