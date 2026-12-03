@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 15. Персонажі NPC — міні-гра «Квест фермера»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 15: персонажі NPC — Rig Builder, Humanoid, анімації через Animator, хмаринка діалогу BillboardGui, ProximityPrompt і квест з атрибутами гравця.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 15 з 20 · Roblox Studio · Персонажі</p>
+    <h1>Квест фермера</h1>
+    <p class="lead">У справжніх іграх є <b>жителі</b>: вони вітаються, просять про допомогу й дякують. Сьогодні створюємо фермера Мирона. Він махає рукою, говорить у хмаринці над головою, дає квест знайти 3 золоті яблука — і танцює, коли ти їх приносиш.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#model">Модель NPC</a>
+  <a href="#animatsii">Анімації</a>
+  <a href="#dialog">Діалог</a>
+  <a href="#kvest">Квест і атрибути</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Ферма</a>
+  <a href="#krok-2">Крок 2 · Фермер</a>
+  <a href="#krok-3">Крок 3 · Хмаринка й кнопка</a>
+  <a href="#krok-4">Крок 4 · Анімації</a>
+  <a href="#krok-5">Крок 5 · Розмова</a>
+  <a href="#krok-6">Крок 6 · Золоті яблука</a>
+  <a href="#krok-7">Крок 7 · Табличка квесту</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big"><span class="hl">NPC</span> (non-player character) — персонаж, яким керує не гравець, а скрипт. Продавець, охоронець, вчитель, фермер.</p>
+      <ul class="facts">
+        <li><b>Rig Builder</b> — готове тіло персонажа за один клік</li>
+        <li><b>Animator</b> — змушує NPC махати рукою й танцювати</li>
+        <li><b>BillboardGui</b> — хмаринка з текстом над головою</li>
+        <li><b>Атрибути</b> — гра пам’ятає, на якому етапі квесту гравець</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Ферма Мирона в Studio</figcaption><img src="media/S0.jpg" alt="Ферма згори: дерев’яна хатинка з червоним дахом, біля неї фермер у солом’яному капелюсі, паркан, яблуневий сад, дві копиці сіна й три золоті яблука, що сяють іскорками" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>З чого зроблений NPC</h3>
+      <p>NPC — це <b>Model</b>, у якій є все, що й у твоєму аватарі:</p>
+      <table class="keys">
+        <tr><td><b>Humanoid</b></td><td>«мозок» персонажа: здоров’я, ім’я, швидкість</td></tr>
+        <tr><td><b>HumanoidRootPart</b></td><td>невидимий центр — за нього NPC тримається</td></tr>
+        <tr><td><b>Head</b>, руки, ноги</td><td>частини тіла, з’єднані суглобами</td></tr>
+        <tr><td><b>Animator</b></td><td>всередині Humanoid — програє анімації</td></tr>
+      </table>
+      <p class="callout info"><b>R15</b> — тіло з 15 частин (лікті, коліна). <b>R6</b> — старе тіло з 6 частин. Сьогодні беремо <b>R15</b>.</p>
+      <p class="note">Ім’я над головою — Humanoid → <b>DisplayName</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Фермер Мирон: тіло R15, капелюх і хмаринка</figcaption><img src="media/NPC.jpg" alt="Крупний план: фермер у зеленій футболці й солом’яному капелюсі стоїть біля хатинки, над ним напис Фермер Мирон і біла хмаринка з текстом Привіт! Підійди ближче" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="animatsii" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Рух</p>
+      <h3>Анімації</h3>
+      <p>Анімація — це запис рухів тіла. У кожної є номер — <b>AnimationId</b>.</p>
+      <table class="keys">
+        <tr><td><b>Animation</b></td><td>картка з номером анімації</td></tr>
+        <tr><td><code>animator:LoadAnimation(…)</code></td><td>завантажує її → дає <b>доріжку</b> (AnimationTrack)</td></tr>
+        <tr><td><code>track:Play()</code> · <code>:Stop()</code></td><td>грати · зупинити</td></tr>
+        <tr><td><code>track.Looped</code></td><td><b>true</b> — по колу, <b>false</b> — один раз</td></tr>
+      </table>
+      <p class="note">Готові анімації Roblox: <b>507770239</b> — помахати, <b>507771019</b> — танець.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Натиснули E — фермер махає й дає квест</figcaption><img src="media/TALK.gif" alt="Герой підходить до фермера, з’являється кнопка E Поговорити; після натиску фермер махає рукою, у хмаринці текст Знайди 3 золоті яблука, будь ласка!, а вгорі екрана табличка Золоті яблука: 0 / 3" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="dialog" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Діалог: хмаринка й кнопка</h3>
+      <table class="keys">
+        <tr><td><b>BillboardGui</b></td><td>GUI, що висить у 3D-світі й завжди дивиться на камеру</td></tr>
+        <tr><td><code>StudsOffset</code></td><td>наскільки вище голови: <b>0, 4.2, 0</b></td></tr>
+        <tr><td><code>MaxDistance</code></td><td>далі цієї відстані хмаринку не видно</td></tr>
+        <tr><td><b>ProximityPrompt</b></td><td>кнопка <kbd>E</kbd>; подія <code>Triggered</code> каже, <b>хто</b> натиснув</td></tr>
+      </table>
+      <p class="callout info">Щоб NPC «заговорив», скрипт просто міняє <code>bubble.Text</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Квест виконано: танець, конфеті й нагорода</figcaption><img src="media/REWARD.gif" alt="Герой з табличкою Золоті яблука: 3 / 3 підходить до фермера й натискає E; табличка змінюється на Квест виконано!, у хмаринці Дякую! Тримай нагороду!, фермер танцює, над ним вибухає кольорове конфеті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kvest" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Квест і атрибути</h3>
+      <p><b>Атрибут</b> — наліпка з даними на будь-якому об’єкті. Повісимо її на гравця:</p>
+      <table class="keys">
+        <tr><td><code>player:SetAttribute("Quest", "active")</code></td><td>записати</td></tr>
+        <tr><td><code>player:GetAttribute("Quest")</code></td><td>прочитати</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td><b>nil</b></td><td>ще не говорив з фермером</td></tr>
+        <tr><td><b>"active"</b></td><td>шукає яблука (Apples = 0…3)</td></tr>
+        <tr><td><b>"done"</b></td><td>квест виконано</td></tr>
+      </table>
+      <p class="note">Атрибути видно у Properties у самому низу — розділ <b>Attributes</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Шукаємо яблука — лічильник росте</figcaption><img src="media/APPLES.gif" alt="Вигляд згори: герой бігає фермою, підбирає золоті яблука біля сіна, за хатинкою і в саду; яблука зникають, а табличка вгорі рахує 1 / 3, 2 / 3, 3 / 3" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Квест фермера»</h2>
+      <p>Поговори з фермером — і він попросить знайти 3 золоті яблука. Табличка вгорі рахує знахідки. Принеси всі три — фермер затанцює, засипле тебе конфеті й подарує швидкий біг.</p>
+      <ul class="tags"><li>8 кроків</li><li>2 Script</li><li>1 LocalScript</li><li>2 анімації</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: герой бере квест у фермера, збирає три золоті яблука на фермі, повертається, і фермер танцює під конфеті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
+      <h3>Ферма</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li><b>Baseplate</b>: Material <b>Grass</b>, зелений колір; видали всередині <b>Texture</b></li><li>Folder <b>Farm</b>: хатинка — Part <b>14, 8, 10</b> (WoodPlanks) у точці <b>0, 4, -25</b>, дах із двох <b>WedgePart</b>, двері й вікна</li><li>Паркан, 4–6 яблунь з червоними яблучками, 2 копиці сіна (Cylinder)</li><li>SpawnLocation — у точку <b>0, 0.5, 12</b></li></ol>
+      <p class="note">Ферма — для краси: скрипти працюють і без неї. Не витрачай на неї більше 10 хвилин!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Хатинка, сад і сіно</figcaption><img src="media/S0.jpg" alt="Ферма згори: хатинка, паркан, яблуні, копиці сіна й золоті яблука" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
+      <h3>Фермер</h3>
+      <ol class="chips"><li>Вкладка <b>Avatar</b> → <b>Rig Builder</b> → <b>R15</b> → <b>Block Avatar</b></li><li>Модель <b>Rig</b> → перейменуй на <b>Farmer</b>, постав перед хатинкою: <b>0, 3, -14</b>, обличчям до SpawnLocation</li><li><b>HumanoidRootPart</b> → <b>Anchored ✓</b></li><li>Humanoid → DisplayName <b>Фермер Мирон</b></li><li>Кольори: у <b>Body Colors</b> (або фарбуй частини тіла кольором)</li><li>Капелюх: дві Cylinder-деталі, CanCollide ☐, приварені до Head (<b>WeldConstraint</b>)</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Готовий фермер</figcaption><img src="media/NPC.jpg" alt="Фермер у зеленій футболці, коричневих штанах і солом’яному капелюсі перед хатинкою; над ним хмаринка Привіт! Підійди ближче" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 10 хв</p>
+      <h3>Хмаринка, кнопка й конфеті</h3>
+      <ol class="chips"><li><b>Head</b> → <b>+</b> → <b>BillboardGui</b> → <b>Bubble</b>: Size <b>{0, 320}, {0, 80}</b>, StudsOffset <b>0, 4.2, 0</b>, MaxDistance <b>60</b></li><li>Bubble → <b>TextLabel</b>: Size <b>{1, 0}, {1, 0}</b>, білий фон, TextScaled ✓, Text <b>Привіт! Підійди ближче</b>; усередину — <b>UICorner</b></li><li><b>HumanoidRootPart</b> → <b>ProximityPrompt</b>: ActionText <b>Поговорити</b>, ObjectText <b>Фермер Мирон</b>, MaxActivationDistance <b>10</b></li><li><b>Head</b> → <b>ParticleEmitter</b> → <b>Confetti</b>: різнокольоровий, Speed <b>14–22</b>, Acceleration <b>0, -14, 0</b>, <b>Enabled ☐</b></li></ol>
+      <p class="note">Кнопка закриває фермера? ProximityPrompt → UIOffset <b>190, 0</b> — зсуне її праворуч.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: Talk, Head (Confetti, Bubble) і HumanoidRootPart (ProximityPrompt)</figcaption><img src="media/EX_NPC.png" alt="Два знімки Explorer: ліворуч у моделі Farmer скрипт Talk і Head, а в Head — Confetti і Bubble; праворуч HumanoidRootPart з ProximityPrompt" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 5 хв · Script 1, частина 1</p>
+      <h3>Анімації</h3>
+      <ol class="chips"><li><b>Farmer</b> → <b>+</b> → <b>Script</b> → <b>Talk</b></li><li>Видали <code>print</code> і встав частину 1</li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1 · частина 1</span><button class="copy" type="button" id="copy-talk1">Копіювати</button></div><pre><code>-- Фермер Мирон: розмова, квест і нагорода
+local npc = script.Parent
+local prompt = npc.HumanoidRootPart.ProximityPrompt
+local bubble = npc.Head.Bubble.TextLabel
+local animator = npc.Humanoid.Animator
+local wave = Instance.new("Animation")
+wave.AnimationId = "rbxassetid://507770239"
+local waveTrack = animator:LoadAnimation(wave)
+waveTrack.Looped = false
+local dance = Instance.new("Animation")
+dance.AnimationId = "rbxassetid://507771019"
+local danceTrack = animator:LoadAnimation(dance)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>waveTrack — помах рукою</figcaption><img src="media/TALK.gif" alt="Фермер махає рукою, коли герой натискає E" loading="lazy"></figure>
+      <ul class="explain">
+        <li>Створюємо дві «картки» Animation і завантажуємо їх в <b>Animator</b></li>
+        <li><code>Looped = false</code> — помахати лише один раз</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 15 хв · Script 1, частина 2</p>
+      <h3>Розмова</h3>
+      <ol class="chips"><li>Встав <b>під</b> частиною 1 у тому ж скрипті Talk</li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1 · частина 2</span><button class="copy" type="button" id="copy-talk2">Копіювати</button></div><pre><code>prompt.Triggered:Connect(function(player)
+	local quest = player:GetAttribute("Quest")
+	if quest == nil then
+		player:SetAttribute("Quest", "active")
+		player:SetAttribute("Apples", 0)
+		bubble.Text = "Знайди 3 золоті яблука, будь ласка!"
+		waveTrack:Play()
+	elseif quest == "active" and player:GetAttribute("Apples") &lt; 3 then
+		bubble.Text = "Ще треба " .. 3 - player:GetAttribute("Apples") .. "!"
+	elseif quest == "active" then
+		player:SetAttribute("Quest", "done")
+		bubble.Text = "Дякую! Тримай нагороду!"
+		danceTrack:Play()
+		npc.Head.Confetti:Emit(80)
+		player.Character.Humanoid.WalkSpeed = 26
+		task.wait(4)
+		danceTrack:Stop()
+	else
+		bubble.Text = "Смачного пирога!"
+	end
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Увесь скрипт Talk у редакторі</figcaption><img src="media/ED_TALK.png" alt="Редактор скриптів: Script Talk на 33 рядки — змінні npc, prompt, bubble, animator, дві анімації, а нижче prompt.Triggered з чотирма гілками if, elseif, elseif, else" loading="lazy"></figure>
+      <ul class="explain">
+        <li>4 гілки = 4 відповіді: дати квест · «ще треба» · нагорода · «смачного пирога»</li>
+        <li><code>Emit(80)</code> — випустити 80 конфеті одним махом</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 5 хв · Script 2</p>
+      <h3>Золоті яблука</h3>
+      <ol class="chips"><li>Workspace → Folder <b>Apples</b></li><li>Part → Shape <b>Ball</b>, <b>1.6, 1.6, 1.6</b> · Neon, золотий · Anchored ✓ · CanCollide ☐ → <b>GoldenApple</b>, усередину <b>Sparkles</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — 3 яблука в різних кутках ферми</li><li>Apples → <b>+</b> → <b>Script</b> → <b>Apples</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 2</span><button class="copy" type="button" id="copy-apples">Копіювати</button></div><pre><code>-- Золоті яблука: збирай, коли маєш квест
+local folder = script.Parent
+for _, apple in folder:GetChildren() do
+	if apple:IsA("BasePart") then
+		apple.Touched:Connect(function(hit)
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			if player and player:GetAttribute("Quest") == "active" and apple.Transparency == 0 then
+				apple.Transparency = 1
+				apple.Sparkles.Enabled = false
+				player:SetAttribute("Apples", player:GetAttribute("Apples") + 1)
+			end
+		end)
+	end
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: папка Apples</figcaption><img src="media/EX_APPLES.png" alt="Explorer: у Workspace папка Apples зі скриптом Apples і трьома GoldenApple" loading="lazy"></figure>
+      <ul class="explain">
+        <li>Без квесту яблука <b>не збираються</b> — спершу поговори з фермером</li>
+        <li><code>Transparency == 0</code> — щоб одне яблуко не порахувати двічі</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 5 хв · LocalScript</p>
+      <h3>Табличка квесту</h3>
+      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>QuestGui</b>, ResetOnSpawn ☐</li><li>QuestGui → <b>TextLabel</b> → <b>QuestLabel</b>: вгорі посередині, <b>Visible ☐</b></li><li>QuestGui → <b>+</b> → <b>LocalScript</b> → <b>QuestHUD</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-hud">Копіювати</button></div><pre><code>-- Табличка квесту: скільки яблук уже знайдено
+local player = game.Players.LocalPlayer
+local label = script.Parent.QuestLabel
+local function update()
+	local quest = player:GetAttribute("Quest")
+	if quest == "active" then
+		label.Visible = true
+		label.Text = "Золоті яблука: " .. player:GetAttribute("Apples") .. " / 3"
+	elseif quest == "done" then
+		label.Text = "Квест виконано!"
+	end
+end
+player:GetAttributeChangedSignal("Quest"):Connect(update)
+player:GetAttributeChangedSignal("Apples"):Connect(update)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: QuestGui у StarterGui</figcaption><img src="media/EX_GUI.png" alt="Explorer: StarterGui, у ньому QuestGui з LocalScript QuestHUD і TextLabel QuestLabel" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>GetAttributeChangedSignal</code> — «скажи мені, коли атрибут зміниться»</li>
+        <li>Сервер міняє атрибут → табличка оновлюється сама</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · плейтест 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd>, підійди до фермера, <kbd>E</kbd></li><li>Збери яблука, повернись до фермера, <kbd>E</kbd></li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Фермер махає й дає квест</li>
+        <li>Табличка рахує 1 / 3, 2 / 3, 3 / 3</li>
+        <li>Якщо прийти раніше — «Ще треба …!»</li>
+        <li>Танець, конфеті, швидший біг</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Від квесту до нагороди</figcaption><img src="media/FULL.gif" alt="Герой бере квест, збирає три золоті яблука, повертається, і фермер танцює під конфеті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Фермер падає чи провалюється</td><td><b>HumanoidRootPart</b> → Anchored ✓</td></tr>
+    <tr><td>Помилка «Animator is not a valid member»</td><td>Humanoid → <b>+</b> → <b>Animator</b></td></tr>
+    <tr><td>Фермер не махає</td><td>Тіло — <b>R15</b>; номери анімацій без пробілів: <b>rbxassetid://507770239</b></td></tr>
+    <tr><td>Хмаринки не видно</td><td>Bubble — у <b>Head</b>; Size у пікселях <b>{0, 320}, {0, 80}</b>; StudsOffset не 0</td></tr>
+    <tr><td>Яблука не зникають</td><td>Спершу візьми квест у фермера; скрипт Apples — у папці <b>Apples</b></td></tr>
+    <tr><td>Табличка не з’являється</td><td>LocalScript QuestHUD — у <b>QuestGui</b>, а напис зветься точно <b>QuestLabel</b></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Свій персонаж:</b> інше ім’я (DisplayName), кольори в Body Colors, свої фрази в скрипті Talk</p>
+      <p><b>Святковий фермер:</b> Confetti → Emit(<b>200</b>) — ще більше конфеті</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Фермер дивиться на тебе:</b> у скрипті Talk встав одразу під рядком <code>prompt.Triggered:Connect(function(player)</code></p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-look">Копіювати</button></div><pre><code>	local root = npc.HumanoidRootPart
+	local target = player.Character.HumanoidRootPart.Position
+	npc:PivotTo(CFrame.lookAt(root.Position, Vector3.new(target.X, root.Position.Y, target.Z)))</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>5 яблук:</b> додай ще 2 GoldenApple. Потім знайди число <b>3</b> і заміни на <b>5</b>: у скрипті Talk — у трьох місцях (текст квесту, <code>&lt; 3</code>, <code>3 -</code>), у QuestHUD — <code>" / 3"</code></p>
+      <p class="note">Підказка: <kbd>Ctrl</kbd> + <kbd>F</kbd> у редакторі шукає текст у скрипті.</p></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>NPC і Rig Builder</li><li>Humanoid, R15</li><li>Animation, Animator</li><li>Play, Stop, Looped</li><li>BillboardGui</li><li>ProximityPrompt.Triggered</li><li>SetAttribute, GetAttribute</li><li>if · elseif · else</li></ul>
+  <p><b>Наступного уроку:</b> Вороги — зомбі, що самі знаходять шлях і женуться за гравцем.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 15. Усі три скрипти й бонусний код перевірено в Roblox Studio. Анімації — стандартні анімації Roblox.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
