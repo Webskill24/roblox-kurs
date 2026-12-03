@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 14. Атмосфера — міні-гра «Нічний табір»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 14: атмосфера гри — Lighting і ClockTime, день і ніч, PointLight, Fire, Smoke, ParticleEmitter, звуки Sound і багаття з ProximityPrompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 14 з 20 · Roblox Studio · Атмосфера</p>
+    <h1>Нічний табір</h1>
+    <p class="lead">Гра оживає, коли в ній є <b>світло, звуки й частинки</b>. Сьогодні будуємо табір у лісі: день сам змінюється ніччю, ліхтарі вмикаються ввечері, у темряві літають світлячки, а багаття тріщить і сипле іскрами — варто лише натиснути <kbd>E</kbd>.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#lighting">Lighting і ClockTime</a>
+  <a href="#svitlo">Джерела світла</a>
+  <a href="#chastynky">Частинки</a>
+  <a href="#zvuky">Звуки</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Галявина</a>
+  <a href="#krok-2">Крок 2 · Ліхтарі</a>
+  <a href="#krok-3">Крок 3 · День і ніч</a>
+  <a href="#krok-4">Крок 4 · Розумні ліхтарі</a>
+  <a href="#krok-5">Крок 5 · Багаття</a>
+  <a href="#krok-6">Крок 6 · Скрипт багаття</a>
+  <a href="#krok-7">Крок 7 · Світлячки й звуки</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big"><span class="hl">Атмосфера</span> — це настрій гри: страшно, затишно чи казково. Її створюють не скрипти, а світло, звук і частинки.</p>
+      <ul class="facts">
+        <li><b>Lighting</b> — сонце, небо й час доби</li>
+        <li><b>PointLight</b> — лампочка, що світить навколо</li>
+        <li><b>Fire, Smoke, ParticleEmitter</b> — вогонь, дим, іскри, світлячки</li>
+        <li><b>Sound</b> — тріск багаття й цвіркуни вночі</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Нічний табір у Studio</figcaption><img src="media/S0.jpg" alt="Вночі на галявині: два ліхтарі світять жовтим, посередині палає багаття в колі каменів, довкола колоди, помаранчевий і синій намети, дерева й зелені світлячки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="lighting" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Lighting і ClockTime</h3>
+      <p>У Explorer є служба <b>Lighting</b> — вона керує сонцем і небом для всієї гри.</p>
+      <table class="keys">
+        <tr><td><code>ClockTime</code></td><td>година доби: <b>14</b> — день, <b>18</b> — вечір, <b>0</b> — північ</td></tr>
+        <tr><td><code>Brightness</code></td><td>наскільки яскраве сонце</td></tr>
+        <tr><td><b>Atmosphere</b></td><td>повітря: серпанок і туман (Density, Haze)</td></tr>
+        <tr><td><b>Sky</b></td><td>картинка неба, зірки, розмір сонця й місяця</td></tr>
+      </table>
+      <p class="callout info">Спробуй: Lighting → ClockTime = <b>0</b>. Настала ніч — і без жодного скрипту!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Та сама сцена: ClockTime 14 і ClockTime 21.5</figcaption><img src="media/DAYNIGHT.jpg" alt="Дві картинки табору поруч: ліворуч день — синє небо, тіні, ліхтарі не горять; праворуч ніч — темне небо, ліхтарі й багаття світять жовтим" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="svitlo" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Світло</p>
+      <h3>Джерела світла</h3>
+      <table class="keys">
+        <tr><td><b>PointLight</b></td><td>світить на всі боки, як лампочка</td></tr>
+        <tr><td><b>SpotLight</b></td><td>світить променем, як ліхтарик</td></tr>
+        <tr><td><b>SurfaceLight</b></td><td>світить з однієї грані, як екран</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td><code>Brightness</code></td><td>яскравість</td></tr>
+        <tr><td><code>Range</code></td><td>як далеко світить (у стадах)</td></tr>
+        <tr><td><code>Color</code> · <code>Enabled</code></td><td>колір · увімкнено чи ні</td></tr>
+      </table>
+      <p class="note">Світло кладемо <b>всередину</b> деталі. Матеріал <b>Neon</b> робить саму деталь «світною».</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Вечоріє — ліхтарі вмикаються самі</figcaption><img src="media/NIGHT.gif" alt="Таймлапс: день у таборі темнішає, о 18:00 чотири ліхтарі спалахують жовтим, герой підходить до багаття, натискає E — і воно розгоряється, освітлюючи намети" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="chastynky" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Частинки</h3>
+      <p>Готові ефекти: <b>Fire</b> (вогонь), <b>Smoke</b> (дим), <b>Sparkles</b> (іскорки). А <b>ParticleEmitter</b> — конструктор: з нього можна зробити що завгодно.</p>
+      <table class="keys">
+        <tr><td><code>Rate</code></td><td>скільки частинок за секунду</td></tr>
+        <tr><td><code>Lifetime</code></td><td>скільки секунд живе частинка</td></tr>
+        <tr><td><code>Speed</code> · <code>SpreadAngle</code></td><td>швидкість · у які боки летить</td></tr>
+        <tr><td><code>Size</code> · <code>Color</code></td><td>розмір · колір</td></tr>
+        <tr><td><code>LightEmission</code></td><td>1 = частинка світиться</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Fire, Smoke, іскри й світлячки</figcaption><img src="media/GLOW.gif" alt="Крупний план: багаття в колі каменів палає, вгору летять помаранчеві іскри й дим, довкола між деревами пливають зелені світлячки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zvuky" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Звуки</h3>
+      <table class="keys">
+        <tr><td><code>SoundId</code></td><td>номер звуку: <code>rbxassetid://…</code></td></tr>
+        <tr><td><code>Volume</code></td><td>гучність (0.5 — половина)</td></tr>
+        <tr><td><code>Looped</code></td><td>грати по колу</td></tr>
+        <tr><td><code>Playing</code></td><td>грає одразу на старті</td></tr>
+        <tr><td><code>:Play()</code> · <code>:Stop()</code></td><td>увімкнути · вимкнути зі скрипту</td></tr>
+      </table>
+      <p class="callout info"><b>Звук у деталі</b> чути лише поруч — чим ближче, тим гучніше. <b>Звук просто у Workspace</b> чути скрізь однаково.</p>
+      <p class="note">Свої звуки шукай у Toolbox → <b>Audio</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Багаття: звук Crackle й ефекти всередині деталі</figcaption><img src="media/EX_FIRE.png" alt="Explorer: деталь Bonfire, у ній Crackle (Sound), Campfire (Script), Fire, PointLight, ProximityPrompt, Smoke, Sparks; деталь Fireflies з ParticleEmitter Glow; у ServerScriptService скрипт DayNight" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Нічний табір»</h2>
+      <p>День минає за пів хвилини. Коли сутеніє — ліхтарі вмикаються, вилітають світлячки й співають цвіркуни. Підійди до багаття й натисни <kbd>E</kbd>: вогонь, дим, іскри, тепле світло й тріск дров.</p>
+      <ul class="tags"><li>8 кроків</li><li>3 Script</li><li>2 звуки</li><li>4 ефекти</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: день переходить у ніч, вмикаються ліхтарі, герой запалює багаття; крупно — вогонь гасне й знову спалахує, довкола літають світлячки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 15 хв</p>
+      <h3>Галявина в лісі</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li><b>Baseplate</b>: Material <b>Grass</b>, зелений колір; видали всередині <b>Texture</b> (сітку)</li><li>Folder <b>Camp</b>: дерева (стовбур <b>1.4, 8, 1.4</b> + 2 кулі листя), 2 намети з <b>WedgePart</b> <b>7, 5, 3</b>, 3 колоди-лавки (Cylinder <b>6, 1.4, 1.4</b>)</li><li>Коло з 10 каменів (Rock) і 3 полінця посередині — центр <b>0, 0, -30</b></li><li>Lighting → ClockTime <b>17</b></li></ol>
+      <p class="note">Намет: дві WedgePart спинками одна до одної, друга повернута на 180°.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Табір удень і вночі</figcaption><img src="media/DAYNIGHT.jpg" alt="Табір удень і вночі: намети, колоди навколо кола каменів, дерева й ліхтарі" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
+      <h3>Ліхтарі</h3>
+      <ol class="chips"><li>Workspace → Folder <b>Lamps</b></li><li>Стовпчик: Part <b>0.5, 6, 0.5</b> · Metal, чорний — у папку <b>Camp</b></li><li>Плафон: Part <b>1.3, 1.3, 1.3</b> · Glass, кремовий, на верхівці стовпчика → Name <b>Lamp</b>, у папку <b>Lamps</b></li><li>Lamp → <b>+</b> → <b>PointLight</b>: Range <b>12</b>, Brightness <b>1</b>, теплий колір, <b>Enabled ☐</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — 4 ліхтарі вздовж стежки до табору</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: у Lamps — лише плафони</figcaption><img src="media/EX_LAMPS.png" alt="Explorer: Workspace з папками Camp і Lamps (скрипт Lamps і чотири Lamp), звук NightSounds, SpawnLocation, Baseplate і Bonfire" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 5 хв · Script 1</p>
+      <h3>День і ніч</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>DayNight</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1</span><button class="copy" type="button" id="copy-daynight">Копіювати</button></div><pre><code>-- День і ніч: час у грі біжить по колу
+local Lighting = game:GetService("Lighting")
+while true do
+	Lighting.ClockTime = Lighting.ClockTime + 0.05
+	task.wait(0.1)
+end</code></pre></div>
+      <ul class="explain">
+        <li>Кожні 0.1 с додаємо 0.05 години → доба минає за <b>48 секунд</b></li>
+        <li>Після 24 годинник сам починає з 0</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Таймлапс: вечір → ніч</figcaption><img src="media/NIGHT.gif" alt="День у таборі темнішає, о 18:00 вмикаються ліхтарі, потім герой запалює багаття" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 10 хв · Script 2</p>
+      <h3>Розумні ліхтарі</h3>
+      <ol class="chips"><li>Папка <b>Lamps</b> → <b>+</b> → <b>Script</b> → <b>Lamps</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 2</span><button class="copy" type="button" id="copy-lamps">Копіювати</button></div><pre><code>-- Ліхтарі: увечері вмикаються, вранці гаснуть
+local Lighting = game:GetService("Lighting")
+local folder = script.Parent
+while true do
+	local night = Lighting.ClockTime &gt;= 18 or Lighting.ClockTime &lt; 6
+	for _, lamp in folder:GetChildren() do
+		if lamp:IsA("BasePart") then
+			lamp.PointLight.Enabled = night
+			if night then
+				lamp.Material = Enum.Material.Neon
+			else
+				lamp.Material = Enum.Material.Glass
+			end
+		end
+	end
+	task.wait(0.5)
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script Lamps у редакторі</figcaption><img src="media/ED_LAMPS.png" alt="Редактор скриптів: Script Lamps — змінна night дорівнює true після 18 або до 6 години; цикл по папці вмикає PointLight і міняє матеріал на Neon чи Glass" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>night</code> — це <b>true</b> або <b>false</b>: ніч зараз чи ні</li>
+        <li><code>or</code> — «або»: після 18:00 <b>або</b> до 6:00</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 10 хв</p>
+      <h3>Багаття</h3>
+      <ol class="chips"><li>Part <b>2, 1, 2</b> у центрі кола, Position <b>0, 1, -30</b> · Transparency <b>1</b> · CanCollide ☐ → Name <b>Bonfire</b></li><li>Bonfire → <b>Fire</b> (Size <b>6</b>, Heat <b>12</b>) · <b>Smoke</b> (Opacity <b>0.15</b>) · <b>PointLight</b> (помаранчевий, Range <b>24</b>, Brightness <b>3</b>)</li><li><b>ParticleEmitter</b> → <b>Sparks</b>: помаранчевий, Rate <b>15</b>, Speed <b>4–8</b>, Lifetime <b>1–2</b>, LightEmission <b>1</b></li><li>Усім чотирьом: <b>Enabled ☐</b></li><li><b>Sound</b> → <b>Crackle</b>: SoundId <b>rbxassetid://98708119672006</b>, Looped ✓</li><li><b>ProximityPrompt</b>: ActionText <b>Запалити</b>, ObjectText <b>Багаття</b></li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Усе — всередині Bonfire</figcaption><img src="media/EX_FIRE.png" alt="Explorer: Bonfire з Crackle, Campfire, Fire, PointLight, ProximityPrompt, Smoke і Sparks; Fireflies з Glow; ServerScriptService з DayNight" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 10 хв · Script 3</p>
+      <h3>Скрипт багаття</h3>
+      <ol class="chips"><li><b>Bonfire</b> → <b>+</b> → <b>Script</b> → <b>Campfire</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 3</span><button class="copy" type="button" id="copy-campfire">Копіювати</button></div><pre><code>-- Багаття: натисни E — вогонь, дим, іскри, світло й звук
+local bonfire = script.Parent
+local prompt = bonfire.ProximityPrompt
+prompt.Triggered:Connect(function()
+	local lit = not bonfire.Fire.Enabled
+	bonfire.Fire.Enabled = lit
+	bonfire.Smoke.Enabled = lit
+	bonfire.Sparks.Enabled = lit
+	bonfire.PointLight.Enabled = lit
+	if lit then
+		bonfire.Crackle:Play()
+		prompt.ActionText = "Загасити"
+	else
+		bonfire.Crackle:Stop()
+		prompt.ActionText = "Запалити"
+	end
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>E — загасити, ще раз E — запалити</figcaption><img src="media/FIRE.gif" alt="Вночі біля багаття: після натиску E вогонь, іскри й світло зникають, стає темно; після другого натиску багаття знову спалахує й освітлює намет і колоди" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>not</code> перевертає: горить → не горить, і навпаки</li>
+        <li>Один скрипт і вмикає, і вимикає — як вимикач світла</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 5 хв</p>
+      <h3>Світлячки й звуки ночі</h3>
+      <ol class="chips"><li>Part <b>44, 5, 40</b> над табором, Position <b>0, 4, -30</b> · Transparency <b>1</b> · CanCollide ☐ → <b>Fireflies</b></li><li>Fireflies → <b>ParticleEmitter</b> → <b>Glow</b>: Color <b>[210, 255, 110]</b>, Rate <b>25</b>, Lifetime <b>3–6</b>, Speed <b>0.5–1.5</b>, SpreadAngle <b>180, 180</b>, Size <b>0.35</b>, LightEmission <b>1</b>, Shape <b>Box</b></li><li>Workspace → <b>Sound</b> → <b>NightSounds</b>: SoundId <b>rbxassetid://9112764573</b>, Volume <b>0.4</b>, Looped ✓, Playing ✓</li></ol>
+      <p class="note">Shape <b>Box</b> — частинки з’являються по всьому об’єму деталі, а не з однієї точки.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Світлячки над табором</figcaption><img src="media/GLOW.gif" alt="Багаття палає, довкола між деревами повільно пливають зелені світлячки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · плейтест 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd> і зачекай вечора</li><li>Підійди до багаття, <kbd>E</kbd></li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Сонце сідає, настає ніч, потім ранок</li>
+        <li>Ліхтарі горять лише вночі</li>
+        <li>Багаття запалюється й гасне, тріщить</li>
+        <li>Чути цвіркунів</li>
+      </ul>
+      <p class="note">Увімкни звук на комп’ютері: GIF не передає звуків — перевір вухами!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Від дня до ночі біля багаття</figcaption><img src="media/FULL.gif" alt="День переходить у ніч, вмикаються ліхтарі, герой запалює багаття, довкола літають світлячки" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Час не рухається</td><td>Скрипт <b>DayNight</b> лежить у <b>ServerScriptService</b></td></tr>
+    <tr><td>Ліхтарі не світять уночі</td><td>Плафони — у папці <b>Lamps</b>, а світло в них зветься точно <b>PointLight</b></td></tr>
+    <tr><td>Світло є, але землю не видно</td><td>Слабкий комп’ютер знижує графіку. У грі: <kbd>Esc</kbd> → Settings → Graphics Quality — вище</td></tr>
+    <tr><td>Немає кнопки <kbd>E</kbd> біля багаття</td><td>ProximityPrompt — всередині <b>Bonfire</b>; підійди ближче</td></tr>
+    <tr><td>Тиша</td><td>SoundId у форматі <b>rbxassetid://номер</b>; Volume не 0; звук на комп’ютері ввімкнено</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Чарівний вогонь:</b> Fire → Color і SecondaryColor — блакитний чи фіолетовий</p>
+      <p><b>Туман:</b> Lighting → Atmosphere → Density <b>0.5</b> — ліс стає таємничим</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Світлячки лише вночі:</b> у скрипті Lamps встав перед <code>task.wait(0.5)</code></p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-glow">Копіювати</button></div><pre><code>workspace.Fireflies.Glow.Enabled = night</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Живий вогонь:</b> світло багаття мерехтить. Додай у кінець скрипту Campfire</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-flicker">Копіювати</button></div><pre><code>while true do
+	bonfire.PointLight.Brightness = 2 + math.random() * 2
+	task.wait(0.1)
+end</code></pre></div>
+      <p class="note"><code>math.random()</code> — випадкове число від 0 до 1.</p></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Lighting і ClockTime</li><li>Atmosphere і Sky</li><li>PointLight, SpotLight</li><li>Neon</li><li>Fire, Smoke</li><li>ParticleEmitter</li><li>Sound, Play, Stop</li><li>or і not</li></ul>
+  <p><b>Наступного уроку:</b> Персонажі NPC — житель табору, що говорить і дає квест.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 14. Усі три скрипти й бонусний код перевірено в Roblox Studio. Звуки — з Creator Store Roblox.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
