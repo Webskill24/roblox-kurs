@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 13. Магазин — міні-гра «Крамниця героя»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 13: магазин за монети — RemoteEvent, FireServer і OnServerEvent, вікно крамниці в ScreenGui, покупки швидкості, золотої аури й чарівної палички з ServerStorage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 13 з 20 · Roblox Studio · Магазин</p>
+    <h1>Крамниця героя</h1>
+    <p class="lead">Монети є — час їх витрачати! Будуємо <b>магазин</b>: збираєш монети, відкриваєш вікно крамниці й купуєш швидкість, золоту ауру чи чарівну паличку з минулого уроку. А чесність покупок перевіряє <b>сервер</b> — через RemoteEvent.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#klient-server">Клієнт і сервер</a>
+  <a href="#remote">RemoteEvent</a>
+  <a href="#chesnist">Хто перевіряє гроші</a>
+  <a href="#tablytsya">Таблиця цін</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Монети</a>
+  <a href="#krok-2">Крок 2 · Крамниця</a>
+  <a href="#krok-3">Крок 3 · Товари</a>
+  <a href="#krok-4">Крок 4 · Вікно магазину</a>
+  <a href="#krok-5">Крок 5 · Кнопки</a>
+  <a href="#krok-6">Крок 6 · Каса на сервері</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">крамницю</span> посеред кола монет: збирай — і купуй.</p>
+      <ul class="facts">
+        <li><b>RemoteEvent</b> — «дзвіночок» від гравця до сервера</li>
+        <li><b>FireServer</b> — гравець дзвонить: «Хочу купити!»</li>
+        <li><b>OnServerEvent</b> — сервер чує й вирішує</li>
+        <li><b>ServerStorage</b> — склад, звідки сервер видає товар</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Крамниця й монети у Studio</figcaption><img src="media/S0.jpg" alt="Зелена кругла площа, по колу — шістнадцять золотих монет, посередині дерев’яна крамниця з червоно-білим дашком і вивіскою «КРАМНИЦЯ»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="klient-server" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Клієнт і сервер</h3>
+      <p>Згадай урок 11: <b>LocalScript</b> працює на комп’ютері гравця (це <b>клієнт</b>), а <b>Script</b> — на <b>сервері</b>, один на всю гру.</p>
+      <table class="props">
+        <tr><th></th><th>Клієнт (LocalScript)</th><th>Сервер (Script)</th></tr>
+        <tr><td>Бачить</td><td>свій екран, кнопки, мишку</td><td>усіх гравців і весь світ</td></tr>
+        <tr><td>Змінює</td><td>лише те, що бачить сам</td><td>те, що бачать усі</td></tr>
+        <tr><td>Сьогодні</td><td>вікно магазину</td><td>монети й товари</td></tr>
+      </table>
+      <p class="callout info">Кнопку натискають на <b>клієнті</b>, а монети лежать на <b>сервері</b>. Треба їх «з’єднати» — для цього є RemoteEvent.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: хто де лежить</figcaption><img src="media/EX_SHOP.png" alt="Explorer: Workspace з папкою Coins і моделлю Shop, ReplicatedStorage з RemoteEvent Buy, ServerScriptService зі скриптами Leaderstats і Shop, ServerStorage з інструментом Паличка, StarterGui з ShopGui" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="remote" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне сьогодні</p>
+      <h3>RemoteEvent — дзвіночок</h3>
+      <p>RemoteEvent лежить у <b>ReplicatedStorage</b> — це місце, яке бачать і клієнт, і сервер.</p>
+      <ol class="chips"><li>Клієнт: <code>buy:FireServer("Wand")</code> — «Хочу паличку!»</li><li>Сервер: <code>buy.OnServerEvent:Connect(function(player, item)</code></li><li>Сервер сам дізнається, <b>хто</b> подзвонив — <code>player</code> приходить першим</li></ol>
+      <p class="note">Ми передаємо лише назву товару, а <code>player</code> Roblox додає сам — підробити його неможливо.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Клік на кнопку → сервер видає паличку</figcaption><img src="media/BUY.gif" alt="Гравець відкриває вікно «Крамниця», натискає «Чарівна паличка — 15 монет»: монети зменшуються з 16 до 1, унизу з’являється слот Паличка; потім «Швидкість — 5 монет» — напис «Замало монет! Треба 5»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="chesnist" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Хто перевіряє гроші?</h3>
+      <p>Клієнт — це комп’ютер гравця. Хитрун може змінити там будь-що, навіть намалювати собі 1000 монет. Тому:</p>
+      <ul class="facts">
+        <li><b>Клієнт</b> перевіряє монети лише щоб написати «Замало монет!»</li>
+        <li><b>Сервер</b> перевіряє ще раз — і тільки він знімає монети й видає товар</li>
+      </ul>
+      <p class="callout info"><b>Правило магазину:</b> гроші й товари — тільки на сервері. Клієнт лише <b>просить</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script Shop: каса на сервері</figcaption><img src="media/ED_SHOP.png" alt="Редактор скриптів: Script Shop — buy.OnServerEvent перевіряє coins.Value для Speed, Aura і Wand, знімає монети, дає WalkSpeed 28, золоті Sparkles або клон палички з ServerStorage у Backpack" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tablytsya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Новий інструмент</p>
+      <h3>Таблиця цін</h3>
+      <p>У Luau можна зберегти кілька пар «назва = значення» в одній <b>таблиці</b>:</p>
+      <div class="code"><div class="code-bar"><span>Приклад</span></div><pre><code>local prices = { Speed = 5, Aura = 10, Wand = 15 }
+print(prices.Wand) -- 15</code></pre></div>
+      <table class="keys">
+        <tr><td><code>for item, price in prices do</code></td><td>пройти всі товари: назва й ціна</td></tr>
+        <tr><td><code>frame[item]</code></td><td>кнопка з такою назвою: <code>frame["Wand"]</code></td></tr>
+      </table>
+      <p class="note">Тому кнопки звуться точно як товари: <b>Speed</b>, <b>Aura</b>, <b>Wand</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Вікно крамниці в Studio</figcaption><img src="media/GUI.jpg" alt="На екрані: угорі «Монети: 0», посередині темно-фіолетове вікно «Крамниця» з трьома кнопками — синьою «Швидкість — 5 монет», золотою «Золота аура — 10 монет», фіолетовою «Чарівна паличка — 15 монет» і написом «Обери товар»; унизу праворуч зелена кнопка МАГАЗИН" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Крамниця героя»</h2>
+      <p>Бігай по колу й збирай монети — через 10 секунд вони повертаються. Натисни <b>МАГАЗИН</b> і купуй:</p>
+      <ul class="tags"><li>Швидкість — 5</li><li>Золота аура — 10</li><li>Чарівна паличка — 15</li></ul>
+      <p class="note">7 кроків · 3 Script + 1 LocalScript · 1 RemoteEvent</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: герой збирає коло монет, купує паличку й стріляє, збирає ще коло, купує швидкість і золоту ауру та мчить по площі в золотих іскрах" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <h3>Монети з уроку 9</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Площа: Part, Shape <b>Cylinder</b>, Size <b>0.4, 42, 42</b>, Orientation <b>0, 0, 90</b> · Grass · Position <b>0, 0.2, -26</b></li><li>Folder <b>Coins</b> і 16 монет <b>Coin</b> по колу радіусом <b>15</b> навколо <b>0, 3, -26</b> (як в уроці 9: Cylinder <b>0.6, 3, 3</b>, золоті, CanCollide ☐)</li><li>У Coins — <b>Script</b> монет з <a href="../urok-9/#krok-4">уроку 9</a></li><li>У ServerScriptService — <b>Script Leaderstats</b> з <a href="../urok-9/#krok-3">уроку 9</a></li></ol>
+      <p class="note">Скрипти можна скопіювати зі сторінки уроку 9 — вони не змінились.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Коло монет: рахунок угорі росте</figcaption><img src="media/COINS.gif" alt="Герой біжить по колу золотих монет навколо крамниці, монети зникають, а напис «Монети» вгорі росте до 16" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 10 хв</p>
+      <h3>Крамниця</h3>
+      <ol class="chips"><li>Workspace → <b>+</b> → <b>Model</b> → <b>Shop</b></li><li>Прилавок: Part <b>10, 3.5, 3</b> · WoodPlanks · Position <b>0, 1.75, -24.5</b></li><li>Задня стінка <b>10, 7, 0.6</b> і 4 стовпи <b>0.6, 8, 0.6</b></li><li>Дашок: 6 смужок <b>2, 0.4, 7</b> — червона, біла, червона…</li><li>Вивіска <b>9, 1.8, 0.3</b> + SurfaceGui (Face <b>Back</b>) + TextLabel <b>КРАМНИЦЯ</b></li><li>На прилавок — «вітрина»: фіолетова паличка, золота куля з Sparkles, синій черевик</li></ol>
+      <p class="note">Усе Anchored ✓. Крамниця — лише декорація: купуємо через вікно на екрані.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Крамниця зблизька</figcaption><img src="media/STALL.jpg" alt="Дерев’яна крамниця з червоно-білим смугастим дашком і вивіскою «КРАМНИЦЯ»; на прилавку золота куля з іскрами, синій черевик і фіолетова паличка" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Товари й дзвіночок</h3>
+      <ol class="chips"><li><b>ReplicatedStorage</b> → <b>+</b> → <b>RemoteEvent</b> → Name <b>Buy</b></li><li><b>ServerStorage</b> → <b>+</b> → <b>Tool</b> → <b>Паличка</b> — зроби її як в <a href="../urok-12/#krok-4">уроці 12</a>: Handle, Sparkles</li><li>У Паличку — <b>Script Magic</b> з <a href="../urok-12/#krok-5">уроку 12</a></li></ol>
+      <p class="callout info"><b>Чому ServerStorage?</b> Звідти гравці нічого не можуть узяти самі. Паличку туди кладе лише сервер — після оплати.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Buy, Паличка й скрипти на своїх місцях</figcaption><img src="media/EX_SHOP.png" alt="Explorer: ReplicatedStorage з RemoteEvent Buy, ServerScriptService з Leaderstats і Shop, ServerStorage з Паличкою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 15 хв</p>
+      <h3>Вікно магазину</h3>
+      <ol class="chips"><li>StarterGui → <b>ScreenGui</b> → <b>ShopGui</b>; ResetOnSpawn ☐</li><li><b>TextLabel CoinsLabel</b>: AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 16}</b> · Size <b>{0, 240}, {0, 60}</b> · Text <b>Монети: 0</b></li><li><b>TextButton ShopButton</b>: AnchorPoint <b>1, 1</b> · Position <b>{1, -24}, {1, -24}</b> · Size <b>{0, 200}, {0, 70}</b> · зелена · <b>МАГАЗИН</b></li><li><b>Frame ShopFrame</b>: AnchorPoint <b>0.5, 0.5</b> · Position <b>{0.5, 0}, {0.5, 0}</b> · Size <b>{0, 440}, {0, 340}</b> · Visible ☐</li><li>У ShopFrame: <b>TextLabel Title</b> «Крамниця», три <b>TextButton</b> <b>Speed</b>, <b>Aura</b>, <b>Wand</b> (Size <b>{1, -40}, {0, 60}</b>, Y = <b>75</b>, <b>145</b>, <b>215</b>) і <b>TextLabel Info</b> «Обери товар»</li></ol>
+      <p class="note">TextScaled ✓, білий текст, UICorner — як в уроці 11.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Поки вмикаємо Visible, щоб налаштувати</figcaption><img src="media/GUI.jpg" alt="Вікно «Крамниця» з трьома кольоровими кнопками товарів, написом «Обери товар», угорі «Монети: 0», унизу праворуч кнопка МАГАЗИН" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · LocalScript</p>
+      <h3>Кнопки магазину</h3>
+      <ol class="chips"><li><b>ShopGui</b> → <b>+</b> → <b>LocalScript</b> → <b>ShopClient</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-client">Копіювати</button></div><pre><code>-- Вікно магазину: монети на екрані й кнопки покупок
+local player = game.Players.LocalPlayer
+local coins = player:WaitForChild("leaderstats"):WaitForChild("Coins")
+local buy = game.ReplicatedStorage:WaitForChild("Buy")
+local gui = script.Parent
+local frame = gui.ShopFrame
+local prices = { Speed = 5, Aura = 10, Wand = 15 }
+local function update()
+	gui.CoinsLabel.Text = "Монети: " .. coins.Value
+end
+update()
+coins.Changed:Connect(update)
+gui.ShopButton.Activated:Connect(function()
+	frame.Visible = not frame.Visible
+end)
+for item, price in prices do
+	frame[item].Activated:Connect(function()
+		if coins.Value &gt;= price then
+			buy:FireServer(item)
+			frame.Info.Text = "Куплено!"
+		else
+			frame.Info.Text = "Замало монет! Треба " .. price
+		end
+	end)
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Купуємо паличку, а на швидкість уже не вистачає</figcaption><img src="media/BUY.gif" alt="Вікно крамниці: покупка палички знімає 15 монет, у слоті внизу з’являється Паличка; натиск на Швидкість — «Замало монет! Треба 5»" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>not frame.Visible</code> — перемикач: відкрити / закрити</li>
+        <li><code>coins.Changed</code> — монет стало більше чи менше → оновлюємо напис</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · Script</p>
+      <h3>Каса на сервері</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Shop</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script</span><button class="copy" type="button" id="copy-shop">Копіювати</button></div><pre><code>-- Магазин на сервері: перевіряє монети й видає товар
+local buy = game.ReplicatedStorage.Buy
+local wand = game.ServerStorage["Паличка"]
+buy.OnServerEvent:Connect(function(player, item)
+	local coins = player.leaderstats.Coins
+	local character = player.Character
+	if item == "Speed" and coins.Value &gt;= 5 then
+		coins.Value = coins.Value - 5
+		character.Humanoid.WalkSpeed = 28
+	elseif item == "Aura" and coins.Value &gt;= 10 then
+		coins.Value = coins.Value - 10
+		local aura = Instance.new("Sparkles")
+		aura.SparkleColor = Color3.fromRGB(255, 220, 60)
+		aura.Parent = character.HumanoidRootPart
+	elseif item == "Wand" and coins.Value &gt;= 15 then
+		coins.Value = coins.Value - 15
+		wand:Clone().Parent = player.Backpack
+	end
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Швидкість і золота аура</figcaption><img src="media/BOOST.gif" alt="Герой купує «Швидкість» і «Золоту ауру»: монети зменшуються, навколо героя з’являються золоті іскри, і він швидко бігає по площі" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>elseif</code> — «а якщо ні, то перевір ще ось це»</li>
+        <li><code>wand:Clone()</code> — копія палички, оригінал лишається на складі</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · плейтест 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd>, збери монети</li><li><b>МАГАЗИН</b> → купи паличку → <kbd>1</kbd> і клацай</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Напис «Монети» росте</li>
+        <li>Без грошей — «Замало монет!»</li>
+        <li>Паличка з’являється в рюкзаку й стріляє</li>
+        <li>Швидкість і золота аура працюють</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Купив паличку — стріляй!</figcaption><img src="media/SHOOT.gif" alt="Герой бере щойно куплену паличку й випускає три світні кулі" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Напис «Монети» не змінюється</td><td>Скрипт <b>Leaderstats</b> у ServerScriptService; у ShopGui — саме <b>LocalScript</b></td></tr>
+    <tr><td>Вікно не відкривається</td><td>Кнопка зветься <b>ShopButton</b>, рамка — <b>ShopFrame</b></td></tr>
+    <tr><td>«Куплено!», але нічого не сталося</td><td>RemoteEvent <b>Buy</b> лежить у <b>ReplicatedStorage</b>; скрипт <b>Shop</b> — у ServerScriptService</td></tr>
+    <tr><td>Помилка «Wand is not a valid member»</td><td>Кнопки звуться точно <b>Speed</b>, <b>Aura</b>, <b>Wand</b> — як у таблиці цін</td></tr>
+    <tr><td>Паличка не з’являється</td><td>Tool <b>Паличка</b> лежить у <b>ServerStorage</b>, а в ній — <b>Handle</b></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Розпродаж:</b> зміни ціни в обох скриптах — і в <code>prices</code>, і в <code>&gt;= 5</code> на сервері</p>
+      <p><b>Ще швидше:</b> <code>WalkSpeed = 40</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Суперстрибок за 8 монет:</b> додай кнопку <b>Jump</b>, у <code>prices</code> — <code>Jump = 8</code>, а в Shop перед <code>end)</code>:</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-jump">Копіювати</button></div><pre><code>	elseif item == "Jump" and coins.Value &gt;= 8 then
+		coins.Value = coins.Value - 8
+		character.Humanoid.JumpHeight = 20</code></pre></div>
+      <p class="note">Встав ці рядки одразу після <code>wand:Clone().Parent = player.Backpack</code> — перед <code>end</code>.</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Одна паличка:</b> зроби, щоб паличку можна було купити <b>лише раз</b>. У скрипті Shop встав ці рядки в умову Wand — між <code>&gt;= 15</code> і <code>then</code>:</p>
+      <div class="code"><div class="code-bar"><span>Умова</span><button class="copy" type="button" id="copy-once">Копіювати</button></div><pre><code>and not player.Backpack:FindFirstChild("Паличка")
+and not character:FindFirstChild("Паличка")</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Клієнт і сервер</li><li>RemoteEvent</li><li>FireServer</li><li>OnServerEvent</li><li>ReplicatedStorage</li><li>ServerStorage і Clone</li><li>Таблиця цін</li><li>elseif</li><li>coins.Changed</li></ul>
+  <p><b>Наступного уроку:</b> Атмосфера — освітлення, звуки й частинки, щоб гра ожила.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 13. Усі скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
