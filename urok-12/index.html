@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 12. Інструменти — міні-гра «Магічний тир»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 12: інструменти (Tool) — чарівна паличка в StarterPack, події Activated, Equipped, Unequipped, чарівна куля з LinearVelocity і мішені, що злітають.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 12 з 20 · Roblox Studio · Інструменти</p>
+    <h1>Магічний тир</h1>
+    <p class="lead">Сьогодні даємо гравцю в руки <b>інструмент</b> — чарівну паличку. Клік — і з неї вилітає фіолетова куля. Влучив у мішень — вона злітає, а табло рахує: скільки з п’яти ти зіб’єш?</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#tool">Що таке Tool</a>
+  <a href="#handle">Handle і властивості</a>
+  <a href="#podiyi">Події інструмента</a>
+  <a href="#kulya">Як летить куля</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Полігон</a>
+  <a href="#krok-2">Крок 2 · Мішені</a>
+  <a href="#krok-3">Крок 3 · Табло</a>
+  <a href="#krok-4">Крок 4 · Паличка</a>
+  <a href="#krok-5">Крок 5 · Постріл</a>
+  <a href="#krok-6">Крок 6 · Влучання</a>
+  <a href="#krok-7">Крок 7 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big">Будуємо <span class="hl">магічний тир</span>: п’ять мішеней на стовпчиках, табло з рахунком і чарівна паличка, що стріляє кулями.</p>
+      <ul class="facts">
+        <li><b>Tool</b> — річ, яку гравець бере в руки</li>
+        <li><b>StarterPack</b> — рюкзак, який отримує кожен гравець</li>
+        <li><b>Activated</b> — гравець клацнув, тримаючи інструмент</li>
+        <li><b>Debris</b> — прибирає зайві деталі через кілька секунд</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Магічний тир у Studio</figcaption><img src="media/S0.jpg" alt="Зелений полігон: п’ять червоно-білих мішеней на дерев’яних стовпчиках, позаду темне табло «Мішені: 0 / 5» на двох стовпах" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tool" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Що таке Tool</h3>
+      <p>Меч, ліхтарик, паличка — у Roblox це все <b>Tool</b> (інструмент). Шлях інструмента:</p>
+      <ol class="chips"><li><b>StarterPack</b> — кладемо сюди в Studio</li><li><b>Backpack</b> — на старті гра копіює його в рюкзак кожного гравця</li><li><b>Панель унизу екрана</b> — клавіша <kbd>1</kbd> або клік бере інструмент у руки</li></ol>
+      <p class="callout info">Поки інструмент у руках, він лежить <b>у персонажі</b>: <code>tool.Parent</code> — це сам персонаж.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Клавіша 1 — паличка в руках</figcaption><img src="media/EQUIP.gif" alt="Персонаж стоїть на полігоні; унизу з’являється слот «Паличка», після натиску 1 у правій руці героя загоряється фіолетова паличка з іскрами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="handle" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне правило</p>
+      <h3>Handle і властивості</h3>
+      <p>Деталь, за яку персонаж тримає інструмент, <b>мусить</b> зватися <b>Handle</b> — саме так, з великої літери. Інакше паличка не з’явиться в руці.</p>
+      <table class="keys">
+        <tr><td><code>ToolTip</code></td><td>підказка, коли наводиш мишку на слот</td></tr>
+        <tr><td><code>CanBeDropped</code></td><td>чи можна викинути клавішею <kbd>Backspace</kbd></td></tr>
+        <tr><td><code>RequiresHandle</code></td><td>інструменту потрібна деталь Handle (✓)</td></tr>
+        <tr><td><code>TextureId</code></td><td>картинка в слоті (можна лишити порожньою)</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Properties інструмента Паличка</figcaption><img src="media/PR_TOOL.png" alt="Properties Tool: ToolTip «Чарівна паличка», CanBeDropped без галочки, ManualActivationOnly без галочки, RequiresHandle з галочкою" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="podiyi" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Події інструмента</h3>
+      <table class="keys">
+        <tr><td><code>tool.Activated</code></td><td>клік (або дотик) з інструментом у руках</td></tr>
+        <tr><td><code>tool.Equipped</code></td><td>інструмент узяли в руки</td></tr>
+        <tr><td><code>tool.Unequipped</code></td><td>інструмент сховали в рюкзак</td></tr>
+      </table>
+      <p>Ми знаємо, хто стріляє: <code>tool.Parent</code> — персонаж, а в нього є <b>HumanoidRootPart</b> — «серце» героя: звідси й вилітає куля.</p>
+      <p class="note">Скрипт <b>Magic</b> лежить прямо в інструменті — це звичайний <b>Script</b>, тож кулю бачать усі гравці.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Script Magic у паличці</figcaption><img src="media/ED_MAGIC.png" alt="Редактор скриптів: Script Magic — tool.Activated створює кулю MagicBall, ставить її перед героєм, додає LinearVelocity зі швидкістю 60 і прибирає через Debris" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kulya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Фізика</p>
+      <h3>Як летить куля</h3>
+      <table class="keys">
+        <tr><td><b>LinearVelocity</b></td><td>знайомий «мотор» з уроку 11: штовхає кулю вперед</td></tr>
+        <tr><td><code>LookVector * 60</code></td><td>туди, куди дивиться герой, 60 стадів за секунду</td></tr>
+        <tr><td><code>MaxForce = math.huge</code></td><td>сила без меж — куля не падає</td></tr>
+        <tr><td><code>Debris:AddItem(ball, 2)</code></td><td>через 2 секунди куля зникає</td></tr>
+      </table>
+      <p class="note"><code>ball:SetNetworkOwner(nil)</code> — кулею керує сервер, тож вона летить рівно для всіх гравців.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Постріл: куля летить прямо в мішень</figcaption><img src="media/SHOT.gif" alt="Герой з паличкою повертається до мішені й клацає: фіолетова світна куля вилітає вперед, влучає — мішень злітає, а табло показує «Мішені: 1 / 5»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Магічний тир»</h2>
+      <p>Візьми паличку (<kbd>1</kbd>), повернись до мішені й клацай. Влучив — мішень злітає, табло рахує. Збий усі п’ять — і табло напише «Усі мішені збито!»</p>
+      <ul class="tags"><li>7 кроків</li><li>2 Script</li><li>1 інструмент</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: герой бере паличку, по черзі повертається до п’яти мішеней і стріляє; мішені злітають, табло рахує до «Усі мішені збито!»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 7 · 5 хв</p>
+      <h3>Полігон</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd>; Folder <b>Range</b></li><li>Трава: Part <b>60, 0.4, 90</b> · Grass, зелена · Position <b>0, 0.2, -35</b> → <b>Floor</b></li><li>Лінія стрільби: Part <b>30, 0.1, 1</b> · біла · Position <b>0, 0.45, -6</b> → <b>Line</b></li><li>Усе в Range — Anchored ✓</li></ol>
+      <p class="note">Спавн лишається на старті — герой з’являється просто перед лінією.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Полігон із мішенями й табло</figcaption><img src="media/S0.jpg" alt="Зелений полігон з п’ятьма мішенями на стовпчиках і табло «Мішені: 0 / 5» позаду" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 7 · 15 хв</p>
+      <h3>Мішені</h3>
+      <ol class="chips"><li>Workspace → <b>+</b> → <b>Folder</b> → <b>Targets</b></li><li>Мішень: Part, Shape <b>Cylinder</b>, Size <b>0.6, 4, 4</b>, Orientation <b>0, 90, 0</b>, червона, Anchored ✓ → Name <b>Target</b></li><li>Стовпчик під неї: Part <b>1, 2, 1</b> · WoodPlanks, у папці <b>Range</b></li><li>Центр мішені — на висоті <b>4.4</b>, стовпчик — <b>1.4</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — ще 4 мішені на різній відстані, напр. X/Z: <b>-16/-38</b>, <b>-8/-48</b>, <b>0/-42</b>, <b>8/-50</b>, <b>16/-36</b></li></ol>
+      <p class="note">Для краси — білі й червоні кільця (Cylinder, CanCollide ☐, Massless ✓), приварені до мішені <b>WeldConstraint</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: мішені в папці Targets</figcaption><img src="media/EX_TARGETS.png" alt="Explorer: Workspace, у ньому Board, папка Range і папка Targets зі скриптом Hits і п’ятьма деталями Target" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 7 · 10 хв</p>
+      <h3>Табло</h3>
+      <ol class="chips"><li>Part <b>22, 6, 1</b> · темно-синя · Position <b>0, 12, -66</b> · Anchored ✓ → Name <b>Board</b>, просто у Workspace</li><li>Два стовпи <b>1, 12, 1</b> по боках (X <b>-10</b> і <b>10</b>), у Range</li><li>Board → <b>+</b> → <b>SurfaceGui</b> · Face <b>Back</b> (бік до гравця) · SizingMode <b>PixelsPerStud</b>, <b>40</b></li><li>SurfaceGui → <b>+</b> → <b>TextLabel</b>: Size <b>{1, 0}, {1, 0}</b> · фон прозорий · TextScaled ✓ · жовтий текст · Text <b>Мішені: 0 / 5</b></li></ol>
+      <p class="note">Напис не на тому боці? Зміни Face на <b>Front</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Табло над полігоном</figcaption><img src="media/S0.jpg" alt="Темно-синє табло з жовтим написом «Мішені: 0 / 5» на двох дерев’яних стовпах за мішенями" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 4 з 7 · 10 хв</p>
+      <h3>Чарівна паличка</h3>
+      <ol class="chips"><li>StarterPack → <b>+</b> → <b>Tool</b> → Name <b>Паличка</b></li><li>ToolTip <b>Чарівна паличка</b> · CanBeDropped ☐</li><li>Паличка → <b>+</b> → <b>Part</b> → Name <b>Handle</b></li><li>Handle: Size <b>0.4, 0.4, 3</b> · Material <b>Neon</b> · колір <b>[170, 80, 255]</b> · Anchored ☐</li><li>Handle → <b>+</b> → <b>Sparkles</b> · SparkleColor <b>[220, 170, 255]</b></li></ol>
+      <p class="callout info"><b>Важливо:</b> Handle не можна закріплювати (Anchored ☐) — інакше герой «прилипне» до місця.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Паличка зблизька: Neon та іскри</figcaption><img src="media/WAND.jpg" alt="Яскраво-фіолетова світна паличка в оточенні білих іскор Sparkles, позаду мішень на стовпчику" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Що лежить у StarterPack</figcaption><img src="media/EX_TOOL.png" alt="Explorer: StarterPack, у ньому Tool Паличка зі скриптом Magic і деталлю Handle, у якій Sparkles" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 7 · 10 хв · Script 1</p>
+      <h3>Постріл</h3>
+      <ol class="chips"><li><b>Паличка</b> → <b>+</b> → <b>Script</b> → <b>Magic</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1</span><button class="copy" type="button" id="copy-magic">Копіювати</button></div><pre><code>-- Чарівна паличка: клік — летить чарівна куля
+local tool = script.Parent
+tool.Activated:Connect(function()
+	local root = tool.Parent.HumanoidRootPart
+	local ball = Instance.new("Part")
+	ball.Name = "MagicBall"
+	ball.Shape = Enum.PartType.Ball
+	ball.Size = Vector3.new(1.5, 1.5, 1.5)
+	ball.Material = Enum.Material.Neon
+	ball.Color = Color3.fromRGB(190, 90, 255)
+	ball.CanCollide = false
+	ball.CFrame = root.CFrame * CFrame.new(0, 1, -3)
+	ball.Parent = workspace
+	ball:SetNetworkOwner(nil)
+	local attachment = Instance.new("Attachment")
+	attachment.Parent = ball
+	local fly = Instance.new("LinearVelocity")
+	fly.Attachment0 = attachment
+	fly.VectorVelocity = root.CFrame.LookVector * 60
+	fly.MaxForce = math.huge
+	fly.Parent = ball
+	game:GetService("Debris"):AddItem(ball, 2)
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Клік — куля летить</figcaption><img src="media/SHOT.gif" alt="Герой клацає паличкою: фіолетова куля летить уперед і влучає в мішень" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>CFrame.new(0, 1, -3)</code> — на 3 стади попереду героя й трохи вище</li>
+        <li>Ім’я <b>MagicBall</b> — по ньому мішені впізнають кулю</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 7 · 10 хв · Script 2</p>
+      <h3>Влучання й рахунок</h3>
+      <ol class="chips"><li>Папка <b>Targets</b> → <b>+</b> → <b>Script</b> → <b>Hits</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 2</span><button class="copy" type="button" id="copy-hits">Копіювати</button></div><pre><code>-- Мішені: влучила чарівна куля — мішень злітає
+local folder = script.Parent
+local label = workspace.Board.SurfaceGui.TextLabel
+local count = 0
+for _, target in folder:GetChildren() do
+	if target:IsA("BasePart") then
+		target.Touched:Connect(function(hit)
+			if hit.Name == "MagicBall" and target.Anchored then
+				target.Anchored = false
+				target.AssemblyLinearVelocity = Vector3.new(0, 30, -30)
+				hit:Destroy()
+				count = count + 1
+				label.Text = "Мішені: " .. count .. " / 5"
+				if count == 5 then
+					label.Text = "Усі мішені збито!"
+				end
+			end
+		end)
+	end
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>П’ята мішень — перемога</figcaption><img src="media/WIN.gif" alt="Герой збиває останні мішені, вони злітають угору й назад, а табло змінюється на «Усі мішені збито!»" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>target.Anchored</code> — мішень ще стоїть: збити її можна лише раз</li>
+        <li><code>Vector3.new(0, 30, -30)</code> — підкидаємо мішень угору й назад</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 7 · плейтест 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd>, натисни <kbd>1</kbd> — паличка в руках</li><li>Повернись до мішені (<kbd>A</kbd>/<kbd>D</kbd> або мишкою) й клацай</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Паличка з’являється в руці й іскрить</li>
+        <li>Клік — летить фіолетова куля</li>
+        <li>Влучив — мішень злітає, табло +1</li>
+        <li>П’ять влучань — «Усі мішені збито!»</li>
+      </ul>
+      <p class="note">Куля летить туди, куди дивиться герой, — цілься тілом, а не мишкою.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Усі п’ять мішеней</figcaption><img src="media/FULL.gif" alt="Герой по черзі збиває всі п’ять мішеней, табло рахує до «Усі мішені збито!»" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Внизу немає слота з паличкою</td><td>Tool має лежати в <b>StarterPack</b>, а не у Workspace</td></tr>
+    <tr><td>Слот є, але в руці порожньо</td><td>Деталь має зватися точно <b>Handle</b> і лежати прямо в Tool; Anchored ☐</td></tr>
+    <tr><td>Клік нічого не робить</td><td>Скрипт <b>Magic</b> — звичайний <b>Script</b> прямо в Паличці</td></tr>
+    <tr><td>Куля летить, але мішень стоїть</td><td>Куля зветься <b>MagicBall</b>; мішені — у папці <b>Targets</b> і Anchored ✓</td></tr>
+    <tr><td>Табло не рахує</td><td>Деталь зветься <b>Board</b>, у ній <b>SurfaceGui</b>, а в ньому <b>TextLabel</b></td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Швидка куля:</b> у Magic зміни <code>* 60</code> на <code>* 120</code></p>
+      <p><b>Своя магія:</b> зміни колір кулі <code>Color3.fromRGB(…)</code> або її розмір <code>Vector3.new(3, 3, 3)</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Перезарядка:</b> над <code>tool.Activated</code> додай <code>local ready = true</code>, першими рядками всередині функції:</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-ready1">Копіювати</button></div><pre><code>if not ready then return end
+ready = false</code></pre></div>
+      <p>а останніми, після <code>Debris</code>:</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-ready2">Копіювати</button></div><pre><code>task.wait(0.5)
+ready = true</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Легкі ноги:</b> з паличкою в руках бігаєш швидше. Додай у кінець Magic:</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-speed">Копіювати</button></div><pre><code>local humanoid
+tool.Equipped:Connect(function()
+	humanoid = tool.Parent.Humanoid
+	humanoid.WalkSpeed = 24
+end)
+tool.Unequipped:Connect(function()
+	humanoid.WalkSpeed = 16
+end)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Tool</li><li>Handle</li><li>StarterPack і Backpack</li><li>Activated</li><li>Equipped і Unequipped</li><li>LinearVelocity для кулі</li><li>Debris</li><li>SurfaceGui</li><li>Touched і hit.Name</li></ul>
+  <p><b>Наступного уроку:</b> Магазин — купуємо речі за монети через RemoteEvents.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 12. Обидва скрипти й бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
