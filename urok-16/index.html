@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 16. Вороги — міні-гра «Ніч на цвинтарі»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 16: вороги — зомбі шукають найближчого гравця, обходять стіни через PathfindingService, кусають через TakeDamage і вилазять з могил хвилями до світанку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 16 з 20 · Roblox Studio · Вороги</p>
+    <h1>Ніч на цвинтарі</h1>
+    <p class="lead">Минулого уроку NPC був другом. Сьогодні — <b>ворогом</b>. Зомбі вилазять з могил, самі знаходять шлях до тебе крізь лабіринт стін і кусають. Протримайся 60 секунд — і світанок прожене їх.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що сьогодні</a>
+  <a href="#vorog">Тіло ворога</a>
+  <a href="#shlyakh">Пошук шляху</a>
+  <a href="#tsil">Найближчий гравець</a>
+  <a href="#ukus">Укус</a>
+  <a href="#khvyli">Хвилі й таймер</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Цвинтар</a>
+  <a href="#krok-2">Крок 2 · Зомбі</a>
+  <a href="#krok-3">Крок 3 · Пошук цілі</a>
+  <a href="#krok-4">Крок 4 · Погоня</a>
+  <a href="#krok-5">Крок 5 · Могили</a>
+  <a href="#krok-6">Крок 6 · Ніч</a>
+  <a href="#krok-7">Крок 7 · Таймер</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що сьогодні?</h2>
+      <p class="big"><span class="hl">Ворог</span> — це NPC зі своїм «розумом» (AI). Кожні пів секунди він питає себе: <b>де гравець?</b> → <b>як туди дійти?</b> → <b>чи можу вкусити?</b></p>
+      <ul class="facts">
+        <li><b>PathfindingService</b> — будує шлях в обхід стін</li>
+        <li><b>Magnitude</b> — відстань між двома точками</li>
+        <li><b>TakeDamage</b> — забирає здоров’я</li>
+        <li><b>Clone</b> — робить скільки завгодно копій зомбі</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Цвинтар у Studio</figcaption><img src="media/S0.jpg" alt="Цвинтар згори: кам’яна огорожа, цегляні стіни-лабіринт, склеп із синім дахом, надгробки, сухі дерева, чотири темні могили по кутах і зелений зомбі; вгорі табличка Приготуйся..." loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vorog" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Тіло ворога</h3>
+      <p>Зомбі — така сама модель, як фермер Мирон: <b>Humanoid</b>, <b>HumanoidRootPart</b>, руки й ноги. Але тепер він <b>ходить</b>:</p>
+      <table class="keys">
+        <tr><td><code>hum:MoveTo(точка)</code></td><td>іди до цієї точки</td></tr>
+        <tr><td><code>hum.WalkSpeed</code></td><td>швидкість (гравець — 16, зомбі — <b>10</b>)</td></tr>
+        <tr><td><code>root:SetNetworkOwner(nil)</code></td><td>рухом керує <b>сервер</b> — зомбі не смикається</td></tr>
+      </table>
+      <p class="callout warn">Щоб ходити, <b>HumanoidRootPart</b> має бути <b>не</b> закріпленим: Anchored ☐. У фермера було навпаки!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Зомбі: зелена шкіра, фіолетова сорочка</figcaption><img src="media/ZOMBIE.jpg" alt="Крупний план: кубічний персонаж R15 із зеленою головою й руками, фіолетовим тулубом і темними штанами стоїть біля цегляної стіни на цвинтарі" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="shlyakh" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне сьогодні</p>
+      <h3>Пошук шляху</h3>
+      <p>Якщо просто сказати <code>MoveTo(гравець)</code>, зомбі впреться в стіну. <b>PathfindingService</b> прокладає маршрут <b>в обхід</b>:</p>
+      <table class="keys">
+        <tr><td><code>CreatePath({AgentCanJump = false})</code></td><td>створити «навігатор»; стрибати через стіни заборонено</td></tr>
+        <tr><td><code>path:ComputeAsync(звідки, куди)</code></td><td>порахувати маршрут</td></tr>
+        <tr><td><code>path.Status</code></td><td><b>Success</b> — шлях знайдено</td></tr>
+        <tr><td><code>path:GetWaypoints()</code></td><td>список точок маршруту</td></tr>
+      </table>
+      <p class="note">Зелені кульки на GIF — це <b>waypoints</b>. Їх покаже бонус рівня 3.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Зомбі обходить стіну, а не йде крізь неї</figcaption><img src="media/PATH.gif" alt="Вигляд згори: зомбі стоїть за цегляною стіною, гравець — по інший бік; від зомбі тягнеться ланцюжок зелених кульок навколо краю стіни, зомбі йде по ньому, огинає стіну й підходить до гравця" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tsil" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Найближчий гравець</h3>
+      <p>Гравців може бути багато. Зомбі перебирає всіх і запам’ятовує того, хто <b>ближче</b>:</p>
+      <table class="keys">
+        <tr><td><code>(A - B).Magnitude</code></td><td>відстань від точки B до точки A у студах</td></tr>
+        <tr><td><code>bestDistance = 100</code></td><td>далі 100 студів зомбі тебе «не бачить»</td></tr>
+        <tr><td><code>Health &gt; 0</code></td><td>за переможеними не женемося</td></tr>
+      </table>
+      <p class="callout info">Функція повертає <b>два</b> значення: <code>return nearest, bestDistance</code> — кого ловити й як далеко він.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Зомбі сходяться до гравця з різних могил</figcaption><img src="media/CHASE.gif" alt="Вигляд згори на весь цвинтар: гравець бігає між надгробками, а кілька зелених зомбі з різних боків ідуть за ним, обходячи стіни; вгорі табличка До світанку: 39 рахує вниз" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ukus" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Укус</h3>
+      <p>Коли зомбі зовсім близько — він кусає:</p>
+      <table class="keys">
+        <tr><td><code>distance &lt; 4</code></td><td>гравець на відстані руки</td></tr>
+        <tr><td><code>Humanoid:TakeDamage(20)</code></td><td>мінус 20 здоров’я зі 100</td></tr>
+        <tr><td><code>task.wait(1)</code></td><td><b>перезарядка</b>: наступний укус — через секунду</td></tr>
+      </table>
+      <p class="callout warn">Без <code>task.wait(1)</code> зомбі кусав би 3 рази за секунду — і гравець не мав би жодного шансу.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Укус: екран червоніє, смужка здоров’я тане</figcaption><img src="media/BITE.gif" alt="Зомбі виходить з-за надгробка й підходить до гравця; з кожним укусом краї екрана спалахують червоним, а смужка здоров’я вгорі праворуч стає жовтою, потім червоною" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="khvyli" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Хвилі й таймер</h3>
+      <table class="keys">
+        <tr><td><b>ServerStorage</b></td><td>склад: те, що там лежить, не видно й не працює</td></tr>
+        <tr><td><code>zombie:Clone()</code></td><td>нова копія зі складу — разом зі скриптом</td></tr>
+        <tr><td><code>PivotTo(grave.CFrame + …)</code></td><td>поставити копію над могилою</td></tr>
+        <tr><td><code>t % 8 == 0</code></td><td><b>%</b> — остача від ділення: так буває кожні 8 секунд</td></tr>
+        <tr><td><code>workspace:SetAttribute("TimeLeft", t)</code></td><td>сервер пише час — табличка в кожного гравця його читає</td></tr>
+      </table>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>0 секунд — зомбі зникають, настає ранок</figcaption><img src="media/DAWN.gif" alt="Вигляд згори: юрба зомбі оточила гравця, таймер рахує 4, 3, 2, 1; на нулі табличка пише Світанок! Ти вижив!, усі зомбі зникають, а небо світлішає" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Ніч на цвинтарі»</h2>
+      <p>Кожні 8 секунд з однієї з чотирьох могил вилазить зомбі. Він знаходить тебе будь-де на цвинтарі й кусає. Тікай, петляй між стінами й протримайся до світанку — 60 секунд.</p>
+      <ul class="tags"><li>8 кроків</li><li>2 Script</li><li>1 LocalScript</li><li>1 анімація</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: зомбі вилазять з могил і женуться за гравцем по цвинтарю, таймер рахує до нуля, з’являється Світанок! Ти вижив! і зомбі зникають" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
+      <h3>Цвинтар</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li><b>Baseplate</b>: темно-зелений колір, видали всередині <b>Texture</b></li><li>Folder <b>Graveyard</b>: огорожа з 4 стін <b>82 × 6 × 2</b> (Cobblestone), 3 цегляні стіни всередині (Brick), склеп, 15–20 надгробків, сухі дерева</li><li>SpawnLocation — у точку <b>0, 0.5, 30</b></li><li><b>Lighting</b>: ClockTime <b>17.4</b> (вечір); <b>Atmosphere</b>: Density <b>0.12</b>, Haze <b>0.4</b>, фіолетовий Color</li></ol>
+      <p class="note">Стіни всередині — <b>обов’язкові</b>: без них не видно, як зомбі шукає шлях. Решта — для краси, не більше 10 хвилин!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Огорожа, лабіринт зі стін і склеп</figcaption><img src="media/S0.jpg" alt="Цвинтар згори: кам’яна огорожа, три цегляні стіни, склеп, надгробки й темні могили по кутах" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
+      <h3>Зомбі</h3>
+      <ol class="chips"><li>Вкладка <b>Avatar</b> → <b>Rig Builder</b> → <b>R15</b> → <b>Block Avatar</b></li><li>Модель <b>Rig</b> → перейменуй на <b>Zombie</b></li><li><b>Body Colors</b>: голова й руки <b>100, 220, 60</b>, тулуб <b>130, 60, 170</b>, ноги <b>70, 60, 50</b></li><li><b>Humanoid</b>: WalkSpeed <b>10</b>, DisplayDistanceType <b>None</b> (без імені над головою)</li><li><b>HumanoidRootPart</b> → <b>Anchored ☐</b></li><li>Перетягни <b>Zombie</b> в <b>ServerStorage</b></li></ol>
+      <p class="note">Зомбі зник зі сцени? Так і треба: ServerStorage — склад, звідки ми будемо брати копії.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Готовий зомбі</figcaption><img src="media/ZOMBIE.jpg" alt="Зомбі з зеленою головою й руками, фіолетовим тулубом і темними штанами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 5 хв · Script 1, частина 1</p>
+      <h3>Пошук цілі</h3>
+      <ol class="chips"><li><b>ServerStorage</b> → <b>Zombie</b> → <b>+</b> → <b>Script</b> → <b>Chase</b></li><li>Видали <code>print</code> і встав частину 1</li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1 · частина 1</span><button class="copy" type="button" id="copy-chase1">Копіювати</button></div><pre><code>-- Зомбі: шукає найближчого гравця, обходить перешкоди й кусає
+local PathfindingService = game:GetService("PathfindingService")
+local zombie = script.Parent
+local hum = zombie.Humanoid
+local root = zombie.HumanoidRootPart
+root:SetNetworkOwner(nil)
+
+local walk = Instance.new("Animation")
+walk.AnimationId = "rbxassetid://616168032"
+hum.Animator:LoadAnimation(walk):Play()
+
+local function findTarget()
+	local nearest = nil
+	local bestDistance = 100
+	for _, player in game.Players:GetPlayers() do
+		local char = player.Character
+		if char and char:FindFirstChild("HumanoidRootPart") and char.Humanoid.Health &gt; 0 then
+			local distance = (char.HumanoidRootPart.Position - root.Position).Magnitude
+			if distance &lt; bestDistance then
+				nearest = char
+				bestDistance = distance
+			end
+		end
+	end
+	return nearest, bestDistance
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: скрипт Chase усередині Zombie</figcaption><img src="media/EX_ZOMBIE.png" alt="Explorer: ServerStorage, у ньому модель Zombie, а в ній Body Colors, виділений скрипт Chase, Humanoid, Head, LeftFoot та інші частини тіла" loading="lazy"></figure>
+      <ul class="explain">
+        <li><b>616168032</b> — стандартна анімація ходьби зомбі з витягнутими руками</li>
+        <li><code>findTarget()</code> — перебирає гравців і повертає найближчого</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 15 хв · Script 1, частина 2</p>
+      <h3>Погоня</h3>
+      <ol class="chips"><li>Встав <b>під</b> частиною 1 у тому ж скрипті Chase</li></ol>
+      <div class="code"><div class="code-bar"><span>Script 1 · частина 2</span><button class="copy" type="button" id="copy-chase2">Копіювати</button></div><pre><code>local path = PathfindingService:CreatePath({AgentCanJump = false})
+while hum.Health &gt; 0 do
+	local target, distance = findTarget()
+	if target and distance &lt; 4 then
+		target.Humanoid:TakeDamage(20)
+		task.wait(1)
+	elseif target then
+		local goal = target.HumanoidRootPart.Position
+		path:ComputeAsync(root.Position, goal)
+		if path.Status == Enum.PathStatus.Success then
+			local points = path:GetWaypoints()
+			local point = points[3] or points[#points]
+			hum:MoveTo(point.Position)
+		else
+			hum:MoveTo(goal)
+		end
+	end
+	task.wait(0.3)
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Частина 1 скрипта Chase у редакторі</figcaption><img src="media/ED_CHASE.png" alt="Редактор скриптів: Script Chase — змінні, анімація ходьби, функція findTarget з циклом по гравцях, а внизу рядок CreatePath з AgentCanJump = false і початок циклу while" loading="lazy"></figure>
+      <ul class="explain">
+        <li>Кожні <b>0.3 с</b> зомбі заново шукає гравця й перераховує шлях — бо ти рухаєшся</li>
+        <li><code>points[3]</code> — іде лише до 3-ї точки маршруту, а потім рахує знову</li>
+        <li>Шлях не знайдено → просто йде навпростець</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 5 хв</p>
+      <h3>Могили</h3>
+      <ol class="chips"><li>Workspace → Folder <b>Graves</b></li><li>Part <b>4, 0.3, 6</b> · Material <b>Mud</b>, темно-коричневий · Anchored ✓ · CanCollide ☐ → <b>Grave</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — 4 могили по кутах: <b>-32, 0.65, -36</b> · <b>32, 0.65, -36</b> · <b>-34, 0.65, -2</b> · <b>34, 0.65, 4</b></li><li>Workspace → ще одна порожня Folder <b>Zombies</b></li></ol>
+      <p class="note">Могили — далеко від SpawnLocation, щоб гравець встиг утекти від першого зомбі.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: папки Graves і Zombies</figcaption><img src="media/EX_GRAVES.png" alt="Explorer: у Workspace папка Graves з чотирма деталями Grave, папка Graveyard, порожня папка Zombies, SpawnLocation і Baseplate" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 10 хв · Script 2</p>
+      <h3>Ніч</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Night</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script 2</span><button class="copy" type="button" id="copy-night">Копіювати</button></div><pre><code>-- Ніч на цвинтарі: 60 секунд, зомбі вилазять з могил
+local zombie = game.ServerStorage.Zombie
+local graves = workspace.Graves:GetChildren()
+local folder = workspace.Zombies
+task.wait(5) -- час, щоб гравець з'явився
+for t = 60, 0, -1 do
+	workspace:SetAttribute("TimeLeft", t)
+	if t % 8 == 0 and t &gt; 0 then
+		local grave = graves[math.random(#graves)]
+		local newZombie = zombie:Clone()
+		newZombie:PivotTo(grave.CFrame + Vector3.new(0, 3, 0))
+		newZombie.Parent = folder
+	end
+	task.wait(1)
+end
+folder:ClearAllChildren()
+game.Lighting.ClockTime = 7</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: Night у ServerScriptService</figcaption><img src="media/EX_NIGHT.png" alt="Explorer: ServerScriptService зі скриптом Night, нижче ServerStorage з моделлю Zombie" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>for t = 60, 0, -1</code> — рахуємо назад: 60, 59 … 0</li>
+        <li><code>math.random(#graves)</code> — випадкова з 4 могил</li>
+        <li>Після 0: усі зомбі зникають, <code>ClockTime = 7</code> — ранок</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 10 хв · LocalScript</p>
+      <h3>Таймер до світанку</h3>
+      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>NightGui</b>, ResetOnSpawn ☐</li><li>NightGui → <b>TextLabel</b> → <b>TimerLabel</b>: AnchorPoint <b>0.5, 0</b>, Position <b>{0.5, 0}, {0, 12}</b>, Size <b>{0, 360}, {0, 56}</b>, темно-фіолетовий фон, зелений текст, TextScaled ✓, FontFace <b>Montserrat</b> Bold, Text <b>Приготуйся...</b></li><li>NightGui → <b>+</b> → <b>LocalScript</b> → <b>TimerHUD</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-hud">Копіювати</button></div><pre><code>-- Табличка: скільки секунд до світанку
+local label = script.Parent.TimerLabel
+local function update()
+	local t = workspace:GetAttribute("TimeLeft")
+	if t == 0 then
+		label.Text = "Світанок! Ти вижив!"
+	else
+		label.Text = "До світанку: " .. t
+	end
+end
+workspace:GetAttributeChangedSignal("TimeLeft"):Connect(update)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: NightGui у StarterGui</figcaption><img src="media/EX_GUI.png" alt="Explorer: StarterGui, у ньому NightGui з LocalScript TimerHUD і TextLabel TimerLabel" loading="lazy"></figure>
+      <ul class="explain">
+        <li>Атрибут цього разу висить на <b>workspace</b> — один на всіх гравців</li>
+        <li>Квадратики замість букв? Шрифт без кирилиці — бери <b>Montserrat</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · плейтест 10 хв</p>
+      <h3>Тестуємо й зберігаємо</h3>
+      <ol class="chips"><li><kbd>F5</kbd> — через 5 секунд почнеться відлік</li><li>Тікай від зомбі, ховайся за стінами</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Кожні 8 секунд — новий зомбі з могили</li>
+        <li>Зомбі ходять з анімацією й обходять стіни</li>
+        <li>Укус забирає 20 здоров’я раз на секунду</li>
+        <li>На нулі: «Світанок! Ти вижив!», зомбі зникають</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Погоня між надгробками</figcaption><img src="media/CHASE.gif" alt="Гравець бігає цвинтарем, зомбі з різних могил ідуть за ним в обхід стін" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Зомбі з’явився, але стоїть</td><td><b>HumanoidRootPart</b> → Anchored ☐; скрипт Chase — <b>всередині</b> Zombie</td></tr>
+    <tr><td>Зомбі впирається в стіну й підстрибує</td><td>Перевір <code>CreatePath({AgentCanJump = false})</code> — без цього він «стрибає» через стіну 6 студів</td></tr>
+    <tr><td>Зомбі взагалі не з’являються</td><td>Модель у <b>ServerStorage</b> зветься точно <b>Zombie</b>; папки <b>Graves</b> і <b>Zombies</b> — у Workspace; Night — у ServerScriptService</td></tr>
+    <tr><td>Помилка «Animator is not a valid member»</td><td>Humanoid → <b>+</b> → <b>Animator</b></td></tr>
+    <tr><td>Зомбі ковзає, не переставляючи ніг</td><td>Тіло — <b>R15</b>; номер анімації: <b>rbxassetid://616168032</b></td></tr>
+    <tr><td>Зомбі кусає миттєво до смерті</td><td>Після <code>TakeDamage(20)</code> має бути <code>task.wait(1)</code></td></tr>
+    <tr><td>Табличка застигла на «Приготуйся...»</td><td>TimerHUD — у <b>NightGui</b>, напис зветься точно <b>TimerLabel</b>; у Output немає червоних помилок від Night</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Злі зомбі:</b> у Zombie → Humanoid WalkSpeed <b>14</b>, у Chase <code>TakeDamage(<b>35</b>)</code></p>
+      <p><b>Більше зомбі:</b> у Night заміни <code>t % 8</code> на <code>t % <b>5</b></code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Зомбі горять на світанку:</b> у скрипті Night заміни рядок <code>folder:ClearAllChildren()</code> на</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-fire">Копіювати</button></div><pre><code>for _, z in folder:GetChildren() do
+	local fire = Instance.new("Fire")
+	fire.Size = 8
+	fire.Parent = z.HumanoidRootPart
+end
+task.wait(2)
+folder:ClearAllChildren()</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Покажи шлях:</b> у скрипті Chase одразу під рядком <code>local points = path:GetWaypoints()</code> встав — і побачиш зелені кульки маршруту</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-dots">Копіювати</button></div><pre><code>			for _, p in points do
+				local dot = Instance.new("Part")
+				dot.Shape = Enum.PartType.Ball
+				dot.Size = Vector3.new(0.6, 0.6, 0.6)
+				dot.Anchored = true
+				dot.CanCollide = false
+				dot.Material = Enum.Material.Neon
+				dot.Color = Color3.fromRGB(120, 255, 120)
+				dot.Position = p.Position
+				dot.Parent = workspace
+				game.Debris:AddItem(dot, 0.3)
+			end</code></pre></div>
+      <p class="note"><code>Debris:AddItem(dot, 0.3)</code> — сам прибере кульку через 0.3 с.</p></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>AI ворога</li><li>PathfindingService</li><li>CreatePath, ComputeAsync</li><li>GetWaypoints, PathStatus</li><li>Humanoid:MoveTo</li><li>Magnitude</li><li>TakeDamage і перезарядка</li><li>ServerStorage, Clone, PivotTo</li><li>% — остача</li></ul>
+  <p><b>Наступного уроку:</b> Раунди й лобі — гра сама запускає раунд, телепортує гравців на арену й оголошує переможців.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 16. Усі три скрипти й бонусний код перевірено в Roblox Studio. Анімація ходьби — стандартна анімація Roblox.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
