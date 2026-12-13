@@ -149,12 +149,12 @@
   <div class="two">
     <div class="text">
       <h3>Хвилі й таймер</h3>
+      <p><b>ServerStorage</b> — склад: те, що там лежить, не видно й не працює.</p>
       <table class="keys">
-        <tr><td><b>ServerStorage</b></td><td>склад: те, що там лежить, не видно й не працює</td></tr>
-        <tr><td><code>zombie:Clone()</code></td><td>нова копія зі складу — разом зі скриптом</td></tr>
-        <tr><td><code>PivotTo(grave.CFrame + …)</code></td><td>поставити копію над могилою</td></tr>
+        <tr><td><code>Clone()</code></td><td>нова копія зі складу — разом зі скриптом</td></tr>
+        <tr><td><code>PivotTo(…)</code></td><td>поставити копію над могилою</td></tr>
         <tr><td><code>t % 8 == 0</code></td><td><b>%</b> — остача від ділення: так буває кожні 8 секунд</td></tr>
-        <tr><td><code>workspace:SetAttribute("TimeLeft", t)</code></td><td>сервер пише час — табличка в кожного гравця його читає</td></tr>
+        <tr><td><code>SetAttribute</code></td><td>сервер пише час на <b>workspace</b> — табличка кожного гравця його читає</td></tr>
       </table>
     </div>
     <div class="media">
