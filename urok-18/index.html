@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 18. Збереження прогресу — міні-гра «Шахта кристалів»</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 18: DataStore — збереження прогресу гравця між сесіями: GetAsync, SetAsync, pcall, PlayerAdded, PlayerRemoving, BindToClose і публікація гри.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 18 з 20 · Roblox Studio · Збереження</p>
+    <h1>Шахта кристалів</h1>
+    <p class="lead">Досі все, що ти назбирав у грі, зникало, щойно ти з неї виходив. Сьогодні гра навчиться <b>пам’ятати</b>. Збирай кристали в шахті, вийди — а наступного разу вони чекатимуть на тебе.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 25 хв</li><li>практика 65 хв</li><li>плейтест 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Чому все зникає</a>
+  <a href="#datastore">DataStore</a>
+  <a href="#podii">Коли зберігати</a>
+  <a href="#publikatsiya">Публікація</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Міні-гра</a>
+  <a href="#krok-1">Крок 1 · Шахта</a>
+  <a href="#krok-2">Крок 2 · Кристали</a>
+  <a href="#krok-3">Крок 3 · Збір</a>
+  <a href="#krok-4">Крок 4 · Табличка</a>
+  <a href="#krok-5">Крок 5 · Публікація</a>
+  <a href="#krok-6">Крок 6 · Завантаження</a>
+  <a href="#krok-7">Крок 7 · Збереження</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Чому все зникає?</h2>
+      <p class="big">Атрибути, як-от <span class="hl">Crystals</span>, живуть <b>лише поки працює сервер</b>. Гравець вийшов — і його атрибутів більше немає.</p>
+      <p>Щоб гра пам’ятала прогрес, його треба покласти в <b>сховище Roblox</b> — <b>DataStore</b>. Воно лежить на серверах Roblox, а не у твоїй грі, тож нікуди не дівається.</p>
+      <p class="note">Так зберігаються рівні, монети й скіни в усіх відомих іграх Roblox.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Шахта кристалів</figcaption><img src="media/S0.jpg" alt="Вигляд згори на шахту: кам’яні стіни, валуни, три дерев’яні рамки з ліхтарями над рейками, на підлозі світяться бірюзові кристали; угорі табличка Кристали: 43" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="datastore" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне сьогодні</p>
+      <h3>DataStore — шафа з шухлядами</h3>
+      <table class="keys">
+        <tr><td><code>GetDataStore("PlayerData")</code></td><td>відкрити <b>шафу</b> з назвою PlayerData</td></tr>
+        <tr><td><code>"User_" .. player.UserId</code></td><td><b>ключ</b> — підпис на шухляді. UserId у кожного гравця свій, тож і шухляда своя</td></tr>
+        <tr><td><code>store:GetAsync(key)</code></td><td><b>дістати</b> з шухляди</td></tr>
+        <tr><td><code>store:SetAsync(key, value)</code></td><td><b>покласти</b> в шухляду</td></tr>
+      </table>
+      <p class="callout info">Новий гравець відкриває порожню шухляду — <code>GetAsync</code> поверне <b>nil</b>. Тому пишемо <code>saved or 0</code>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Скрипт SaveData у редакторі</figcaption><img src="media/ED_SAVE.png" alt="Редактор скриптів: Script SaveData — DataStoreService, GetDataStore PlayerData, функція load з GetAsync у pcall і функція save з SetAsync у pcall, унизу PlayerAdded:Connect(load)" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="podii" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Коли зберігати й завантажувати</h3>
+      <table class="keys">
+        <tr><td><code>PlayerAdded</code></td><td>гравець зайшов → <b>завантажити</b></td></tr>
+        <tr><td><code>PlayerRemoving</code></td><td>гравець виходить → <b>зберегти</b></td></tr>
+        <tr><td><code>game:BindToClose</code></td><td>сервер вимикається (у Studio — кнопка <b>Stop</b>) → зберегти <b>всіх</b></td></tr>
+      </table>
+      <h3>pcall — страховка</h3>
+      <p>Сховище — в інтернеті, а інтернет іноді підводить. <code>pcall</code> пробує виконати функцію й каже, чи вийшло:</p>
+      <table class="keys">
+        <tr><td><code>local ok, result = pcall(function() … end)</code></td><td><b>ok</b> = true — вийшло; false — у <b>result</b> текст помилки</td></tr>
+      </table>
+      <p class="note">Без pcall одна помилка зупинила б увесь скрипт.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Вийшов з гри й повернувся — 15 кристалів на місці</figcaption><img src="media/BACK.gif" alt="Новий запуск гри: гравець з’являється на точці старту, а табличка вже показує Кристали: 15 — стільки, скільки було перед виходом; гравець іде до кристала, і стає Кристали: 16" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="publikatsiya" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Тільки для опублікованих ігор</h3>
+      <p>DataStore живе на серверах Roblox, тому працює лише тоді, коли гра <b>опублікована</b>. А тестувати збереження в Studio треба окремо <b>дозволити</b>.</p>
+      <table class="keys">
+        <tr><td>1</td><td><b>File</b> → <b>Publish</b> → назва гри → <b>Save</b></td></tr>
+        <tr><td>2</td><td><b>File</b> → <b>Experience Settings</b> → <b>Security</b> → <b>Enable Studio Access to API Services</b> → <b>Save</b></td></tr>
+      </table>
+      <p class="callout info">Опублікована гра <b>приватна</b>: грати в неї можеш лише ти, доки сам не відкриєш її для всіх.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Без публікації табличка так і застрягне</figcaption><img src="media/ED_GUI.jpg" alt="Шахта в Studio, угорі табличка Завантаження... — так вона виглядає, поки дані гравця не завантажилися" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Міні-гра «Шахта кристалів»</h2>
+      <p>У шахті світяться кристали. Торкнувся — кристал у скарбничці, а на його місці за 5 секунд виростає новий. Вийди з гри, зайди знову — і скарбничка буде повна, як ти її залишив.</p>
+      <ul class="tags"><li>8 кроків</li><li>2 Script</li><li>1 LocalScript</li><li>публікація</li></ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: гравець бігає шахтою й збирає кристали, лічильник росте з 9 до 15; заставка Вийшли з гри... і повернулися знову; новий запуск — табличка одразу показує Кристали: 15, гравець збирає ще один" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
+      <h3>Шахта</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd>; у Baseplate видали <b>Texture</b>, Material <b>Ground</b>, колір темно-коричневий</li><li>Workspace → Folder <b>Mine</b>: стіни (Slate), валуни (Shape <b>Ball</b>), 3 дерев’яні рамки, рейки</li><li>Ліхтарі: маленька деталь <b>Neon</b> + <b>PointLight</b></li><li><b>SpawnLocation</b> — Position <b>0, 0.5, 26</b></li><li><b>Lighting</b> → ClockTime <b>16.5</b>, щоб було трохи темно</li></ol>
+      <p class="note">Шахта — для краси. Не витрачай на неї більше 10 хвилин!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Шахта зі стінами, валунами й рамками</figcaption><img src="media/S0.jpg" alt="Шахта з кам’яними стінами, валунами, дерев’яними рамками з ліхтарями й бірюзовими кристалами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
+      <h3>Кристали</h3>
+      <ol class="chips"><li>Workspace → Folder <b>Crystals</b></li><li>У ній Part <b>Crystal</b>: Size <b>2, 4, 2</b>, Material <b>Neon</b>, Color <b>80, 230, 255</b></li><li>Anchored ✓, CanCollide ☐ — крізь кристал можна пройти</li><li>Orientation <b>0, 0, 12</b> — трохи нахилений</li><li>Crystal → <b>+</b> → <b>PointLight</b>: Color той самий, Range <b>9</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — розстав <b>12</b> кристалів по шахті</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: папка Crystals</figcaption><img src="media/EX_CRYS.png" alt="Explorer: у Workspace папка Crystals, у ній Script Collect і багато деталей Crystal; над нею Terrain" loading="lazy"></figure>
+      <p class="callout warn">У <b>кожного</b> кристала має бути PointLight — скрипт вимикатиме світло, коли кристал зникає. Тому спершу додай світло, а потім дублюй.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 10 хв · Script</p>
+      <h3>Збираємо кристали</h3>
+      <ol class="chips"><li>Папка <b>Crystals</b> → <b>+</b> → <b>Script</b> → <b>Collect</b></li><li>Видали <code>print</code> і встав код</li></ol>
+      <div class="code"><div class="code-bar"><span>Script</span><button class="copy" type="button" id="copy-collect">Копіювати</button></div><pre><code>-- Кристали: +1 у скарбничку, а через 5 секунд кристал виростає знову
+local folder = script.Parent
+for _, crystal in folder:GetChildren() do
+	if crystal:IsA("BasePart") then
+		crystal.Touched:Connect(function(hit)
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			local count = player and player:GetAttribute("Crystals")
+			if count and crystal.Transparency == 0 then
+				player:SetAttribute("Crystals", count + 1)
+				crystal.Transparency = 1
+				crystal.PointLight.Enabled = false
+				task.wait(5)
+				crystal.Transparency = 0
+				crystal.PointLight.Enabled = true
+			end
+		end)
+	end
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Торкнувся — кристал зник, лічильник +1</figcaption><img src="media/COLLECT.gif" alt="Камера над гравцем: він біжить шахтою від кристала до кристала, кожен кристал зникає від дотику, а табличка рахує Кристали: 9, 10, 11 … 15" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>IsA("BasePart")</code> — пропускаємо сам скрипт Collect, він теж лежить у папці</li>
+        <li><code>count</code> = nil, поки дані гравця не завантажились: тоді кристал не рахуємо</li>
+        <li><code>Transparency == 0</code> — невидимий кристал зібрати вдруге не можна</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 10 хв · LocalScript</p>
+      <h3>Табличка</h3>
+      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>MineGui</b>, ResetOnSpawn ☐</li><li>У MineGui → <b>TextLabel</b> → <b>CrystalLabel</b>, Text <b>Завантаження...</b></li><li>MineGui → <b>+</b> → <b>LocalScript</b> → <b>CrystalHUD</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-hud">Копіювати</button></div><pre><code>-- Табличка: скільки кристалів у скарбничці
+local player = game.Players.LocalPlayer
+local label = script.Parent.CrystalLabel
+
+local function update()
+	local count = player:GetAttribute("Crystals")
+	if count then
+		label.Text = "Кристали: " .. count
+	end
+end
+
+player:GetAttributeChangedSignal("Crystals"):Connect(update)
+update()</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: SaveData і MineGui</figcaption><img src="media/EX_SCRIPTS.png" alt="Explorer: ServerScriptService зі скриптом SaveData; StarterGui з MineGui, у якому LocalScript CrystalHUD і напис CrystalLabel" loading="lazy"></figure>
+      <table class="keys">
+        <tr><td><b>CrystalLabel</b></td><td>AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 12}</b> · Size <b>{0, 360}, {0, 56}</b></td></tr>
+        <tr><td>Вигляд</td><td>темно-синій фон · бірюзовий текст · TextScaled ✓ · FontFace <b>Montserrat</b> Bold · UICorner</td></tr>
+      </table>
+      <ul class="explain">
+        <li>Поки атрибута немає, на табличці лишається «Завантаження...»</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 5 хв</p>
+      <h3>Публікуємо гру</h3>
+      <ol class="chips"><li><b>File</b> → <b>Publish</b></li><li>Name — наприклад, <b>Шахта кристалів</b>, Genre — будь-який</li><li><b>Save</b> — гра опублікована й приватна</li><li><b>File</b> → <b>Experience Settings</b> → <b>Security</b></li><li>Увімкни <b>Enable Studio Access to API Services</b> → <b>Save</b></li></ol>
+    </div>
+    <div class="media">
+      <table class="keys">
+        <tr><td><b>Publish</b></td><td>гра з’являється у твоєму акаунті Roblox і отримує свій номер — <b>PlaceId</b></td></tr>
+        <tr><td><b>Studio Access to API Services</b></td><td>дозволяє Studio брати й класти дані в DataStore під час тесту</td></tr>
+        <tr><td>Приватна гра</td><td>грати в неї можеш лише ти, поки сам не відкриєш її для всіх</td></tr>
+      </table>
+      <p class="callout warn">Не натискай <b>File → Publish</b> вдруге. Для опублікованої гри відкриється вікно, щоб випустити її для всіх гравців. Якщо воно з’явилося, просто закрий його хрестиком.</p>
+      <p class="callout info">Учитель може опублікувати гру заздалегідь. Тоді досить відкрити її: <b>File</b> → <b>Open from Roblox</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 5 хв · Script, частина 1</p>
+      <h3>Завантаження</h3>
+      <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>SaveData</b></li><li>Видали <code>print</code> і встав частину 1</li></ol>
+      <div class="code"><div class="code-bar"><span>Script · частина 1</span><button class="copy" type="button" id="copy-save1">Копіювати</button></div><pre><code>-- Збереження: кристали не зникають, коли виходиш з гри
+local DataStoreService = game:GetService("DataStoreService")
+local store = DataStoreService:GetDataStore("PlayerData")
+
+local function load(player)
+	local key = "User_" .. player.UserId
+	local ok, saved = pcall(function()
+		return store:GetAsync(key)
+	end)
+	if ok then
+		player:SetAttribute("Crystals", saved or 0)
+	else
+		warn("Не вдалося завантажити: " .. tostring(saved))
+	end
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Поки дані йдуть — «Завантаження...»</figcaption><img src="media/ED_GUI.jpg" alt="Шахта в Studio з табличкою Завантаження... угорі" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>warn</code> пише в Output <b>жовтим</b> — помилку видно, а гра працює далі</li>
+        <li>Не вдалося завантажити? Атрибута не буде — і гра <b>не збереже</b> нуль поверх справжніх кристалів</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 5 хв · Script, частина 2</p>
+      <h3>Збереження</h3>
+      <ol class="chips"><li>Встав <b>під</b> частиною 1 у тому ж скрипті SaveData</li></ol>
+      <div class="code"><div class="code-bar"><span>Script · частина 2</span><button class="copy" type="button" id="copy-save2">Копіювати</button></div><pre><code>local function save(player)
+	local crystals = player:GetAttribute("Crystals")
+	if crystals == nil then
+		return
+	end
+	local key = "User_" .. player.UserId
+	local ok, err = pcall(function()
+		store:SetAsync(key, crystals, {player.UserId})
+	end)
+	if not ok then
+		warn("Не вдалося зберегти: " .. tostring(err))
+	end
+end
+
+game.Players.PlayerAdded:Connect(load)
+game.Players.PlayerRemoving:Connect(save)
+game:BindToClose(function()
+	for _, player in game.Players:GetPlayers() do
+		save(player)
+	end
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Увесь SaveData у редакторі</figcaption><img src="media/ED_SAVE.png" alt="Редактор скриптів: функції load і save у скрипті SaveData" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>crystals == nil</code> → <code>return</code>: нема що зберігати — виходимо з функції</li>
+        <li><code>{player.UserId}</code> — чиї це дані. Roblox знатиме, що видалити, якщо гравець попросить стерти свій акаунт</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · 5 хв + плейтест 10 хв</p>
+      <h3>Тестуємо: вийти й повернутися</h3>
+      <ol class="chips"><li><kbd>F5</kbd> — збери 5 кристалів, запам’ятай число</li><li><kbd>Shift</kbd> + <kbd>F5</kbd> — гра зупинилась і зберегла кристали</li><li>Знову <kbd>F5</kbd> — число на табличці те саме!</li><li><kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+      <ul class="check">
+        <li>Табличка: «Завантаження...» → «Кристали: 0» для нового гравця</li>
+        <li>Кристал зникає від дотику й виростає через 5 секунд</li>
+        <li>Після Stop і нового Play кристали на місці</li>
+        <li>В Output немає червоних помилок</li>
+      </ul>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Новий запуск — і 15 кристалів уже тут</figcaption><img src="media/BACK.gif" alt="Новий запуск гри: табличка одразу показує Кристали: 15, гравець збирає ще один кристал — Кристали: 16" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Output: <b>You must publish this place to the web to access DataStore</b></td><td>Гра не опублікована — зроби <a href="#krok-5">крок 5</a></td></tr>
+    <tr><td>Output: помилка зі словами <b>Studio access</b> або <b>API Services</b></td><td>File → Experience Settings → Security → увімкни <b>Enable Studio Access to API Services</b> → Save</td></tr>
+    <tr><td>Табличка застигла на «Завантаження...»</td><td>SaveData — у <b>ServerScriptService</b>; читай жовті й червоні рядки в Output</td></tr>
+    <tr><td>Кристали не рахуються</td><td>Collect — <b>у папці Crystals</b>; кристали звуться <b>Crystal</b> і мають <b>PointLight</b></td></tr>
+    <tr><td>Після нового запуску знову 0</td><td>Ключ однаковий в обох функціях: <code>"User_" .. player.UserId</code>; назва шафи <b>PlayerData</b> без помилок</td></tr>
+    <tr><td>Жовте: <b>DataStore request was added to queue</b></td><td>Це не помилка: на Stop гра зберігає двічі — PlayerRemoving і BindToClose. Дані збережено</td></tr>
+    <tr><td>Квадратики замість букв</td><td>FontFace — <b>Montserrat</b>: деякі шрифти не мають української</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Швидкий урожай:</b> у Collect заміни <code>task.wait(5)</code> на <code>task.wait(2)</code> — кристали виростають швидше</p>
+      <p><b>Більше кристалів:</b> додай у папку Crystals ще кілька й перевір, що вони теж рахуються</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Золотий кристал:</b> пофарбуй один кристал у золотий і додай йому атрибут <b>Value</b> (number) = <b>5</b>. У Collect заміни рядок <code>player:SetAttribute("Crystals", count + 1)</code> на:</p>
+      <div class="code"><div class="code-bar"><span>Рядок</span><button class="copy" type="button" id="copy-gold">Копіювати</button></div><pre><code>				player:SetAttribute("Crystals", count + (crystal:GetAttribute("Value") or 1))</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Автозбереження:</b> якщо сервер раптом впаде, гравець втратить усе з останнього входу. Додай у самий кінець SaveData — гра зберігатиме всіх щохвилини</p>
+      <div class="code"><div class="code-bar"><span>Кінець SaveData</span><button class="copy" type="button" id="copy-autosave">Копіювати</button></div><pre><code>while true do
+	task.wait(60)
+	for _, player in game.Players:GetPlayers() do
+		save(player)
+	end
+end</code></pre></div>
+      <p class="note">Частіше, ніж раз на хвилину, не треба: в DataStore є ліміт запитів.</p></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>DataStore</li><li>Ключ User_ + UserId</li><li>GetAsync і SetAsync</li><li>pcall і warn</li><li>PlayerAdded / PlayerRemoving</li><li>BindToClose</li><li>Публікація гри</li><li>Studio Access to API Services</li></ul>
+  <p><b>Наступного уроку:</b> Гейм-дизайн — придумуємо власну гру: жанр, мета, правила й перший план.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 18. Усі три скрипти й бонусний код перевірено в опублікованій грі в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
