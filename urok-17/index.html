@@ -37,9 +37,10 @@
   <a href="#krok-2">Крок 2 · Арена</a>
   <a href="#krok-3">Крок 3 · 100 плиток</a>
   <a href="#krok-4">Крок 4 · Функції гри</a>
-  <a href="#krok-5">Крок 5 · Цикл раундів</a>
-  <a href="#krok-6">Крок 6 · Табличка</a>
-  <a href="#krok-7">Крок 7 · Тест</a>
+  <a href="#krok-5">Крок 5 · Відлік і телепорт</a>
+  <a href="#krok-6">Крок 6 · Раунд і переможці</a>
+  <a href="#krok-7">Крок 7 · Табличка</a>
+  <a href="#krok-8">Крок 8 · Тест</a>
   <p class="side-group">Наприкінці</p>
   <a href="#pomylky">Помилки</a>
   <a href="#bonus">Бонуси</a>
@@ -148,7 +149,7 @@
       <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
       <h2>Міні-гра «Плитки над лавою»</h2>
       <p>Чекай у лобі, поки відлік дійде до нуля. На арені стрибай з плитки на плитку: червона плитка за секунду зникне. Протримайся 30 секунд — і отримаєш перемогу. Потім новий раунд, і так без кінця.</p>
-      <ul class="tags"><li>7 кроків</li><li>1 Script</li><li>1 LocalScript</li><li>1 команда</li></ul>
+      <ul class="tags"><li>8 кроків</li><li>1 Script</li><li>1 LocalScript</li><li>1 команда</li></ul>
     </div>
     <div class="media">
       <figure class="shot"><img src="media/FULL.gif" alt="Уся гра: відлік у лобі, телепорт на арену, плитки червоніють і падають у лаву, гравець протримується до кінця й повертається в лобі з написом Переможців: 1" loading="lazy"></figure>
@@ -159,7 +160,7 @@
 <section id="krok-1" class="block step">
   <div class="two">
     <div class="text">
-      <p class="pill">Крок 1 з 7 · 10 хв</p>
+      <p class="pill">Крок 1 з 8 · 10 хв</p>
       <h3>Лобі</h3>
       <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd>; у Baseplate видали <b>Texture</b></li><li>Workspace → Folder <b>Lobby</b></li><li>У Lobby → Folder <b>Decor</b>: підлога <b>44, 1, 44</b> (Marble), низькі бортики, лавки, арка з табличкою «ЛОБІ»</li><li><b>SpawnLocation</b> перетягни в <b>Lobby</b>, Position <b>0, 1.5, 6</b></li></ol>
       <p class="note">Лобі — для краси й очікування. Не витрачай на нього більше 10 хвилин!</p>
@@ -173,7 +174,7 @@
 <section id="krok-2" class="block step">
   <div class="two">
     <div class="text">
-      <p class="pill">Крок 2 з 7 · 10 хв</p>
+      <p class="pill">Крок 2 з 8 · 10 хв</p>
       <h3>Арена</h3>
       <ol class="chips"><li>Workspace → Folder <b>Arena</b>, у ній — порожня Folder <b>Tiles</b></li><li>Part <b>Lava</b>: <b>96, 1, 96</b>, Position <b>0, 0.6, 120</b>, Material <b>Neon</b>, помаранчевий, Anchored ✓</li><li>Part <b>Center</b>: <b>1, 1, 1</b>, Position <b>0, 20, 120</b>, Transparency <b>1</b>, CanCollide ☐, Anchored ✓</li><li>Folder <b>Decor</b>: 4 колони з вогнем по кутах</li><li><b>Players</b> → RespawnTime <b>3</b></li></ol>
     </div>
@@ -186,7 +187,7 @@
 <section id="krok-3" class="block step">
   <div class="two code-side">
     <div class="text">
-      <p class="pill">Крок 3 з 7 · 5 хв · Command Bar</p>
+      <p class="pill">Крок 3 з 8 · 5 хв · Command Bar</p>
       <h3>100 плиток однією командою</h3>
       <ol class="chips"><li>Меню <b>Window</b> або <b>View</b> → <b>Command Bar</b></li><li>Встав код у рядок унизу й натисни <kbd>Enter</kbd> <b>один раз</b></li></ol>
       <div class="code"><div class="code-bar"><span>Command Bar</span><button class="copy" type="button" id="copy-tiles">Копіювати</button></div><pre><code>for i = 0, 9 do
@@ -215,7 +216,7 @@ end</code></pre></div>
 <section id="krok-4" class="block step tight">
   <div class="two code-side">
     <div class="text">
-      <p class="pill">Крок 4 з 7 · 10 хв · Script, частина 1</p>
+      <p class="pill">Крок 4 з 8 · 10 хв · Script, частина 1</p>
       <h3>Функції гри</h3>
       <ol class="chips"><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>Game</b></li><li>Видали <code>print</code> і встав частину 1</li></ol>
       <div class="code"><div class="code-bar"><span>Script · частина 1</span><button class="copy" type="button" id="copy-game1">Копіювати</button></div><pre><code>-- Гра по раундах: лобі → арена → переможці
@@ -245,14 +246,7 @@ local function dropTile()
 		tile.Transparency = 1
 		tile.CanCollide = false
 	end)
-end
-
-arena.Lava.Touched:Connect(function(hit)
-	local humanoid = hit.Parent:FindFirstChild("Humanoid")
-	if humanoid then
-		humanoid.Health = 0
-	end
-end)</code></pre></div>
+end</code></pre></div>
     </div>
     <div class="media">
       <figure class="shot"><figcaption>Частина 1 у редакторі</figcaption><img src="media/ED_GAME.png" alt="Редактор скриптів: Script Game — змінні Players, arena, lobby, MIN_PLAYERS, ROUND_TIME, функції setStatus, resetTiles і dropTile з task.delay, початок arena.Lava.Touched" loading="lazy"></figure>
@@ -267,10 +261,17 @@ end)</code></pre></div>
 <section id="krok-5" class="block step tight">
   <div class="two code-side">
     <div class="text">
-      <p class="pill">Крок 5 з 7 · 15 хв · Script, частина 2</p>
-      <h3>Цикл раундів</h3>
+      <p class="pill">Крок 5 з 8 · 5 хв · Script, частина 2</p>
+      <h3>Лава, відлік і телепорт</h3>
       <ol class="chips"><li>Встав <b>під</b> частиною 1 у тому ж скрипті Game</li></ol>
-      <div class="code"><div class="code-bar"><span>Script · частина 2</span><button class="copy" type="button" id="copy-game2">Копіювати</button></div><pre><code>while true do
+      <div class="code"><div class="code-bar"><span>Script · частина 2</span><button class="copy" type="button" id="copy-game2">Копіювати</button></div><pre><code>arena.Lava.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)
+
+while true do
 	resetTiles()
 	while #Players:GetPlayers() &lt; MIN_PLAYERS do
 		setStatus("Чекаємо гравців...")
@@ -285,8 +286,25 @@ end)</code></pre></div>
 			local offset = Vector3.new(math.random(-15, 15), 4, math.random(-15, 15))
 			player.Character:PivotTo(arena.Center.CFrame + offset)
 		end
-	end
-	for t = ROUND_TIME, 1, -1 do
+	end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Відлік → телепорт</figcaption><img src="media/TP.gif" alt="Відлік у лобі Раунд через 5…1, потім гравець миттєво опиняється на арені" loading="lazy"></figure>
+      <ul class="explain">
+        <li><code>while true do</code> ще <b>не закрито</b> — його останній <code>end</code> буде в частині 3</li>
+        <li><code>#Players:GetPlayers()</code> — скільки гравців у грі</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 10 хв · Script, частина 3</p>
+      <h3>Раунд і переможці</h3>
+      <ol class="chips"><li>Встав <b>під</b> частиною 2 — відступи вже правильні</li></ol>
+      <div class="code"><div class="code-bar"><span>Script · частина 3</span><button class="copy" type="button" id="copy-game3">Копіювати</button></div><pre><code>	for t = ROUND_TIME, 1, -1 do
 		setStatus("Протримайся: " .. t)
 		dropTile()
 		dropTile()
@@ -309,22 +327,21 @@ end)</code></pre></div>
 end</code></pre></div>
     </div>
     <div class="media">
-      <figure class="shot"><figcaption>Один повний оберт циклу</figcaption><img src="media/WIN.gif" alt="Кінець раунду: гравця переносить у лобі, напис Переможців: 1, лічильник перемог росте, починається новий відлік" loading="lazy"></figure>
+      <figure class="shot"><figcaption>Кінець раунду й новий відлік</figcaption><img src="media/WIN.gif" alt="Кінець раунду: гравця переносить у лобі, напис Переможців: 1, лічильник перемог росте, починається новий відлік" loading="lazy"></figure>
       <ul class="explain">
-        <li>6 частин циклу: плитки · чекаємо · відлік · телепорт · раунд · переможці</li>
-        <li><code>#Players:GetPlayers()</code> — скільки гравців у грі</li>
         <li>Переможців повертаємо в лобі самі — а тих, хто впав, туди вже відродило</li>
+        <li>Останній <code>end</code> закриває <code>while true do</code> — і все знову з початку</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="krok-6" class="block step">
+<section id="krok-7" class="block step tight">
   <div class="two code-side">
     <div class="text">
-      <p class="pill">Крок 6 з 7 · 10 хв · LocalScript</p>
+      <p class="pill">Крок 7 з 8 · 10 хв · LocalScript</p>
       <h3>Табличка й перемоги</h3>
-      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>RoundGui</b>, ResetOnSpawn ☐</li><li><b>StatusLabel</b>: AnchorPoint <b>0.5, 0</b>, Position <b>{0.5, 0}, {0, 12}</b>, Size <b>{0, 400}, {0, 56}</b></li><li><b>WinsLabel</b>: AnchorPoint <b>0, 1</b>, Position <b>{0, 16}, {1, -16}</b>, Size <b>{0, 220}, {0, 48}</b></li><li>Обом: темний фон, TextScaled ✓, FontFace <b>Montserrat</b> Bold, UICorner</li><li>RoundGui → <b>+</b> → <b>LocalScript</b> → <b>RoundHUD</b></li></ol>
+      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>RoundGui</b>, ResetOnSpawn ☐</li><li>У RoundGui два <b>TextLabel</b>: <b>StatusLabel</b> і <b>WinsLabel</b> (розміри — праворуч)</li><li>RoundGui → <b>+</b> → <b>LocalScript</b> → <b>RoundHUD</b></li></ol>
       <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-hud">Копіювати</button></div><pre><code>-- Табличка раунду й лічильник перемог
 local player = game.Players.LocalPlayer
 local status = script.Parent.StatusLabel
@@ -345,18 +362,22 @@ updateWins()</code></pre></div>
     </div>
     <div class="media">
       <figure class="shot"><figcaption>Explorer: Game і RoundGui</figcaption><img src="media/EX_SCRIPTS.png" alt="Explorer: ServerScriptService зі скриптом Game; StarterGui з RoundGui, у якому LocalScript RoundHUD і написи StatusLabel та WinsLabel" loading="lazy"></figure>
+      <table class="keys">
+        <tr><td><b>StatusLabel</b></td><td>AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 12}</b> · Size <b>{0, 400}, {0, 56}</b></td></tr>
+        <tr><td><b>WinsLabel</b></td><td>AnchorPoint <b>0, 1</b> · Position <b>{0, 16}, {1, -16}</b> · Size <b>{0, 220}, {0, 48}</b></td></tr>
+        <tr><td>Обом</td><td>темний фон · TextScaled ✓ · FontFace <b>Montserrat</b> Bold · UICorner</td></tr>
+      </table>
       <ul class="explain">
         <li><b>Status</b> — один на всіх (на workspace), <b>Wins</b> — у кожного свій (на гравці)</li>
-        <li>Два виклики в кінці — щоб табличка показала правду одразу, а не після першої зміни</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="krok-7" class="block step">
+<section id="krok-8" class="block step">
   <div class="two">
     <div class="text">
-      <p class="pill">Крок 7 з 7 · 5 хв + плейтест 10 хв</p>
+      <p class="pill">Крок 8 з 8 · 5 хв + плейтест 10 хв</p>
       <h3>Тестуємо й зберігаємо</h3>
       <ol class="chips"><li><kbd>F5</kbd> — дочекайся відліку</li><li>Протримайся раунд, а наступний — спеціально впади в лаву</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
       <ul class="check">
