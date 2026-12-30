@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 20. Фінал — реліз твоєї гри</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 20, фінальний: стартовий екран, музика й звуки, конфеті, іконка, опис, публікація гри та показ перед класом. Диплом розробника.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>
+.nw code { white-space: nowrap; }
+.dip-form { display: grid; gap: 14px; }
+.dip-form label { display: grid; gap: 6px; font-weight: 800; }
+.dip-form input { font: 700 18px var(--display); padding: 12px 14px; border-radius: 12px; border: 2px solid var(--accent); background: #fff; color: #1b2040; width: 100%; box-sizing: border-box; }
+.dip-btn { justify-self: start; font: 700 18px var(--display); color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 12px; padding: 12px 22px; cursor: pointer; }
+.dip-btn:focus-visible, .dip-form input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#dip { display: block; width: 100%; height: auto; border-radius: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 20 з 20 · Roblox Studio · Фінал</p>
+    <h1>Реліз твоєї гри</h1>
+    <p class="lead">Гра з уроку 19 уже працює. Сьогодні вона стане <b>справжньою</b>: зі стартовим екраном, музикою, конфеті та іконкою. А потім — показ перед усім класом!</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 15 хв</li><li>практика 55 хв</li><li>показ ігор 30 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Працює ≠ готово</a>
+  <a href="#vidhuk">Гра відповідає</a>
+  <a href="#start">Перші 5 секунд</a>
+  <a href="#ikonka">Іконка</a>
+  <a href="#reliz">Хто зможе грати</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">План релізу</a>
+  <a href="#krok-1">Крок 1 · Підготовка</a>
+  <a href="#krok-2">Крок 2 · Екран</a>
+  <a href="#krok-3">Крок 3 · Звуки</a>
+  <a href="#krok-4">Крок 4 · Кнопка</a>
+  <a href="#krok-5">Крок 5 · Ефекти</a>
+  <a href="#krok-6">Крок 6 · Перевірка</a>
+  <a href="#krok-7">Крок 7 · Іконка</a>
+  <a href="#krok-8">Крок 8 · Публікація</a>
+  <p class="side-group">Фінал</p>
+  <a href="#pokaz">Показ ігор</a>
+  <a href="#dyplom">Диплом</a>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Твій шлях</a>
+</nav>
+
+<main>
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Працює ≠ готово</h2>
+      <p class="big">Готова гра <span class="hl">зустрічає, відповідає й дякує</span>:</p>
+      <table class="keys">
+        <tr><td><b>Зустрічає</b></td><td>стартовий екран: назва, мета, кнопка «Грати»</td></tr>
+        <tr><td><b>Відповідає</b></td><td>на кожну дію є звук або рух</td></tr>
+        <tr><td><b>Дякує</b></td><td>перемога — це свято: фанфари й конфеті</td></tr>
+      </table>
+      <p class="note">Рівень і правила ми сьогодні майже не чіпаємо. Змінюється лише те, як гра <b>відчувається</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>«Хмарна стежка» готова до релізу. Напис «Рекорд» — це бонус 3</figcaption><img src="media/FULL.gif" alt="Камера облітає рівень, на екрані назва Хмарна стежка й зелена кнопка Грати. Після натискання гравець збирає три зірки, перестрибує червоні смуги й добігає до фінішу — вилітає різнокольорове конфеті, напис Перемога!" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vidhuk" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне сьогодні</p>
+      <h3>Гра відповідає гравцеві</h3>
+      <table class="keys">
+        <tr><td><b>Зірка</b></td><td>дзинь! — і лічильник +1</td></tr>
+        <tr><td><b>Програш</b></td><td>низький звук «бум»</td></tr>
+        <tr><td><b>Перемога</b></td><td>фанфари, конфеті, камера «підскакує»</td></tr>
+      </table>
+      <p class="callout info">Ефекти потрібні лише тому, хто грає. Тому їх робить <b>LocalScript</b>, а рахує зірки й перемоги, як і раніше, <b>сервер</b>.</p>
+      <p class="note">Не перестарайся: якщо блимає й гуде все одразу, гравець не помітить головного.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Перемога тепер — свято. Напис «Рекорд» — це бонус 3</figcaption><img src="media/WIN.gif" alt="Гравець заскакує на жовтий фініш, з нього вилітають рожеві, жовті, блакитні й зелені конфетинки, камера наближається й плавно від’їжджає" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Перші 5 секунд</h3>
+      <p>Новий гравець одразу хоче знати три речі:</p>
+      <ol class="chips"><li><b>Що це за гра?</b> — велика назва</li><li><b>Що робити?</b> — мета одним реченням</li><li><b>Куди тиснути?</b> — одна яскрава кнопка</li></ol>
+      <p class="callout warn">Довгих правил ніхто не читає. Пиши одне речення: «Збери 3 зірки й добіжи до фінішу!»</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Поки гравець читає, камера показує рівень</figcaption><img src="media/MENU.gif" alt="Стартовий екран: камера повільно облітає рівень із хмарами, по центру назва Хмарна стежка, речення про мету й кнопка Грати; після натискання починається раунд" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="ikonka" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Іконка: одна картинка замість тисячі слів</h3>
+      <table class="keys">
+        <tr><td><b>Один герой</b></td><td>великий і близько, а не весь рівень здалеку</td></tr>
+        <tr><td><b>Яскраво</b></td><td>герой не зливається з тлом</td></tr>
+        <tr><td><b>Мало слів</b></td><td>1–2 слова або зовсім без тексту</td></tr>
+        <tr><td><b>Чесно</b></td><td>на іконці те, що справді є в грі</td></tr>
+      </table>
+      <p class="note">Перевірка: зменш картинку до розміру нігтя. Ще зрозуміло, що там? Чудово!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Той самий рівень — дві різні іконки</figcaption><img src="media/ICONS.jpg" alt="Ліворуч погана іконка: темний скріншот із табличкою часу, герой спиною. Праворуч добра: усміхнений герой крупним планом із жовтою зіркою на тлі неба й назвою Хмарна стежка. Поруч обидві в маленькому розмірі" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reliz" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Хто зможе грати?</h3>
+      <p>Коли ти вперше натискаєш <b>Publish</b>, гра їде в хмару Roblox. Але вона <b>приватна</b>: бачиш її лише ти. Відкрити її іншим — це окремий крок.</p>
+      <p class="callout warn">Відкривати гру іншим, проходити перевірку віку й запрошувати друзів — <b>тільки разом із батьками</b>. На уроці ми цього не робимо.</p>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Хто грає</th><th>Що потрібно</th></tr>
+        <tr><td><b>Лише ти</b></td><td>Нічого: так буде після першого <b>Publish</b>. На уроці робимо саме це</td></tr>
+        <tr><td><b>Кілька друзів</b></td><td>З 9 років: запросити до 10 тестувальників схожого віку. Roblox попросить перевірити вік</td></tr>
+        <tr><td><b>Гравці від 16 років</b></td><td>Перевірка віку й запитання про вміст гри</td></tr>
+        <tr><td><b>Усі</b></td><td>Ще суворіші вимоги: додатковий захист акаунта, підписка або внесок, перевірка гри</td></tr>
+      </table>
+      <p class="callout info">Не засмучуйся: показати гру рідним можна й без цього — на своєму комп’ютері через <kbd>F5</kbd>.</p>
+      <p class="note">Правила Roblox станом на грудень 2026 року. Вони часто змінюються, тож перед релізом їх варто перевірити.</p>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 55 хвилин</p>
+      <h2>План релізу</h2>
+      <p>Відкрий <b>свою</b> гру з <a href="../urok-19/">уроку 19</a>. Код сьогодні однаковий для всіх жанрів, а назва, музика, кольори й іконка — твої.</p>
+      <ul class="tags"><li>8 кроків</li><li>2 LocalScript</li><li>1 новий рядок у GameKit</li><li>4 звуки</li><li>1 іконка</li></ul>
+    </div>
+    <div class="media">
+      <table class="keys">
+        <tr><td><b>Кроки 1–2</b></td><td>підготовка й стартовий екран</td></tr>
+        <tr><td><b>Кроки 3–5</b></td><td>музика, звуки, конфеті</td></tr>
+        <tr><td><b>Крок 6</b></td><td>остання перевірка</td></tr>
+        <tr><td><b>Кроки 7–8</b></td><td>іконка й публікація</td></tr>
+      </table>
+      <p>Не встигаєш? Обов’язкові лише кроки <b>1, 2, 3, 4</b> і <b>6</b>. З ними гру вже можна показувати.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 5 хв</p>
+      <h3>Підготовка</h3>
+      <ol class="chips"><li>Відкрий гру з уроку 19</li><li><kbd>F5</kbd> — пройди її від початку до кінця</li><li>Виправ <b>одну</b> річ, яку помітив друг на плейтесті</li><li>Більше рівень <b>не чіпаємо</b>!</li><li><b>File</b> → збережи <b>копію</b> гри під новим ім’ям: <b>MyGame_final</b></li></ol>
+      <p class="note">У студіях це називають <b>«заморозкою»</b>: перед релізом нічого нового не додають, лише доводять до ладу.</p>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Що має бути в грі</th><th>Де це</th></tr>
+        <tr><td><b>GameKit</b></td><td>ServerScriptService — рушій із чотирьох частин</td></tr>
+        <tr><td><b>KitGui</b></td><td>StarterGui — InfoLabel, ResultLabel і KitHUD</td></tr>
+        <tr><td><b>Level</b></td><td>Workspace — твій рівень і SpawnLocation</td></tr>
+        <tr><td>Теги</td><td>Star, Danger, Boost, Finish — ті, що потрібні твоєму жанру</td></tr>
+      </table>
+      <p class="callout info">Пропустив урок 19? Зроби там <a href="../urok-19/#krok-2">кроки 2–6</a>: вийде невеликий полігон, і його теж можна гарно оформити.</p>
+      <p class="callout warn">Стара копія — це твоя страховка. Щось зламав? Відкрий її й почни крок знову.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step tight">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 10 хв · Інтерфейс</p>
+      <h3>Стартовий екран</h3>
+      <ol class="chips"><li><b>StarterGui</b> → <b>+</b> → <b>ScreenGui</b> → ім’я <b>StartGui</b></li><li>У ньому: ResetOnSpawn ☐ · IgnoreGuiInset ✓ · DisplayOrder <b>10</b></li><li>StartGui → <b>+</b> → <b>Frame</b> → ім’я <b>Menu</b></li><li>У <b>Menu</b> додай два <b>TextLabel</b> і один <b>TextButton</b></li><li>Напиши <b>свою</b> назву й <b>свою</b> мету</li></ol>
+      <p class="callout warn">Імена пиши точно: <b>StartGui</b>, <b>Menu</b>, <b>PlayButton</b>. Скрипт шукає їх саме так.</p>
+    </div>
+    <div class="media">
+      <table class="props nw">
+        <tr><th>Об’єкт</th><th>Position</th><th>Size</th><th>Ще</th></tr>
+        <tr><td><b>Menu</b></td><td><code>{0, 0}, {0, 0}</code></td><td><code>{1, 0}, {1, 0}</code></td><td>темний колір</td></tr>
+        <tr><td><b>TitleLabel</b></td><td><code>{0.5, 0}, {0.3, 0}</code></td><td><code>{0.8, 0}, {0.18, 0}</code></td><td>назва гри, жовта; UIStroke Thickness <b>4</b></td></tr>
+        <tr><td><b>RuleLabel</b></td><td><code>{0.5, 0}, {0.47, 0}</code></td><td><code>{0.7, 0}, {0.09, 0}</code></td><td>мета одним реченням, біла</td></tr>
+        <tr><td><b>PlayButton</b></td><td><code>{0.5, 0}, {0.68, 0}</code></td><td><code>{0, 280}, {0, 90}</code></td><td>«ГРАТИ», зелена; UICorner</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td>Усім трьом</td><td>AnchorPoint <b>0.5, 0.5</b> · TextScaled ✓ · FontFace <b>Montserrat</b> Bold</td></tr>
+        <tr><td>Фон</td><td>BackgroundTransparency: Menu — <b>0.6</b>, обидва написи — <b>1</b> (без фону)</td></tr>
+      </table>
+      <p class="callout info"><b>AnchorPoint 0.5, 0.5</b> означає «тримай за середину». Тому напис стоїть по центру і на телефоні, і на великому екрані.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step tight">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 8 хв</p>
+      <h3>Звуки, конфеті й сигнал</h3>
+      <ol class="chips"><li><b>SoundService</b> → <b>+</b> → <b>Sound</b>, чотири рази. Імена й номери — у таблиці. У Properties встав номер у поле <b>AudioContent</b></li><li><b>ReplicatedStorage</b> → <b>+</b> → <b>RemoteEvent</b> → ім’я <b>StartGame</b></li><li><b>ReplicatedStorage</b> → <b>+</b> → <b>ParticleEmitter</b> → ім’я <b>Confetti</b></li></ol>
+      <figure class="shot"><figcaption>SoundService</figcaption><img src="media/EX_SOUND.png" alt="Explorer: у SoundService чотири звуки — LoseSound, Music, StarSound, WinSound; у StarterPlayerScripts скрипт Effects" loading="lazy" style="max-height:200px;width:auto"></figure>
+      <figure class="shot"><figcaption>ReplicatedStorage і StartGui</figcaption><img src="media/EX_CONF.png" alt="Explorer: у ReplicatedStorage лежать Confetti і StartGame; у StartGui — StartMenu і Menu з PlayButton" loading="lazy" style="max-height:200px;width:auto"></figure>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Sound</th><th>AudioContent (SoundId)</th><th>Volume</th></tr>
+        <tr><td><b>Music</b></td><td><code>rbxassetid://1839048285</code> · Looped ✓</td><td><b>0.3</b></td></tr>
+        <tr><td><b>StarSound</b></td><td><code>rbxasset://sounds/electronicpingshort.wav</code></td><td><b>0.6</b></td></tr>
+        <tr><td><b>WinSound</b></td><td><code>rbxasset://sounds/victory.wav</code></td><td><b>0.8</b></td></tr>
+        <tr><td><b>LoseSound</b></td><td><code>rbxasset://sounds/bass.wav</code></td><td><b>0.8</b></td></tr>
+      </table>
+      <table class="props">
+        <tr><th>Confetti</th><th>Значення</th></tr>
+        <tr><td>Enabled</td><td>☐ — чекає на перемогу</td></tr>
+        <tr><td>Texture (або TextureContent)</td><td><code>rbxasset://textures/whiteCircle.png</code></td></tr>
+        <tr><td>Size · LightEmission</td><td><b>0.35</b> · <b>0</b></td></tr>
+        <tr><td>Speed · Lifetime</td><td><b>10, 22</b> · <b>2, 3</b></td></tr>
+        <tr><td>SpreadAngle · Acceleration</td><td><b>40, 40</b> · <b>0, -20, 0</b></td></tr>
+      </table>
+      <p class="note">Музика тихіша за інші звуки — інакше вона їх заглушить.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 4 з 8 · 7 хв · LocalScript + 1 рядок</p>
+      <h3>Кнопка «Грати»</h3>
+      <p>StartGui → <b>+</b> → <b>LocalScript</b> → ім’я <b>StartMenu</b></p>
+      <div class="code"><div class="code-bar"><span>LocalScript StartMenu</span><button class="copy" type="button" id="copy-menu">Копіювати</button></div><pre><code>-- Стартовий екран: камера облітає рівень, поки не натиснуть «ГРАТИ»
+local menu = script.Parent.Menu
+local hud = script.Parent.Parent:WaitForChild("KitGui")
+local camera = workspace.CurrentCamera
+local center = Vector3.new(0, 12, -20)  -- середина твого рівня
+local angle = 1
+
+hud.Enabled = false
+
+local flight = game:GetService("RunService").RenderStepped:Connect(function(dt)
+	angle += dt * 0.2
+	local offset = Vector3.new(math.cos(angle) * 60, 35, math.sin(angle) * 60)
+	camera.CameraType = Enum.CameraType.Scriptable
+	camera.CFrame = CFrame.lookAt(center + offset, center)
+end)
+
+menu.PlayButton.Activated:Connect(function()
+	flight:Disconnect()
+	camera.CameraType = Enum.CameraType.Custom
+	menu.Visible = false
+	hud.Enabled = true
+	game.SoundService.Music:Play()
+	game.ReplicatedStorage.StartGame:FireServer()
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <p>Тепер <b>GameKit</b>: встав ці рядки <b>перед</b> <code>while true do</code>. Раунд чекатиме на кнопку.</p>
+      <div class="code"><div class="code-bar"><span>GameKit · перед while true do</span><button class="copy" type="button" id="copy-wait">Копіювати</button></div><pre><code>-- Чекаємо, поки хтось натисне «ГРАТИ»
+game.ReplicatedStorage.StartGame.OnServerEvent:Wait()</code></pre></div>
+      <ul class="explain">
+        <li><b>center</b> — середина <b>твого</b> рівня. Клацни деталь посередині й перепиши її <b>Position</b></li>
+        <li><code>60</code> — як далеко літає камера, <code>35</code> — як високо. Рівень великий? Постав <code>90</code> і <code>50</code></li>
+        <li><code>cos</code> і <code>sin</code> разом малюють коло: кут росте — камера їде по колу</li>
+        <li><code>flight:Disconnect()</code> — зупинити політ і віддати камеру гравцеві</li>
+        <li><code>FireServer()</code> — сигнал серверу: «Починай!»</li>
+      </ul>
+      <p class="callout info">Перевір: <kbd>F5</kbd> → камера літає → <b>ГРАТИ</b> → музика й «Час: 60».</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 5 хв · LocalScript</p>
+      <h3>Ефекти</h3>
+      <p><b>StarterPlayer</b> → <b>StarterPlayerScripts</b> → <b>+</b> → <b>LocalScript</b> → <b>Effects</b>. Встав обидві частини.</p>
+      <div class="code"><div class="code-bar"><span>Effects · частина 1</span><button class="copy" type="button" id="copy-eff1">Копіювати</button></div><pre><code>-- Ефекти: звуки, конфеті й поштовх камери
+local TweenService = game:GetService("TweenService")
+local sounds = game:GetService("SoundService")
+local player = game.Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local colors = {"Hot pink", "New Yeller", "Cyan", "Lime green", "Deep orange"}
+
+player:GetAttributeChangedSignal("Stars"):Connect(function()
+	if player:GetAttribute("Stars") > 0 then
+		sounds.StarSound:Play()
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li>Сервер змінив <b>Stars</b> або <b>Result</b> — ефекти це почули. GameKit міняти не треба!</li>
+        <li><b>colors</b> — кольори конфеті. Обери свої</li>
+      </ul>
+    </div>
+    <div class="media">
+      <div class="code"><div class="code-bar"><span>Effects · частина 2 — під частиною 1</span><button class="copy" type="button" id="copy-eff2">Копіювати</button></div><pre><code>player:GetAttributeChangedSignal("Result"):Connect(function()
+	local result = player:GetAttribute("Result")
+	if result == "win" then
+		sounds.WinSound:Play()
+		for _, color in colors do
+			local confetti = game.ReplicatedStorage.Confetti:Clone()
+			confetti.Color = ColorSequence.new(BrickColor.new(color).Color)
+			confetti.Parent = player.Character.HumanoidRootPart
+			confetti:Emit(40)
+		end
+		camera.FieldOfView = 50
+		TweenService:Create(camera, TweenInfo.new(0.8), {FieldOfView = 70}):Play()
+	elseif result == "lose" then
+		sounds.LoseSound:Play()
+	end
+end)</code></pre></div>
+      <ul class="explain">
+        <li><code>Emit(40)</code> — викинути 40 конфетинок одразу. П’ять кольорів — отже, 200</li>
+        <li><b>FieldOfView</b> — кут огляду камери. 50 — ближче, 70 — звичайно. Tween повертає його плавно</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 5 хв</p>
+      <h3>Остання перевірка</h3>
+      <p>Уяви, що ти бачиш цю гру <b>вперше</b>. Натисни <kbd>F5</kbd> і пройди весь список.</p>
+      <p class="callout warn">Спеціально <b>програй</b> один раз! Про програш розробники часто забувають, а гравці програватимуть постійно.</p>
+      <p>Усе добре? <kbd>Ctrl</kbd> + <kbd>S</kbd></p>
+    </div>
+    <div class="media">
+      <ul class="check">
+        <li>Камера облітає <b>мій</b> рівень, назва й мета без помилок</li>
+        <li>«ГРАТИ» запускає музику й раунд</li>
+        <li>Зірка дзвенить (якщо у твоєму жанрі є зірки)</li>
+        <li>Перемога: фанфари, конфеті, напис</li>
+        <li>Програш: «бум» і «Спробуй ще раз»</li>
+        <li>Після цього починається новий раунд</li>
+        <li>В <b>Output</b> немає червоних рядків</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 10 хв</p>
+      <h3>Зроби іконку</h3>
+      <ol class="chips"><li>Зупини гру. У <b>StartGui</b> і <b>KitGui</b> зніми <b>Enabled</b>, щоб написи не заважали</li><li>Постав героя: <b>Avatar</b> → <b>Character</b> (Rig Builder). Або зніми зірку чи пастку</li><li>Підлети камерою <b>близько</b></li><li><kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> → виділи <b>квадрат</b></li><li>Встав у <b>Paint</b>, зміни розмір на <b>512 × 512</b>, збережи як PNG</li><li>Поверни <b>Enabled</b> ✓ обом і прибери героя</li></ol>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Приклад: герой, зірка й небо — більше нічого не треба</figcaption><img src="media/ICON.jpg" alt="Квадратна іконка: усміхнений герой в оранжевій футболці стрибає на зеленому острівці, поруч велика жовта зірка, угорі назва Хмарна стежка" loading="lazy" style="max-height:420px;width:auto"></figure>
+      <p class="callout warn">На іконці не має бути твого <b>справжнього імені</b>, фото чи чужих персонажів із мультиків та ігор.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · 5 хв</p>
+      <h3>Опис і публікація</h3>
+      <ol class="chips"><li><kbd>Ctrl</kbd> + <kbd>S</kbd></li><li><b>File</b> → <b>Publish</b> — перший раз</li><li>Додай <b>іконку</b>, <b>назву</b>, <b>жанр</b> й <b>опис</b></li><li><b>Save</b> — гра в хмарі, вона приватна</li></ol>
+      <p class="callout warn">Удруге <b>File → Publish</b> не натискай: відкриється вікно, щоб випустити гру для інших. З’явилося — закрий хрестиком.</p>
+      <p class="note">Немає акаунта або дозволу? Не біда: гра збережена у файлі, і показати її можна так само.</p>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Опис: 3 речення</th><th>Приклад</th></tr>
+        <tr><td>1. Що це за гра</td><td>«Паркур на острівцях високо в хмарах»</td></tr>
+        <tr><td>2. Що робити</td><td>«Збери 3 зірки, перестрибни червоні смуги й добіжи до фінішу»</td></tr>
+        <tr><td>3. Виклик гравцеві</td><td>«Встигнеш за 60 секунд?»</td></tr>
+      </table>
+      <table class="keys">
+        <tr><td><b>Назва</b></td><td>коротка й зрозуміла: «Хмарна стежка», а не «СУПЕР МЕГА OBBY OBBY 999»</td></tr>
+        <tr><td><b>Безпека</b></td><td>у назві й описі немає прізвища, школи, міста чи телефону</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pokaz" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 3 · Фінал · 30 хвилин</p>
+      <h2>Показ ігор</h2>
+      <p>Кожен має <b>2 хвилини</b>: хвилину розповідаєш, хвилину показуєш.</p>
+      <ol class="chips"><li>«Моя гра називається …»</li><li>«Гравець має …»</li><li>«Найважче було зробити …»</li><li>«Я пишаюся тим, що …»</li><li>Натисни <b>ГРАТИ</b> — або дай пограти глядачеві</li></ol>
+      <p class="note">Щось зламалося під час показу? Усміхнись і скажи: «Це баг, виправлю в наступній версії». Так буває й у великих студіях.</p>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Номінація</th><th>За що</th></tr>
+        <tr><td><b>Найкраща ідея</b></td><td>такого ще ніхто не вигадував</td></tr>
+        <tr><td><b>Найгарніший світ</b></td><td>хочеться роздивлятися</td></tr>
+        <tr><td><b>Найхитріший рівень</b></td><td>складно, але чесно</td></tr>
+        <tr><td><b>Ще разок!</b></td><td>гра, від якої не відірватися</td></tr>
+        <tr><td><b>Найкраща іконка</b></td><td>саме на неї хочеться натиснути</td></tr>
+      </table>
+      <p>Кожен голосує один раз у кожній номінації, але <b>не за себе</b>. Глядачі після показу кажуть одну річ, яка сподобалася.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dyplom" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Диплом розробника</h3>
+      <p>Ти пройшов усі 20 уроків. Впиши своє ім’я й назву гри — і забирай диплом!</p>
+      <form class="dip-form" id="dip-form">
+        <label>Ім’я<input id="dip-name" type="text" maxlength="28" placeholder="Твоє ім’я" autocomplete="off"></label>
+        <label>Назва гри<input id="dip-game" type="text" maxlength="28" placeholder="Назва твоєї гри" autocomplete="off"></label>
+        <button class="dip-btn" type="submit" id="dip-save">Завантажити диплом</button>
+      </form>
+      <p class="note">Ім’я нікуди не надсилається: диплом малює твій браузер.</p>
+    </div>
+    <div class="media">
+      <canvas id="dip" width="1400" height="900" role="img" aria-label="Диплом розробника ігор із твоїм іменем і назвою гри"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Натиснув «ГРАТИ», а раунд не починається</td><td><b>RemoteEvent</b> зветься <b>StartGame</b> і лежить у ReplicatedStorage; у GameKit новий рядок стоїть <b>перед</b> <code>while true do</code></td></tr>
+    <tr><td>Меню з’являється знову після кожного раунду</td><td>У <b>StartGui</b> і <b>KitGui</b> вимкни ResetOnSpawn</td></tr>
+    <tr><td>Раунд іде ще до кнопки</td><td>У GameKit немає рядка <code>OnServerEvent:Wait()</code></td></tr>
+    <tr><td>Камера дивиться в порожнечу</td><td>Зміни <b>center</b> на Position деталі посеред твого рівня</td></tr>
+    <tr><td>Немає звуку</td><td>Імена звуків точні: <b>Music</b>, <b>StarSound</b>, <b>WinSound</b>, <b>LoseSound</b>; увімкнено гучність комп’ютера</td></tr>
+    <tr><td>Конфеті не вилітає</td><td>ParticleEmitter зветься <b>Confetti</b> і лежить у ReplicatedStorage</td></tr>
+    <tr><td>Немає ні меню, ні таблички</td><td>Після іконки поверни <b>Enabled</b> ✓ у StartGui і KitGui</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Своя музика:</b> <b>Toolbox</b> → <b>Audio</b>, послухай і обери. Клацни мелодію правою → <b>Copy Asset ID</b> і впиши номер в AudioContent після <code>rbxassetid://</code></p>
+      <p><b>Свої кольори:</b> нехай меню й конфеті будуть у кольорах твого рівня</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Зірки крутяться.</b> StarterPlayerScripts → LocalScript <b>SpinStars</b></p>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-spin">Копіювати</button></div><pre><code>-- Зірки крутяться
+local CollectionService = game:GetService("CollectionService")
+while true do
+	for _, star in CollectionService:GetTagged("Star") do
+		star.CFrame *= CFrame.Angles(0, math.rad(2), 0)
+	end
+	task.wait()
+end</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Рекорд</b> для паркуру й збирача. KitGui → LocalScript <b>Best</b></p>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-best">Копіювати</button></div><pre><code>-- Особистий рекорд: скільки секунд лишилося
+local player = game.Players.LocalPlayer
+local result = script.Parent.ResultLabel
+local best = 0
+
+player:GetAttributeChangedSignal("Result"):Connect(function()
+	if player:GetAttribute("Result") == "win" then
+		best = math.max(best, workspace:GetAttribute("TimeLeft"))
+		task.wait(1)
+		result.Text = "Рекорд: ще " .. best .. " с у запасі!"
+	end
+end)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Курс завершено</p>
+      <h2>Твій шлях: 20 уроків</h2>
+      <p>На першому уроці ти ставив блоки на острові. А тепер у тебе є <b>власна гра</b> — від ідеї до релізу.</p>
+      <p><b>Що далі?</b></p>
+      <ol class="chips"><li>Додай до гри другий рівень</li><li>Збережи рекорд назавжди — згадай <a href="../urok-18/">урок 18</a></li><li>Зробіть гру вдвох: один будує, другий пише код</li><li>Ламай, пробуй, питай «а що, як?..»</li></ol>
+      <p class="big">Дякуємо за цей курс! Чекаємо на твої ігри</p>
+    </div>
+    <div class="media">
+      <table class="keys">
+        <tr><td><b>Будувати</b></td><td><a href="../urok-1/">1</a> · <a href="../urok-2/">2</a> · <a href="../urok-3/">3</a> · <a href="../urok-4/">4</a> — острови, замки, ландшафт, паркур</td></tr>
+        <tr><td><b>Програмувати</b></td><td><a href="../urok-5/">5</a> · <a href="../urok-6/">6</a> · <a href="../urok-7/">7</a> · <a href="../urok-8/">8</a> · <a href="../urok-9/">9</a> · <a href="../urok-10/">10</a> — змінні, події, цикли, умови, монети, теги</td></tr>
+        <tr><td><b>Оживляти</b></td><td><a href="../urok-11/">11</a> · <a href="../urok-12/">12</a> · <a href="../urok-13/">13</a> · <a href="../urok-14/">14</a> · <a href="../urok-15/">15</a> · <a href="../urok-16/">16</a> — інтерфейс, інструменти, магазин, атмосфера, NPC, вороги</td></tr>
+        <tr><td><b>Робити ігри</b></td><td><a href="../urok-17/">17</a> · <a href="../urok-18/">18</a> · <a href="../urok-19/">19</a> · 20 — раунди, збереження, гейм-дизайн, реліз</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 20, фінальний. Усі скрипти уроку перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+<script>
+// Диплом: малюється в браузері, нікуди не надсилається
+(function () {
+  var cv = document.getElementById("dip"), c = cv.getContext("2d");
+  var nameIn = document.getElementById("dip-name"), gameIn = document.getElementById("dip-game");
+  var W = cv.width, H = cv.height, display = "Rubik, Arial, sans-serif", body = "Nunito, Arial, sans-serif";
+  function text(s, y, size, color, weight, family) {
+    c.fillStyle = color; c.textAlign = "center"; c.textBaseline = "middle";
+    do { c.font = weight + " " + size + "px " + family; size -= 2; } while (c.measureText(s).width > W - 260 && size > 20);
+    c.fillText(s, W / 2, y);
+  }
+  function draw() {
+    c.fillStyle = "#171c3a"; c.fillRect(0, 0, W, H);
+    var dots = ["#ff5fa2", "#ffd73c", "#4fd8ff", "#7be07b", "#ff9a3c"], seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 170; i++) {
+      var x = rnd() * W, y = rnd() * H, r = 4 + rnd() * 9;
+      if (x > 95 && x < W - 95 && y > 95 && y < H - 95) continue;
+      c.fillStyle = dots[i % 5]; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    }
+    c.fillStyle = "#ffffff"; c.fillRect(80, 80, W - 160, H - 160);
+    c.strokeStyle = "#ffc93c"; c.lineWidth = 8; c.strokeRect(104, 104, W - 208, H - 208);
+    text("ДИПЛОМ", 205, 104, "#4a48c8", 700, display);
+    text("розробника ігор у Roblox Studio", 290, 38, "#3a4066", 700, body);
+    text(nameIn.value.trim() || "Твоє ім’я", 410, 84, "#1b2040", 700, display);
+    text("за успішне завершення курсу з 20 уроків і створення власної гри", 500, 34, "#3a4066", 400, body);
+    text("«" + (gameIn.value.trim() || "Назва твоєї гри") + "»", 590, 64, "#d9480f", 700, display);
+    text("код · дизайн рівнів · інтерфейс · звук · реліз", 672, 30, "#3a4066", 700, body);
+    text(new Date().toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }), 736, 28, "#6a7096", 400, body);
+  }
+  nameIn.addEventListener("input", draw); gameIn.addEventListener("input", draw);
+  document.getElementById("dip-form").addEventListener("submit", function (e) {
+    e.preventDefault(); draw();
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "dyplom-roblox.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
+  });
+  draw();
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load("700 40px Rubik", "Диплом"), document.fonts.load("700 40px Nunito", "Диплом"), document.fonts.load("400 40px Nunito", "Диплом")]).then(draw, draw);
+  }
+})();
+</script>
+</body>
+</html>
