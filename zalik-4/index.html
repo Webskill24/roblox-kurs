@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Залікова робота 4. Нічна варта</title>
+<meta name="description" content="Залікова робота 4 курсу Roblox Studio для 5–6 класу: гра «Нічна варта» за матеріалом уроків 1–20. Покрокові інструкції, код і критерії оцінювання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>.num { white-space: nowrap; } .block.accent a { color: #fff; }</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Залікова робота 4 з 4 · Уроки 16–20 · Roblox Studio</p>
+    <h1>Залік 4: «Нічна варта»</h1>
+    <p class="lead">Меню, раунди, зомбі, кристали й збереження — фінальна гра з усього, що було на 20 уроках. <b>Нічого нового вчити не треба.</b></p>
+    <ul class="meta">
+      <li>2 години</li><li>повторення 5 хв</li><li>практика 105 хв</li><li>здача 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст залікової роботи">
+  <p class="side-title">Залікова робота 4</p>
+  <p class="side-group">Завдання</p>
+  <a href="#gra">Що будуємо</a>
+  <a href="#povtor">Повторення</a>
+  <a href="#plan">План</a>
+  <p class="side-group">Практика</p>
+  <a href="#krok-1">Крок 1 · Замок</a>
+  <a href="#krok-2">Крок 2 · Теги</a>
+  <a href="#krok-3">Крок 3 · Зомбі</a>
+  <a href="#krok-3b">Погоня</a>
+  <a href="#krok-4">Крок 4 · Рушій</a>
+  <a href="#krok-4a">Що роблять теги</a>
+  <a href="#krok-4b">Раунди</a>
+  <a href="#krok-5">Крок 5 · Табличка</a>
+  <a href="#krok-6">Крок 6 · Меню</a>
+  <a href="#krok-7">Крок 7 · Ефекти</a>
+  <a href="#krok-7b">Скрипт ефектів</a>
+  <a href="#krok-8">Крок 8 · Збереження</a>
+  <a href="#krok-9">Крок 9 · Здача</a>
+  <p class="side-group">Підсумок</p>
+  <a href="#otsinka">Бали</a>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<section id="gra" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Твоє завдання</p>
+<h2>Що будуємо</h2>
+<p class="big">Фінальна гра курсу: усе, що ти вмієш після 20 уроків. <span class="hl">Нових команд немає!</span></p>
+<p>Ніч. Старий замок. Кожні 15 секунд з могил встають зомбі. Збери 6 кристалів, відчини портал і втечи за 90 секунд.</p>
+<table class="keys"><tr><td><b>Меню</b></td><td>камера облітає замок, кнопка «ГРАТИ»</td></tr><tr><td><b>Раунд</b></td><td>90 секунд, 6 кристалів, портал</td></tr><tr><td><b>Небезпеки</b></td><td>лава й зомбі, що шукають шлях</td></tr><tr><td><b>Фінал</b></td><td>конфеті, звуки й скарбничка, що зберігається</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Уся гра від меню до перемоги</figcaption><img src="media/FULL.gif" alt="Камера облітає нічний замок, гравець натискає ГРАТИ, збирає кристали, тікає від зомбі й забігає в портал — летять конфеті" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section id="povtor" class="block accent">
+  <div class="two">
+    <div class="text">
+<h3>Повторення за 5 хвилин</h3>
+<p>Кожна частина гри — з уроку, який ти вже пройшов:</p>
+<table class="keys"><tr><td><a href="../urok-10/">урок 10</a></td><td>теги</td></tr><tr><td><a href="../urok-16/">урок 16</a></td><td>зомбі, що шукає шлях</td></tr><tr><td><a href="../urok-17/">урок 17</a></td><td>раунди, цикл гри, функції</td></tr><tr><td><a href="../urok-18/">урок 18</a></td><td>збереження в DataStore</td></tr><tr><td><a href="../urok-19/">урок 19</a></td><td>рушій: теги, <code>onTouch</code>, налаштування</td></tr><tr><td><a href="../urok-20/">урок 20</a></td><td>меню, звуки, конфеті</td></tr></table>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Рядок коду</th><th>Що робить</th></tr><tr><td><code>onTouch("Crystal", …)</code></td><td>наша функція: торкнувся деталі з тегом — зроби це</td></tr><tr><td><code>zombie:Clone()</code></td><td>копія зомбі зі складу</td></tr><tr><td><code>path:ComputeAsync(…)</code></td><td>знайди шлях в обхід стін</td></tr><tr><td><code>player:SetAttribute("Result", "win")</code></td><td>запам’ятати результат</td></tr><tr><td><code>store:SetAsync(key, crystals, …)</code></td><td>зберегти число назавжди</td></tr><tr><td><code>pcall(function() … end)</code></td><td>спробуй, а якщо помилка — не зламайся</td></tr><tr><td><code>StartGame:FireServer()</code></td><td>клієнт каже серверу: «Починай!»</td></tr></table><p class="callout info">Можеш відкрити свою гру з уроку 19 чи 20 і <b>копіювати з неї</b> готові частини.</p>
+    </div>
+  </div>
+</section>
+<section id="plan" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Практика</p>
+<h2>План на 2 години</h2>
+<table class="props"><tr><th>Крок</th><th>Хвилин</th></tr><tr><td>Повторення</td><td class="num">5</td></tr><tr><td>1. Замок уночі</td><td class="num">15</td></tr><tr><td>2. Предмети й теги</td><td class="num">15</td></tr><tr><td>3. Зомбі</td><td class="num">15</td></tr><tr><td>4. Рушій гри</td><td class="num">20</td></tr><tr><td>5. Табличка</td><td class="num">10</td></tr><tr><td>6. Стартовий екран</td><td class="num">10</td></tr><tr><td>7. Звуки й ефекти</td><td class="num">10</td></tr><tr><td>8. Збереження</td><td class="num">10</td></tr><tr><td>9. Перевірка й здача</td><td class="num">10</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Замок згори: стіни, руїни, кристали, лава й портал</figcaption><img src="media/OVER.jpg" alt="Вигляд згори на нічний замок: чотири вежі, руїни всередині, блакитні кристали, помаранчева лава, портал у дальньому кінці" loading="lazy"></figure><p class="note">Не встигаєш? Обов’язкові кроки <b>1–5</b> і <b>9</b>. Меню, звуки й збереження додаси, якщо лишиться час.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 1 з 9 · 15 хв · будівництво</p>
+<h3>Замок уночі</h3>
+<ol class="chips"><li><b>New → Baseplate</b>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, назва <b>Zalik4</b></li><li><b>Baseplate</b>: Size <b>120, 4, 130</b>, Position <b>0, -2, 0</b>, Slate, видали Texture</li><li><b>SpawnLocation</b> — Position <b>0, 0.5, 52</b></li><li>Folder <b>Castle</b>: стіни й руїни з таблиці, Brick, Anchored ✓</li><li>4 вежі по кутах: Cylinder <b>20, 12, 12</b> стоячи</li><li>8 смолоскипів: стовпчик + кубик Neon з <b>PointLight</b> (Range <b>34</b>)</li><li><b>Lighting → ClockTime 0.5</b></li></ol><p class="callout warn">Спершу постав усе <b>вдень</b> (ClockTime 14), а ніч увімкни наприкінці кроку.</p>
+<p class="note">Згадай: <a href="../urok-14/">урок 14</a> і <a href="../urok-16/">урок 16</a></p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Що</th><th>Size</th><th>Position</th></tr><tr><td>Стіна спереду й ззаду</td><td class="num">120, 14, 3</td><td>0, 7, 64 і 0, 7, -64</td></tr><tr><td>Стіни збоку</td><td class="num">3, 14, 130</td><td>-59, 7, 0 і 59, 7, 0</td></tr><tr><td>Руїни біля старту</td><td class="num">34, 8, 3</td><td>-28, 4, 26 і 28, 4, 26</td></tr><tr><td>Руїна посередині</td><td class="num">40, 8, 3</td><td class="num">0, 4, 4</td></tr><tr><td>Руїни збоку</td><td class="num">3, 8, 30</td><td>-34, 4, -20 і 34, 4, -20</td></tr><tr><td>Руїна біля порталу</td><td class="num">36, 8, 3</td><td class="num">0, 4, -30</td></tr></table><p class="callout info">Руїни — це лабіринт. Без них не видно, як зомбі <b>обходить</b> перешкоди.</p><figure class="shot"><figcaption>Порядок у Workspace</figcaption><img src="media/EX_ALL.png" alt="Explorer: папки Castle, Crystals, Graves, Zombies і SpawnLocation" loading="lazy" style="width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-2" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 2 з 9 · 15 хв · Script + 4 теги</p>
+<h3>Предмети й теги</h3>
+<ol class="chips"><li>Folder <b>Crystals</b>, у ній <b>Crystal</b>: <b>1.8, 3.6, 1.8</b>, Neon, блакитний, усередині <b>PointLight</b></li><li>Tags → <b>+</b> → <b>Crystal</b>. Потім <kbd>Ctrl</kbd> + <kbd>D</kbd> — усього <b>8</b>, Y = <b>3.4</b></li><li>3 деталі <b>Lava</b>: Neon, помаранчеві, тег <b>Danger</b></li><li>2 деталі <b>BoostPad</b>: зелені, тег <b>Boost</b></li><li><b>Portal</b>: <b>9, 10, 1</b>, Neon, фіолетовий, CanCollide ☐, тег <b>Finish</b></li></ol><table class="props"><tr><th>Тег</th><th>Size</th><th>Position</th></tr><tr><td>Danger</td><td class="num">16, 0.6, 8</td><td class="num">-14, 0.1, -44</td></tr><tr><td>Danger</td><td class="num">12, 0.6, 8</td><td class="num">20, 0.1, -44</td></tr><tr><td>Danger</td><td class="num">8, 0.6, 12</td><td class="num">-22, 0.1, 8</td></tr><tr><td>Boost × 2</td><td class="num">7, 0.6, 9</td><td>-50, 0.1, 26 і 50, 0.1, 26</td></tr><tr><td>Finish</td><td class="num">9, 10, 1</td><td class="num">0, 5, -60</td></tr></table>
+<p class="note">Згадай: <a href="../urok-10/">урок 10</a> і <a href="../urok-19/">урок 19</a></p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Кристал</th><th>Position</th></tr><tr><td>1 і 2</td><td>-28, 3.4, 36 і 28, 3.4, 36</td></tr><tr><td>3 і 4</td><td>-46, 3.4, 0 і 46, 3.4, 0</td></tr><tr><td>5 і 6</td><td>-46, 3.4, -44 і 46, 3.4, -44</td></tr><tr><td>7 і 8</td><td>0, 3.4, 16 і 0, 3.4, -14</td></tr></table><p class="callout warn">Усі кристали: Anchored ✓, <b>CanCollide</b> ☐. Тег пиши з великої літери.</p><div class="code"><div class="code-bar"><span>ServerScriptService → Script SpinCrystals</span><button class="copy" type="button" id="copy-1">Копіювати</button></div><pre><code>-- Кристали крутяться
+local CollectionService = game:GetService("CollectionService")
+while true do
+	for _, crystal in CollectionService:GetTagged("Crystal") do
+		crystal.CFrame *= CFrame.Angles(0, math.rad(2), 0)
+	end
+	task.wait()
+end</code></pre></div><ul class="explain"><li>один скрипт крутить <b>усі</b> деталі з тегом Crystal</li><li>копіюєш деталь — копіюється і світло, і тег</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 3 з 9 · 15 хв · Script, частина 1</p>
+<h3>Зомбі</h3>
+<ol class="chips"><li><b>Avatar → Rig Builder → R15 → Block Avatar</b>, модель <b>Rig</b> → <b>Zombie</b></li><li><b>Body Colors</b>: голова й руки зелені, тулуб фіолетовий</li><li>Humanoid: WalkSpeed <b>10</b>, DisplayDistanceType <b>None</b>. HumanoidRootPart → Anchored ☐</li><li><b>Zombie → + → Script → ZombieAI</b>: частина 1, під нею — частина 2</li><li>Перетягни <b>Zombie</b> у <b>ServerStorage</b></li><li>У Workspace: Folder <b>Graves</b> з 4 могилами <b>4, 0.6, 7</b> і порожня Folder <b>Zombies</b></li></ol><p class="note">Могили: <b>-52, 0.3, -56</b> · <b>52, 0.3, -56</b> · <b>-24, 0.3, -20</b> · <b>24, 0.3, -20</b></p>
+<p class="note">Згадай: <a href="../urok-16/">урок 16</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script ZombieAI · частина 1</span><button class="copy" type="button" id="copy-2">Копіювати</button></div><pre><code>-- Зомбі: шукає найближчого гравця, обходить перешкоди й кусає
+local PathfindingService = game:GetService("PathfindingService")
+local zombie = script.Parent
+local hum = zombie.Humanoid
+local root = zombie.HumanoidRootPart
+root:SetNetworkOwner(nil)
+
+local walk = Instance.new("Animation")
+walk.AnimationId = "rbxassetid://616168032"
+hum.Animator:LoadAnimation(walk):Play()
+
+local function findTarget()
+	local nearest = nil
+	local bestDistance = 100
+	for _, player in game.Players:GetPlayers() do
+		local char = player.Character
+		if char and char:FindFirstChild("HumanoidRootPart") and char.Humanoid.Health &gt; 0 then
+			local distance = (char.HumanoidRootPart.Position - root.Position).Magnitude
+			if distance &lt; bestDistance then
+				nearest = char
+				bestDistance = distance
+			end
+		end
+	end
+	return nearest, bestDistance
+end</code></pre></div><ul class="explain"><li><code>findTarget()</code> — повертає найближчого живого гравця й відстань до нього</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-3b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 3 з 9 · продовження · частина 2</p>
+<h3>Зомбі: погоня</h3>
+<ol class="chips"><li>Встав <b>частину 2</b> у кінець скрипту ZombieAI</li><li>Перевір: перетягни <b>копію</b> Zombie у Workspace, <kbd>F5</kbd></li><li>Потім копію видали</li></ol><ul class="explain"><li><code>distance &lt; 4</code> — поруч: мінус 20 здоров’я, пауза 1 секунда</li><li><code>path:ComputeAsync</code> — рахуємо шлях в обхід стін</li><li><code>points[3]</code> — ідемо до найближчої точки шляху</li><li>шляху немає — ідемо просто до гравця</li></ul><figure class="shot"><figcaption>Зомбі женеться за гравцем</figcaption><img src="media/ZOMBIE.gif" alt="Зелений зомбі йде за гравцем нічним замком, гравець тікає між руїнами й збирає кристал" loading="lazy" style="max-height:330px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-16/">урок 16</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script ZombieAI · частина 2</span><button class="copy" type="button" id="copy-3">Копіювати</button></div><pre><code>local path = PathfindingService:CreatePath({AgentCanJump = false})
+while hum.Health &gt; 0 do
+	local target, distance = findTarget()
+	if target and distance &lt; 4 then
+		target.Humanoid:TakeDamage(20)
+		task.wait(1)
+	elseif target then
+		local goal = target.HumanoidRootPart.Position
+		path:ComputeAsync(root.Position, goal)
+		if path.Status == Enum.PathStatus.Success then
+			local points = path:GetWaypoints()
+			local point = points[3] or points[#points]
+			hum:MoveTo(point.Position)
+		else
+			hum:MoveTo(goal)
+		end
+	end
+	task.wait(0.3)
+end</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 4 з 9 · 20 хв · Script, частина 1</p>
+<h3>Рушій гри: налаштування й теги</h3>
+<ol class="chips"><li><b>ReplicatedStorage → + → RemoteEvent → StartGame</b></li><li><b>ServerScriptService → + → Script → Game</b></li><li>Видали print, встав частину 1</li></ol><ul class="explain"><li><code>onTouch(tag, action)</code> — функція з уроку 19: який тег і що зробити</li><li><code>Result == ""</code> — гравець ще грає</li><li>три числа вгорі — налаштування: час, ціль і як часто приходять зомбі</li></ul><p class="callout info">Уся гра — один скрипт із 4 частин. Вставляй їх по черзі, нічого не пропускаючи.</p>
+<p class="note">Згадай: <a href="../urok-19/">урок 19</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Game · частина 1</span><button class="copy" type="button" id="copy-4">Копіювати</button></div><pre><code>-- Нічна варта: теги, раунди, зомбі й кристали
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local zombie = game.ServerStorage.Zombie
+local graves = workspace.Graves:GetChildren()
+local zombies = workspace.Zombies
+
+-- НАЛАШТУВАННЯ: міняй тут!
+local GAME_TIME = 90    -- секунд на раунд
+local GOAL = 6          -- скільки кристалів відчиняють портал
+local ZOMBIE_EVERY = 15 -- новий зомбі кожні 15 секунд
+
+workspace:SetAttribute("Goal", GOAL)
+
+local function onTouch(tag, action)
+	for _, part in CollectionService:GetTagged(tag) do
+		part.Touched:Connect(function(hit)
+			local player = Players:GetPlayerFromCharacter(hit.Parent)
+			if player and player:GetAttribute("Result") == "" then
+				action(player, part, hit.Parent.Humanoid)
+			end
+		end)
+	end
+end</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-4a" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 4 з 9 · продовження · частина 2</p>
+<h3>Рушій гри: що робить кожен тег</h3>
+<ol class="chips"><li>Встав <b>частину 2</b> під частиною 1</li></ol><table class="props"><tr><th>Тег</th><th>Що стається</th></tr><tr><td>Crystal</td><td>кристал зникає, лічильник +1</td></tr><tr><td>Danger</td><td>гравець гине</td></tr><tr><td>Boost</td><td>3 секунди швидкого бігу</td></tr><tr><td>Finish</td><td>кристалів досить? Перемога!</td></tr></table><ul class="explain"><li>кристал рахуємо, лише поки він видимий</li><li>портал перевіряє: чи зібрано <b>6</b>? Так — перемога, і кристали йдуть у скарбничку</li></ul>
+<p class="note">Згадай: <a href="../urok-19/">урок 19</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Game · частина 2</span><button class="copy" type="button" id="copy-5">Копіювати</button></div><pre><code>onTouch("Crystal", function(player, part)
+	if part.Transparency == 0 then
+		part.Transparency = 1
+		part.PointLight.Enabled = false
+		player:SetAttribute("Found", player:GetAttribute("Found") + 1)
+	end
+end)
+
+onTouch("Danger", function(player, part, humanoid)
+	humanoid.Health = 0
+end)
+
+onTouch("Boost", function(player, part, humanoid)
+	humanoid.WalkSpeed = 32
+	task.wait(3)
+	humanoid.WalkSpeed = 16
+end)
+
+onTouch("Finish", function(player)
+	local found = player:GetAttribute("Found")
+	local bank = player:GetAttribute("Crystals")
+	if found &gt;= GOAL then
+		player:SetAttribute("Result", "win")
+		if bank then
+			player:SetAttribute("Crystals", bank + found)
+		end
+	end
+end)</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-4b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 4 з 9 · продовження · частини 3 і 4</p>
+<h3>Рушій гри: зомбі й раунди</h3>
+<ol class="chips"><li>Встав <b>частину 3</b> і <b>частину 4</b> у кінець скрипту Game</li></ol><div class="code"><div class="code-bar"><span>Script Game · частина 3</span><button class="copy" type="button" id="copy-6">Копіювати</button></div><pre><code>local function spawnZombie()
+	local grave = graves[math.random(#graves)]
+	local newZombie = zombie:Clone()
+	newZombie:PivotTo(grave.CFrame + Vector3.new(0, 3, 0))
+	newZombie.Parent = zombies
+end
+
+local function everyoneDone()
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Result") == "" then
+			return false
+		end
+	end
+	return true
+end
+
+local function startRound()
+	for _, crystal in CollectionService:GetTagged("Crystal") do
+		crystal.Transparency = 0
+		crystal.PointLight.Enabled = true
+	end
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("Found", 0)
+		player:SetAttribute("Result", "")
+		player:LoadCharacterAsync()
+	end
+end</code></pre></div>
+<p class="note">Згадай: <a href="../urok-16/">урок 16</a> і <a href="../urok-17/">урок 17</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Game · частина 4</span><button class="copy" type="button" id="copy-7">Копіювати</button></div><pre><code>-- Чекаємо, поки хтось натисне «ГРАТИ»
+game.ReplicatedStorage.StartGame.OnServerEvent:Wait()
+
+while true do
+	startRound()
+	for t = GAME_TIME, 1, -1 do
+		workspace:SetAttribute("TimeLeft", t)
+		if t % ZOMBIE_EVERY == 0 then
+			spawnZombie()
+		end
+		task.wait(1)
+		if everyoneDone() then
+			break
+		end
+	end
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Result") == "" then
+			player:SetAttribute("Result", "lose")
+		end
+	end
+	zombies:ClearAllChildren()
+	task.wait(5)
+end</code></pre></div><ul class="explain"><li><code>graves[math.random(#graves)]</code> — випадкова могила</li><li><code>everyoneDone()</code> — чи всі вже закінчили раунд</li><li><code>t % ZOMBIE_EVERY == 0</code> — час ділиться на 15: новий зомбі</li><li><code>ClearAllChildren()</code> — після раунду зомбі зникають</li></ul><figure class="shot"><figcaption>Скрипти на сервері</figcaption><img src="media/EX_SSS.png" alt="Explorer: у ServerScriptService — Game, SaveCrystals, SpinCrystals" loading="lazy" style="width:auto;max-height:110px"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-5" class="block step">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 9 · 10 хв · LocalScript</p>
+<h3>Табличка</h3>
+<ol class="chips"><li><b>StarterGui → ScreenGui → KitGui</b>, ResetOnSpawn ☐</li><li>Додай 3 <b>TextLabel</b> з таблиці: темний фон, TextScaled ✓, UICorner</li><li><b>KitGui → + → LocalScript → KitHUD</b></li></ol><table class="props"><tr><th>Назва</th><th>AnchorPoint</th><th>Position</th><th>Size</th></tr><tr><td><b>InfoLabel</b></td><td class="num">0.5, 0</td><td>{0.5, 0}, {0, 14}</td><td>{0, 420}, {0, 54}</td></tr><tr><td><b>BankLabel</b></td><td class="num">0, 1</td><td>{0, 24}, {1, -24}</td><td>{0, 250}, {0, 48}</td></tr><tr><td><b>ResultLabel</b></td><td class="num">0.5, 0.5</td><td>{0.5, 0}, {0.4, 0}</td><td>{0, 460}, {0, 100}</td></tr></table><p class="note">У <b>ResultLabel</b> зніми Visible ☐ — скрипт покаже його сам.</p><p class="callout warn">Поки немає меню, гра чекає на кнопку. Перевіримо все разом після кроку 6.</p>
+<p class="note">Згадай: <a href="../urok-11/">урок 11</a> і <a href="../urok-19/">урок 19</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>LocalScript KitHUD</span><button class="copy" type="button" id="copy-8">Копіювати</button></div><pre><code>-- Табличка: час, кристали, скарбничка й результат
+local player = game.Players.LocalPlayer
+local info = script.Parent.InfoLabel
+local bank = script.Parent.BankLabel
+local result = script.Parent.ResultLabel
+
+local function update()
+	local time = workspace:GetAttribute("TimeLeft") or 0
+	local goal = workspace:GetAttribute("Goal") or 0
+	local found = player:GetAttribute("Found") or 0
+	info.Text = "Час: " .. time .. "   Кристали: " .. found .. "/" .. goal
+	bank.Text = "У скарбничці: " .. (player:GetAttribute("Crystals") or 0)
+	local r = player:GetAttribute("Result")
+	result.Visible = r == "win" or r == "lose"
+	result.Text = if r == "win" then "Перемога!" else "Спробуй ще раз"
+end
+
+workspace.AttributeChanged:Connect(update)
+player.AttributeChanged:Connect(update)
+update()</code></pre></div><ul class="explain"><li><code>or 0</code> — якщо атрибута ще немає, покажи 0</li><li><code>if … then … else</code> в одному рядку — вибираємо, який текст показати</li><li><code>AttributeChanged</code> — щось змінилося, онови табличку</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 6 з 9 · 10 хв · LocalScript</p>
+<h3>Стартовий екран</h3>
+<ol class="chips"><li><b>StarterGui → ScreenGui → StartGui</b>: ResetOnSpawn ☐, IgnoreGuiInset ✓, DisplayOrder <b>10</b></li><li>У ньому <b>Frame → Menu</b>: Size <b>{1, 0}, {1, 0}</b>, темний, Transparency <b>0.6</b></li><li>У Menu: <b>TextLabel → Title</b> і <b>TextButton → PlayButton</b></li><li><b>StartGui → + → LocalScript → StartMenu</b></li></ol><table class="props"><tr><th>Назва</th><th>Position</th><th>Size</th></tr><tr><td><b>Title</b></td><td>{0.5, 0}, {0.3, 0}</td><td>{0, 560}, {0, 110}</td></tr><tr><td><b>PlayButton</b></td><td>{0.5, 0}, {0.6, 0}</td><td>{0, 280}, {0, 84}</td></tr></table><p class="note">В обох AnchorPoint <b>0.5, 0.5</b>. Скрипт умикає музику — тож спершу зроби перший пункт кроку 7.</p><figure class="shot"><figcaption>Камера облітає замок</figcaption><img src="media/MENU.gif" alt="Стартовий екран НІЧНА ВАРТА, камера літає навколо замку, гравець натискає ГРАТИ" loading="lazy" style="max-height:215px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-20/">урок 20</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>LocalScript StartMenu</span><button class="copy" type="button" id="copy-9">Копіювати</button></div><pre><code>-- Стартовий екран: камера облітає замок, поки не натиснуть «ГРАТИ»
+local menu = script.Parent.Menu
+local hud = script.Parent.Parent:WaitForChild("KitGui")
+local camera = workspace.CurrentCamera
+local center = Vector3.new(0, 4, 0)  -- середина твого рівня
+local angle = 1
+
+hud.Enabled = false
+
+local flight = game:GetService("RunService").RenderStepped:Connect(function(dt)
+	angle += dt * 0.2
+	local offset = Vector3.new(math.cos(angle) * 60, 35, math.sin(angle) * 60)
+	camera.CameraType = Enum.CameraType.Scriptable
+	camera.CFrame = CFrame.lookAt(center + offset, center)
+end)
+
+menu.PlayButton.Activated:Connect(function()
+	flight:Disconnect()
+	camera.CameraType = Enum.CameraType.Custom
+	menu.Visible = false
+	hud.Enabled = true
+	game.SoundService.Music:Play()
+	game.ReplicatedStorage.StartGame:FireServer()
+end)</code></pre></div><ul class="explain"><li><code>cos</code> і <code>sin</code> ведуть камеру по колу</li><li><code>flight:Disconnect()</code> — зупинити політ</li><li><code>StartGame:FireServer()</code> — сервер починає раунд</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 7 з 9 · 10 хв · звуки</p>
+<h3>Звуки й ефекти</h3>
+<ol class="chips"><li><b>SoundService → + → Sound</b> × 4 — назви й номери в таблиці</li><li><b>ReplicatedStorage → ParticleEmitter → Confetti</b>, Enabled ☐</li></ol><p class="note">Confetti налаштуй, як в уроці 20: Speed 10, 22 · SpreadAngle 40, 40 · Acceleration 0, -20, 0. Або скопіюй його зі своєї гри.</p><figure class="shot"><figcaption>Чотири звуки в SoundService</figcaption><img src="media/EX_SOUND.png" alt="Explorer: у SoundService — CrystalSound, LoseSound, Music, WinSound" loading="lazy" style="width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-20/">урок 20</a></p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Sound</th><th>Номер звуку</th><th>Volume</th></tr><tr><td><b>Music</b>, Looped ✓</td><td><code>rbxassetid://1839048285</code></td><td class="num">0.3</td></tr><tr><td><b>CrystalSound</b></td><td><code>rbxasset://sounds/electronicpingshort.wav</code></td><td class="num">0.7</td></tr><tr><td><b>WinSound</b></td><td><code>rbxasset://sounds/victory.wav</code></td><td class="num">0.7</td></tr><tr><td><b>LoseSound</b></td><td><code>rbxasset://sounds/bass.wav</code></td><td class="num">0.7</td></tr></table><figure class="shot"><figcaption>Портал, конфеті, перемога</figcaption><img src="media/WIN.gif" alt="Гравець забігає у фіолетовий портал, летять конфеті, з’являється напис Перемога" loading="lazy" style="max-height:380px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-7b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 7 з 9 · продовження · LocalScript</p>
+<h3>Скрипт ефектів</h3>
+<ol class="chips"><li><b>KitGui → + → LocalScript → Effects</b></li><li>Встав код</li></ol><ul class="explain"><li>змінився <code>Found</code> — дзвін, змінився <code>Result</code> — фанфари або «бум»</li><li><code>Emit(40)</code> — 40 конфетинок кожного кольору</li><li><code>FieldOfView</code> 50 → 70 — камера «підстрибує»</li></ul>
+<p class="note">Згадай: <a href="../urok-20/">урок 20</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>LocalScript Effects</span><button class="copy" type="button" id="copy-10">Копіювати</button></div><pre><code>-- Ефекти: звуки, конфеті й поштовх камери
+local TweenService = game:GetService("TweenService")
+local sounds = game:GetService("SoundService")
+local player = game.Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local colors = {"Hot pink", "New Yeller", "Cyan", "Lime green", "Deep orange"}
+
+player:GetAttributeChangedSignal("Found"):Connect(function()
+	if player:GetAttribute("Found") &gt; 0 then
+		sounds.CrystalSound:Play()
+	end
+end)
+
+player:GetAttributeChangedSignal("Result"):Connect(function()
+	local result = player:GetAttribute("Result")
+	if result == "win" then
+		sounds.WinSound:Play()
+		for _, color in colors do
+			local confetti = game.ReplicatedStorage.Confetti:Clone()
+			confetti.Color = ColorSequence.new(BrickColor.new(color).Color)
+			confetti.Parent = player.Character.HumanoidRootPart
+			confetti:Emit(40)
+		end
+		camera.FieldOfView = 50
+		TweenService:Create(camera, TweenInfo.new(0.8), {FieldOfView = 70}):Play()
+	elseif result == "lose" then
+		sounds.LoseSound:Play()
+	end
+end)</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-8" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 8 з 9 · 10 хв · Script</p>
+<h3>Скарбничка, що не зникає</h3>
+<ol class="chips"><li><b>File → Publish</b>, назва <b>Нічна варта</b>, <b>Save</b>. Гра приватна</li><li><b>File → Experience Settings → Security</b> → Enable Studio Access to API Services ✓</li><li><b>ServerScriptService → + → Script → SaveCrystals</b></li><li>Встав частину 1, під нею — частину 2</li></ol><div class="code"><div class="code-bar"><span>Script SaveCrystals · частина 1</span><button class="copy" type="button" id="copy-11">Копіювати</button></div><pre><code>-- Збереження: кристали не зникають, коли виходиш з гри
+local DataStoreService = game:GetService("DataStoreService")
+local store = DataStoreService:GetDataStore("PlayerData")
+
+local function load(player)
+	local key = "User_" .. player.UserId
+	local ok, saved = pcall(function()
+		return store:GetAsync(key)
+	end)
+	if ok then
+		player:SetAttribute("Crystals", saved or 0)
+	else
+		warn("Не вдалося завантажити: " .. tostring(saved))
+	end
+end</code></pre></div>
+<p class="note">Згадай: <a href="../urok-18/">урок 18</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script SaveCrystals · частина 2</span><button class="copy" type="button" id="copy-12">Копіювати</button></div><pre><code>local function save(player)
+	local crystals = player:GetAttribute("Crystals")
+	if crystals == nil then
+		return
+	end
+	local key = "User_" .. player.UserId
+	local ok, err = pcall(function()
+		store:SetAsync(key, crystals, {player.UserId})
+	end)
+	if not ok then
+		warn("Не вдалося зберегти: " .. tostring(err))
+	end
+end
+
+game.Players.PlayerAdded:Connect(load)
+game.Players.PlayerRemoving:Connect(save)
+game:BindToClose(function()
+	for _, player in game.Players:GetPlayers() do
+		save(player)
+	end
+end)</code></pre></div><ul class="explain"><li><code>"User_" .. player.UserId</code> — у кожного гравця своя комірка</li><li><code>crystals == nil</code> — дані не завантажились: нічого не зберігаємо, щоб не стерти старе</li><li><code>BindToClose</code> — зберегти всіх, коли сервер вимикається</li></ul><p class="callout warn">Не можна публікувати? Пропусти публікацію. Гра працюватиме, лише скарбничка лишиться на нулі.</p><p class="callout info">Перевір: виграй раунд, зупини гру, запусти знову — число внизу ліворуч має лишитися.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-9" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 9 з 9 · 10 хв · здача</p>
+<h3>Перевір і здай</h3>
+<ul class="check"><li>Камера облітає замок, «ГРАТИ» запускає раунд</li><li>Час іде, кристали рахуються й дзвенять</li><li>Зомбі з’являються щокілька секунд і обходять стіни</li><li>Лава вбиває, зелена плита прискорює</li><li>Портал не пускає, поки кристалів менше ніж 6</li><li>Перемога: фанфари, конфеті, напис</li><li>Програш: «Спробуй ще раз»</li><li>Після раунду починається новий</li></ul><ol class="chips"><li><kbd>F5</kbd> — один раз <b>виграй</b> і один раз <b>програй</b></li><li>Дай зіграти другові</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, поклич учителя</li></ol>
+
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Готова гра</figcaption><img src="media/MENU.jpg" alt="Стартовий екран НІЧНА ВАРТА із зеленою кнопкою ГРАТИ на тлі нічного замку" loading="lazy" style="max-height:430px;width:auto"></figure><p class="callout info"><b>Розкажи вчителеві</b>, що станеться в грі, якщо змінити <code>GAME_TIME</code>, <code>GOAL</code> і <code>ZOMBIE_EVERY</code>.</p>
+    </div>
+  </div>
+</section>
+<section id="otsinka" class="block accent">
+  <p class="eyebrow">Оцінювання</p>
+  <h2>12 балів: за що їх дають</h2>
+  <table class="props"><tr><th>Що перевіряємо</th><th>Балів</th></tr><tr><td>Замок, світло й ніч</td><td class="num">1</td></tr><tr><td>Кристали, лава, прискорювач і портал з тегами</td><td class="num">2</td></tr><tr><td>Зомбі шукає шлях і кусає</td><td class="num">2</td></tr><tr><td>Раунд: час, перемога, програш, новий раунд</td><td class="num">2</td></tr><tr><td>Табличка</td><td class="num">1</td></tr><tr><td>Стартовий екран</td><td class="num">1</td></tr><tr><td>Звуки й конфеті</td><td class="num">1</td></tr><tr><td>Скарбничка зберігається</td><td class="num">1</td></tr><tr><td>Пояснив налаштування своїми словами</td><td class="num">1</td></tr></table>
+  <p class="note">Кожна частина оцінюється окремо. Гру не можна публікувати? Бал за збереження дають за правильно вставлений скрипт.</p>
+</section>
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props"><tr><th>Проблема</th><th>Що зробити</th></tr><tr><td>Після «ГРАТИ» нічого не відбувається</td><td><b>StartGame</b> — RemoteEvent у ReplicatedStorage, назва точна</td></tr><tr><td>Камера не літає</td><td>Скрипт <b>StartMenu</b> — LocalScript у <b>StartGui</b>, поруч із Menu</td></tr><tr><td>Кристал не рахується</td><td>Тег <b>Crystal</b>, усередині є <b>PointLight</b>, Transparency 0</td></tr><tr><td>Зомбі стоїть на місці</td><td>HumanoidRootPart → Anchored ☐</td></tr><tr><td>Зомбі не з’являються</td><td><b>Zombie</b> — у ServerStorage, <b>Graves</b> і <b>Zombies</b> — у Workspace</td></tr><tr><td>Немає звуку</td><td>Назви в SoundService: Music, CrystalSound, WinSound, LoseSound</td></tr><tr><td>В Output жовте «Не вдалося завантажити»</td><td>Гра не опублікована або не ввімкнено доступ до API Services</td></tr></table>
+</section>
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики — теж лише з вивченого</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p><p><b>Своя складність:</b> зміни три числа вгорі Game: легко, нормально, жах</p><p><b>Твій замок:</b> інші кольори, назва й музика</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p><p><b>Швидкі зомбі:</b> у spawnZombie додай рядок <code>newZombie.Humanoid.WalkSpeed = math.random(8, 14)</code></p><p><b>Тривога:</b> останні 10 секунд табличка червона — бонус уроку 11</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p><p><b>Рідкісний кристал</b> з власним тегом <b>Ruby</b>: одразу +3. Скопіюй блок onTouch("Crystal"…)</p><p><b>Крамниця</b> за кристали зі скарбнички — урок 13</p></div>
+  </div>
+</section>
+<section id="pidsumok" class="block dark">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Підсумок</p>
+<h2>Ти — розробник ігор!</h2>
+<p>20 уроків і 4 залікові гри позаду. Меню, вороги, раунди, збереження — усе це ти зібрав в одній грі.</p>
+<p class="big">Далі — твоя власна ідея. <span class="hl">Ти вже все вмієш.</span></p>
+    </div>
+    <div class="media">
+<ul class="tags"><li>Теги</li><li>Функції</li><li>Раунди</li><li>PathfindingService</li><li>RemoteEvent</li><li>DataStore</li><li>Інтерфейс</li><li>Звуки</li><li>Ефекти</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Залікова робота 4. Гру пройдено від старту до фіналу в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>

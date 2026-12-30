@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Залікова робота 3. Ніч лісових духів</title>
+<meta name="description" content="Залікова робота 3 курсу Roblox Studio для 5–6 класу: гра «Ніч лісових духів» за матеріалом уроків 1–15. Покрокові інструкції, код і критерії оцінювання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>.num { white-space: nowrap; } .block.accent a { color: #fff; }</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Залікова робота 3 з 4 · Уроки 11–15 · Roblox Studio</p>
+    <h1>Залік 3: «Ніч лісових духів»</h1>
+    <p class="lead">Квест, чарівна паличка, крамниця й світанок — велика пригода з усього, що було на уроках 1–15. <b>Нічого нового вчити не треба.</b></p>
+    <ul class="meta">
+      <li>2 години</li><li>повторення 5 хв</li><li>практика 105 хв</li><li>здача 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст залікової роботи">
+  <p class="side-title">Залікова робота 3</p>
+  <p class="side-group">Завдання</p>
+  <a href="#gra">Що будуємо</a>
+  <a href="#povtor">Повторення</a>
+  <a href="#plan">План</a>
+  <p class="side-group">Практика</p>
+  <a href="#krok-1">Крок 1 · Ліс</a>
+  <a href="#krok-2">Крок 2 · Ліхтарі</a>
+  <a href="#krok-3">Крок 3 · Монети</a>
+  <a href="#krok-4">Крок 4 · Лісник</a>
+  <a href="#krok-5">Крок 5 · Розмова</a>
+  <a href="#krok-5b">Квест</a>
+  <a href="#krok-6">Крок 6 · Паличка</a>
+  <a href="#krok-6b">Духи</a>
+  <a href="#krok-7">Крок 7 · Крамниця</a>
+  <a href="#krok-7b">Скрипти крамниці</a>
+  <a href="#krok-8">Крок 8 · Табличка</a>
+  <a href="#krok-9">Крок 9 · Здача</a>
+  <p class="side-group">Підсумок</p>
+  <a href="#otsinka">Бали</a>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<section id="gra" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Твоє завдання</p>
+<h2>Що будуємо</h2>
+<p class="big">Нічна пригода з усього, що було на уроках 1–15. <span class="hl">Нових команд немає!</span></p>
+<p>Лісові духи вкрали вогонь. Лісник Остап просить повернути 5 іскор — інакше ранок не настане.</p>
+<table class="keys"><tr><td><b>1</b></td><td>поговори з лісником — отримай квест</td></tr><tr><td><b>2</b></td><td>збери монети й купи паличку</td></tr><tr><td><b>3</b></td><td>влуч у духа — він стане іскрою, забери її</td></tr><tr><td><b>4</b></td><td>принеси 5 іскор: вогонь, конфеті й світанок!</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Уся гра від квесту до світанку</figcaption><img src="media/FULL.gif" alt="Гравець говорить із лісником, збирає монети, купує чарівну паличку, стріляє в духів, забирає іскри, і після розмови з лісником настає ранок" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section id="povtor" class="block accent">
+  <div class="two">
+    <div class="text">
+<h3>Повторення за 5 хвилин</h3>
+<p>Найбільше знадобляться уроки 11–15. Чимало скриптів ти вже писав!</p>
+<table class="keys"><tr><td><a href="../urok-9/">урок 9</a></td><td>монети й таблиця очок</td></tr><tr><td><a href="../urok-7/">урок 7</a></td><td>TweenService — духи літають угору-вниз</td></tr><tr><td><a href="../urok-11/">урок 11</a></td><td>написи на екрані, таймер</td></tr><tr><td><a href="../urok-12/">урок 12</a></td><td>чарівна паличка й кулі</td></tr><tr><td><a href="../urok-13/">урок 13</a></td><td>крамниця, RemoteEvent</td></tr><tr><td><a href="../urok-14/">урок 14</a></td><td>ніч, ліхтарі, багаття</td></tr><tr><td><a href="../urok-15/">урок 15</a></td><td>персонаж, квест, анімації</td></tr></table>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Рядок коду</th><th>Що робить</th></tr><tr><td><code>quest == nil</code></td><td>квесту ще не було</td></tr><tr><td><code>elseif</code></td><td>а якщо ні — перевір ще ось це</td></tr><tr><td><code>buy:FireServer(item)</code></td><td>клієнт просить: «хочу купити»</td></tr><tr><td><code>buy.OnServerEvent</code></td><td>сервер перевіряє монети й видає</td></tr><tr><td><code>wand:Clone()</code></td><td>зробити копію палички</td></tr><tr><td><code>GetAttributeChangedSignal</code></td><td>скажи, коли атрибут зміниться</td></tr><tr><td><code>Lighting.ClockTime</code></td><td>котра година у грі</td></tr></table><p class="callout info">Правило з уроку 13: <b>LocalScript</b> показує, <b>сервер</b> вирішує.</p>
+    </div>
+  </div>
+</section>
+<section id="plan" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Практика</p>
+<h2>План на 2 години</h2>
+<table class="props"><tr><th>Крок</th><th>Хвилин</th></tr><tr><td>Повторення</td><td class="num">5</td></tr><tr><td>1. Ліс і галявина</td><td class="num">15</td></tr><tr><td>2. Ліхтарі й багаття</td><td class="num">15</td></tr><tr><td>3. Монети</td><td class="num">10</td></tr><tr><td>4. Лісник Остап</td><td class="num">15</td></tr><tr><td>5. Розмова і квест</td><td class="num">10</td></tr><tr><td>6. Паличка й духи</td><td class="num">15</td></tr><tr><td>7. Крамниця</td><td class="num">15</td></tr><tr><td>8. Табличка й таймер</td><td class="num">10</td></tr><tr><td>9. Перевірка й здача</td><td class="num">10</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Галявина вдень: так зручніше будувати</figcaption><img src="media/DAY.jpg" alt="Галявина серед дерев: багаття, лісник, ліхтарі, крамниця й золоті монети по колу" loading="lazy"></figure><p class="callout info">Будуй удень: <b>Lighting → ClockTime 14</b>. Ніч увімкнеш на кроці 9.</p><p class="note">Не встигаєш? Обов’язкові кроки <b>1</b>, <b>3–7</b>. З кроку 2 постав лише багаття.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 1 з 9 · 15 хв · будівництво</p>
+<h3>Ліс і галявина</h3>
+<ol class="chips"><li><b>New → Baseplate</b>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, назва <b>Zalik3</b></li><li><b>Baseplate</b>: Material <b>Grass</b>, видали Texture</li><li><b>SpawnLocation</b> — Position <b>0, 0.5, 14</b></li><li>Folder <b>Forest</b>: дерево = стовбур <b>1.6, 10, 1.6</b> + 2 зелені кулі. Виділи → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Tree</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — 20–30 дерев по колу навколо галявини</li><li>Folder <b>Camp</b>: коло з 10 каменів і 3 поліна в точці <b>0, 0.5, -20</b></li></ol><p class="callout warn">Дерева — лише для краси. Не більше 15 хвилин! Між деревами залиш проходи.</p>
+<p class="note">Згадай: <a href="../urok-14/">урок 14</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Та сама галявина вночі</figcaption><img src="media/NIGHT.jpg" alt="Нічний ліс згори: сяють ліхтарі, монети й блакитні духи серед дерев" loading="lazy" style="max-height:470px;width:auto"></figure><table class="props"><tr><th>Що де стоятиме</th><th>Position</th></tr><tr><td>Багаття</td><td class="num">0, 1.3, -20</td></tr><tr><td>Лісник</td><td class="num">7, 3, -15</td></tr><tr><td>Крамниця</td><td class="num">-19, 0, -4</td></tr><tr><td>Духи</td><td>у лісі, за 40–50 стадів від багаття</td></tr></table>
+    </div>
+  </div>
+</section>
+<section id="krok-2" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 2 з 9 · 15 хв · Script</p>
+<h3>Ліхтарі й багаття</h3>
+<ol class="chips"><li>Стовпчик <b>0.5, 7, 0.5</b>, Metal — у папку Camp</li><li>Folder <b>Lamps</b>: плафон <b>Lamp</b> <b>1.4, 1.4, 1.4</b>, Glass, у ньому <b>PointLight</b> (Range <b>18</b>, Brightness <b>0.7</b>, Enabled ☐)</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — 6 ліхтарів навколо галявини</li><li><b>Lamps → + → Script</b>, встав код</li><li>Part <b>Bonfire</b> <b>2, 1, 2</b> у центрі каменів: Transparency <b>1</b>, CanCollide ☐</li></ol><table class="props"><tr><th>У Bonfire</th><th>Властивості</th></tr><tr><td><b>Fire</b></td><td>Size 9, Heat 14, Enabled ☐</td></tr><tr><td><b>Smoke</b></td><td>Opacity 0.12, Enabled ☐</td></tr><tr><td><b>PointLight</b></td><td>помаранчевий, Range 40, Enabled ☐</td></tr><tr><td><b>Sound → Crackle</b></td><td><code>rbxassetid://98708119672006</code>, Looped ✓</td></tr></table>
+<p class="note">Згадай: <a href="../urok-14/">урок 14</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Lamps</span><button class="copy" type="button" id="copy-1">Копіювати</button></div><pre><code>-- Ліхтарі: увечері вмикаються, вранці гаснуть
+local Lighting = game:GetService("Lighting")
+local folder = script.Parent
+while true do
+	local night = Lighting.ClockTime &gt;= 18 or Lighting.ClockTime &lt; 6
+	for _, lamp in folder:GetChildren() do
+		if lamp:IsA("BasePart") then
+			lamp.PointLight.Enabled = night
+			if night then
+				lamp.Material = Enum.Material.Neon
+			else
+				lamp.Material = Enum.Material.Glass
+			end
+		end
+	end
+	task.wait(0.5)
+end</code></pre></div><ul class="explain"><li><code>night</code> — true або false: ніч зараз чи ні</li><li><code>or</code> — після 18:00 <b>або</b> до 6:00</li></ul><p class="callout info">Кнопки <kbd>E</kbd> у багатті немає. Його запалить скрипт лісника, коли квест виконано.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 3 з 9 · 10 хв · 2 Script</p>
+<h3>Монети</h3>
+<ol class="chips"><li>Folder <b>Coins</b>, монета <b>Coin</b>: Cylinder <b>0.6, 3, 3</b>, золота, CanCollide ☐, Anchored ✓</li><li><b>14</b> монет по колу навколо багаття, Y = <b>3</b></li><li><b>Coins → + → Script</b>, встав код</li><li><b>ServerScriptService → + → Script → Leaderstats</b></li></ol><div class="code"><div class="code-bar"><span>Script Leaderstats</span><button class="copy" type="button" id="copy-2">Копіювати</button></div><pre><code>-- Таблиця очок: у кожного гравця є монети
+game.Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Value = 0
+	coins.Parent = leaderstats
+end)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-9/">урок 9</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Coins</span><button class="copy" type="button" id="copy-3">Копіювати</button></div><pre><code>-- Монети: торкнися, щоб зібрати
+local folder = script.Parent
+for _, coin in folder:GetChildren() do
+	if coin:IsA("BasePart") then
+		coin.Touched:Connect(function(hit)
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			if player and coin.Transparency == 0 then
+				coin.Transparency = 1
+				player.leaderstats.Coins.Value = player.leaderstats.Coins.Value + 1
+				task.wait(10)
+				coin.Transparency = 0
+			end
+		end)
+	end
+end</code></pre></div><p class="note">Обидва скрипти — з уроку 9, без змін.</p><figure class="shot"><figcaption>Монети навколо галявини</figcaption><img src="media/COINS.gif" alt="Гравець біжить нічною галявиною й збирає золоті монети" loading="lazy" style="max-height:330px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-4" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 4 з 9 · 15 хв · персонаж</p>
+<h3>Лісник Остап</h3>
+<ol class="chips"><li><b>Avatar → Rig Builder → R15 → Block Avatar</b>. Модель <b>Rig</b> → <b>Forester</b></li><li>Постав біля багаття, обличчям до старту. <b>HumanoidRootPart → Anchored</b> ✓</li><li>Humanoid → DisplayName <b>Лісник Остап</b></li><li><b>Body Colors</b>: зелена сорочка, коричневі штани</li><li>Капелюх: дві Cylinder-деталі, CanCollide ☐, <b>WeldConstraint</b> до Head — за бажанням</li></ol>
+<p class="note">Згадай: <a href="../urok-15/">урок 15</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Лісник готовий: у Forester — скрипт Talk, а в Head — хмаринка</figcaption><img src="media/EX_NPC.jpg" alt="Studio: лісник у зеленому капелюсі біля багаття, в Explorer модель Forester зі скриптом Talk" loading="lazy" style="max-height:330px;width:auto"></figure><table class="props"><tr><th>Куди</th><th>Що додати</th></tr><tr><td>Head → <b>BillboardGui Bubble</b></td><td>Size {0, 330}, {0, 80} · StudsOffset 0, 4.2, 0 · MaxDistance 60</td></tr><tr><td>Bubble → <b>TextLabel</b></td><td>білий фон, TextScaled ✓, «Привіт! Підійди ближче»</td></tr><tr><td>HumanoidRootPart → <b>ProximityPrompt</b></td><td>ActionText Поговорити · RequiresLineOfSight ☐ · UIOffset 190, 0</td></tr><tr><td>Head → <b>ParticleEmitter Confetti</b></td><td>різнокольоровий, Speed 14–22, Enabled ☐</td></tr></table><p class="callout warn">Назви точно: <b>Forester</b>, <b>Bubble</b>, <b>Confetti</b>. У Bubble напис зветься <b>TextLabel</b>.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 9 · 10 хв · Script, частини 1 і 2</p>
+<h3>Розмова: анімації й вогонь</h3>
+<ol class="chips"><li><b>Forester → + → Script → Talk</b></li><li>Видали print, встав частину 1</li><li>Під нею — частину 2</li></ol><div class="code"><div class="code-bar"><span>Script Talk · частина 1</span><button class="copy" type="button" id="copy-4">Копіювати</button></div><pre><code>-- Лісник Остап: розмова, квест і ранок
+local Lighting = game:GetService("Lighting")
+local npc = script.Parent
+local prompt = npc.HumanoidRootPart.ProximityPrompt
+local bubble = npc.Head.Bubble.TextLabel
+local animator = npc.Humanoid.Animator
+local bonfire = workspace.Bonfire
+local wave = Instance.new("Animation")
+wave.AnimationId = "rbxassetid://507770239"
+local waveTrack = animator:LoadAnimation(wave)
+waveTrack.Looped = false
+local dance = Instance.new("Animation")
+dance.AnimationId = "rbxassetid://507771019"
+local danceTrack = animator:LoadAnimation(dance)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-14/">урок 14</a> і <a href="../urok-15/">урок 15</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Talk · частина 2</span><button class="copy" type="button" id="copy-5">Копіювати</button></div><pre><code>local function lightFire()
+	bonfire.Fire.Enabled = true
+	bonfire.Smoke.Enabled = true
+	bonfire.PointLight.Enabled = true
+	bonfire.Crackle:Play()
+	while Lighting.ClockTime &gt;= 18 or Lighting.ClockTime &lt; 7 do
+		Lighting.ClockTime = Lighting.ClockTime + 0.1
+		task.wait(0.03)
+	end
+end</code></pre></div><ul class="explain"><li><code>lightFire()</code> запалює багаття й веде годинник уперед</li><li><code>while … or … do</code> — поки ніч, додавай по 0.1 години</li><li>о 7:00 цикл зупиняється, і ліхтарі гаснуть самі</li></ul><figure class="shot"><figcaption>Вогонь горить, настає ранок</figcaption><img src="media/MORNING.gif" alt="Лісник танцює, загоряється багаття, летять конфеті, небо світлішає — настає ранок" loading="lazy" style="max-height:380px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-5b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 9 · продовження · Script, частина 3</p>
+<h3>Розмова: квест</h3>
+<ol class="chips"><li>Встав <b>частину 3</b> у кінець скрипту Talk</li><li><kbd>F5</kbd> — підійди, натисни <kbd>E</kbd></li></ol><ul class="explain"><li><code>nil</code> — перша розмова: даємо квест</li><li><code>active</code> і мало іскор — нагадуємо, скільки ще</li><li><code>active</code> і 5 іскор — свято!</li><li><code>else</code> — квест уже виконано</li></ul><p class="note">Числа 5 тут два. Захочеш іншу кількість іскор — зміни обидва, а ще напис у QuestHUD.</p><figure class="shot"><figcaption>Лісник дає квест</figcaption><img src="media/QUEST.gif" alt="Гравець підходить до лісника, той махає рукою і просить принести 5 іскор" loading="lazy" style="max-height:380px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-15/">урок 15</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Talk · частина 3</span><button class="copy" type="button" id="copy-6">Копіювати</button></div><pre><code>prompt.Triggered:Connect(function(player)
+	local quest = player:GetAttribute("Quest")
+	if quest == nil then
+		player:SetAttribute("Quest", "active")
+		player:SetAttribute("Sparks", 0)
+		bubble.Text = "Духи вкрали вогонь! Принеси 5 іскор!"
+		waveTrack:Play()
+	elseif quest == "active" and player:GetAttribute("Sparks") &lt; 5 then
+		bubble.Text = "Ще треба іскор: " .. 5 - player:GetAttribute("Sparks")
+	elseif quest == "active" then
+		player:SetAttribute("Quest", "done")
+		bubble.Text = "Вогонь горить! Настає ранок!"
+		danceTrack:Play()
+		npc.Head.Confetti:Emit(80)
+		lightFire()
+		danceTrack:Stop()
+	else
+		bubble.Text = "Дякую, герою лісу!"
+	end
+end)</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 6 з 9 · 15 хв · Script</p>
+<h3>Чарівна паличка</h3>
+<ol class="chips"><li><b>ServerStorage → + → Tool</b> → назва <b>Паличка</b></li><li>Паличка → <b>Part</b> → <b>Handle</b>: <b>0.4, 0.4, 3</b>, Neon, фіолетова, <b>Anchored</b> ☐</li><li>У Handle — <b>Sparkles</b></li><li><b>Паличка → + → Script → Magic</b>, встав код</li></ol><ul class="explain"><li><code>ready</code> — не частіше ніж раз на пів секунди</li><li><code>LookVector * 60</code> — куля летить туди, куди дивиться герой</li><li><code>AddItem(ball, 2)</code> — через 2 секунди куля зникне</li></ul><p class="callout info">Хочеш перевірити вже зараз? Поклади <b>копію</b> палички у <b>StarterPack</b>. Потім видали її: паличку треба <b>купити</b>!</p>
+<p class="note">Згадай: <a href="../urok-12/">урок 12</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Magic</span><button class="copy" type="button" id="copy-7">Копіювати</button></div><pre><code>-- Чарівна паличка: клік — летить чарівна куля
+local tool = script.Parent
+local ready = true
+tool.Activated:Connect(function()
+	if not ready then return end
+	ready = false
+	local root = tool.Parent.HumanoidRootPart
+	local ball = Instance.new("Part")
+	ball.Name = "MagicBall"
+	ball.Shape = Enum.PartType.Ball
+	ball.Size = Vector3.new(1.5, 1.5, 1.5)
+	ball.Material = Enum.Material.Neon
+	ball.Color = Color3.fromRGB(190, 90, 255)
+	ball.CanCollide = false
+	ball.CFrame = root.CFrame * CFrame.new(0, 1, -3)
+	ball.Parent = workspace
+	ball:SetNetworkOwner(nil)
+	local attachment = Instance.new("Attachment")
+	attachment.Parent = ball
+	local fly = Instance.new("LinearVelocity")
+	fly.Attachment0 = attachment
+	fly.VectorVelocity = root.CFrame.LookVector * 60
+	fly.MaxForce = math.huge
+	fly.Parent = ball
+	game:GetService("Debris"):AddItem(ball, 2)
+	task.wait(0.5)
+	ready = true
+end)</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-6b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 6 з 9 · продовження · Script</p>
+<h3>Духи та іскри</h3>
+<ol class="chips"><li>Folder <b>Spirits</b>, у ній <b>Spirit</b>: куля <b>4, 4, 4</b>, Neon, блакитна</li><li>Transparency <b>0.5</b>, CanCollide ☐, Anchored ✓, усередині <b>PointLight</b></li><li>Y = <b>3.5</b>. <kbd>Ctrl</kbd> + <kbd>D</kbd> — <b>5</b> духів у лісі</li><li><b>Spirits → + → Script</b>: частина 1, під нею — частина 2</li></ol><div class="code"><div class="code-bar"><span>Script у Spirits · частина 1</span><button class="copy" type="button" id="copy-8">Копіювати</button></div><pre><code>-- Духи: чарівна куля перетворює духа на іскру, а іскру можна забрати
+local TweenService = game:GetService("TweenService")
+local folder = script.Parent
+local info = TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+for _, spirit in folder:GetChildren() do
+	if spirit:IsA("BasePart") then
+		spirit:SetAttribute("State", "ghost")
+		local goal = {Position = spirit.Position + Vector3.new(0, 3, 0)}
+		TweenService:Create(spirit, info, goal):Play()</code></pre></div>
+<p class="note">Згадай: <a href="../urok-7/">урок 7</a> і <a href="../urok-8/">урок 8</a> і <a href="../urok-12/">урок 12</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Spirits · частина 2</span><button class="copy" type="button" id="copy-9">Копіювати</button></div><pre><code>		spirit.Touched:Connect(function(hit)
+			local state = spirit:GetAttribute("State")
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			if state == "ghost" and hit.Name == "MagicBall" then
+				hit:Destroy()
+				spirit:SetAttribute("State", "spark")
+				spirit.Color = Color3.fromRGB(255, 200, 40)
+				spirit.Transparency = 0
+			elseif state == "spark" and player and player:GetAttribute("Quest") == "active" then
+				spirit:SetAttribute("State", "empty")
+				spirit.Transparency = 1
+				spirit.PointLight.Enabled = false
+				player:SetAttribute("Sparks", player:GetAttribute("Sparks") + 1)
+				task.wait(20)
+				spirit:SetAttribute("State", "ghost")
+				spirit.Color = Color3.fromRGB(120, 200, 255)
+				spirit.Transparency = 0.5
+				spirit.PointLight.Enabled = true
+			end
+		end)
+	end
+end</code></pre></div><figure class="shot"><figcaption>Влучив — дух став іскрою. Забрав — +1</figcaption><img src="media/HUNT.gif" alt="Гравець стріляє з палички в блакитного духа, той стає золотою іскрою, гравець торкається її, лічильник росте" loading="lazy" style="max-height:195px;width:auto"></figure><ul class="explain"><li>Атрибут <b>State</b> — у якому стані дух: <code>ghost</code> → <code>spark</code> → <code>empty</code></li><li><code>hit.Name == "MagicBall"</code> — влучила саме куля, а не гравець</li><li>іскру можна забрати лише з квестом <code>active</code></li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 7 з 9 · 15 хв · інтерфейс</p>
+<h3>Крамниця: вікно</h3>
+<ol class="chips"><li>Прилавок з дахом і вивіскою на <b>-19, 0, -4</b> — для краси, до 5 хвилин</li><li><b>ReplicatedStorage → + → RemoteEvent → Buy</b></li><li><b>StarterGui → ScreenGui → ShopGui</b>, ResetOnSpawn ☐</li><li>Додай елементи з таблиці. Усім: TextScaled ✓, UICorner</li></ol><p class="note">AnchorPoint: CoinsLabel <b>0, 1</b> · ShopButton <b>1, 1</b> · ShopFrame <b>0.5, 0.5</b>.</p><figure class="shot"><figcaption>Крамниця на галявині</figcaption><img src="media/SHOP.jpg" alt="Дерев’яна крамниця зі смугастим фіолетовим дахом і вивіскою" loading="lazy" style="max-height:300px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-11/">урок 11</a> і <a href="../urok-13/">урок 13</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Вікно крамниці: увімкни Visible, налаштуй і вимкни знову</figcaption><img src="media/WINDOW.jpg" alt="Вікно Крамниця з кнопками Чарівна паличка — 10, Швидкість — 5 і написом Обери товар" loading="lazy" style="max-height:350px;width:auto"></figure><table class="props"><tr><th>Назва</th><th>Тип</th><th>Position · Size</th></tr><tr><td><b>CoinsLabel</b></td><td>TextLabel</td><td>{0, 24}, {1, -24} · {0, 230}, {0, 54}</td></tr><tr><td><b>ShopButton</b></td><td>TextButton</td><td>{1, -24}, {1, -24} · {0, 200}, {0, 60}</td></tr><tr><td><b>ShopFrame</b></td><td>Frame, Visible ☐</td><td>{0.5, 0}, {0.5, 0} · {0, 440}, {0, 280}</td></tr><tr><td>у рамці <b>Wand</b></td><td>TextButton</td><td>{0, 20}, {0, 70} · {1, -40}, {0, 60}</td></tr><tr><td>у рамці <b>Speed</b></td><td>TextButton</td><td>{0, 20}, {0, 140} · {1, -40}, {0, 60}</td></tr><tr><td>у рамці <b>Info</b></td><td>TextLabel</td><td>{0, 20}, {0, 216} · {1, -40}, {0, 46}</td></tr></table>
+    </div>
+  </div>
+</section>
+<section id="krok-7b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 7 з 9 · продовження · LocalScript + Script</p>
+<h3>Крамниця: скрипти</h3>
+<ol class="chips"><li><b>ShopGui → + → LocalScript → ShopClient</b></li><li><b>ServerScriptService → + → Script → Shop</b></li></ol><div class="code"><div class="code-bar"><span>Script Shop</span><button class="copy" type="button" id="copy-10">Копіювати</button></div><pre><code>-- Магазин на сервері: перевіряє монети й видає товар
+local buy = game.ReplicatedStorage.Buy
+local wand = game.ServerStorage["Паличка"]
+buy.OnServerEvent:Connect(function(player, item)
+	local coins = player.leaderstats.Coins
+	local character = player.Character
+	if item == "Speed" and coins.Value &gt;= 5 then
+		coins.Value = coins.Value - 5
+		character.Humanoid.WalkSpeed = 28
+	elseif item == "Wand" and coins.Value &gt;= 10 then
+		coins.Value = coins.Value - 10
+		wand:Clone().Parent = player.Backpack
+	end
+end)</code></pre></div><figure class="shot"><figcaption>Купуємо паличку</figcaption><img src="media/SHOP.gif" alt="Гравець відкриває крамницю, купує паличку за 10 монет і швидкість за 5" loading="lazy" style="max-height:210px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-13/">урок 13</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>LocalScript ShopClient</span><button class="copy" type="button" id="copy-11">Копіювати</button></div><pre><code>-- Вікно магазину: монети на екрані й кнопки покупок
+local player = game.Players.LocalPlayer
+local coins = player:WaitForChild("leaderstats"):WaitForChild("Coins")
+local buy = game.ReplicatedStorage:WaitForChild("Buy")
+local gui = script.Parent
+local frame = gui.ShopFrame
+local prices = { Speed = 5, Wand = 10 }
+local function update()
+	gui.CoinsLabel.Text = "Монети: " .. coins.Value
+end
+update()
+coins.Changed:Connect(update)
+gui.ShopButton.Activated:Connect(function()
+	frame.Visible = not frame.Visible
+end)
+for item, price in prices do
+	frame[item].Activated:Connect(function()
+		if coins.Value &gt;= price then
+			buy:FireServer(item)
+			frame.Info.Text = "Куплено!"
+		else
+			frame.Info.Text = "Замало монет! Треба " .. price
+		end
+	end)
+end</code></pre></div><ul class="explain"><li>ціни є в обох скриптах: клієнт показує, сервер перевіряє ще раз</li><li><code>not frame.Visible</code> — відкрити або закрити</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-8" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 8 з 9 · 10 хв · 2 LocalScript</p>
+<h3>Табличка квесту й таймер</h3>
+<ol class="chips"><li><b>StarterGui → ScreenGui → QuestGui</b>, ResetOnSpawn ☐</li><li><b>TextLabel → QuestLabel</b>: вгорі посередині, Text <b>Поговори з лісником</b></li><li><b>TextLabel → TimerLabel</b>: угорі праворуч, Text <b>Час: 0.0</b></li><li>Два <b>LocalScript</b>: <b>QuestHUD</b> і <b>QuestTimer</b></li></ol><div class="code"><div class="code-bar"><span>LocalScript QuestHUD</span><button class="copy" type="button" id="copy-12">Копіювати</button></div><pre><code>-- Табличка квесту: скільки іскор уже знайдено
+local player = game.Players.LocalPlayer
+local label = script.Parent.QuestLabel
+local function update()
+	local quest = player:GetAttribute("Quest")
+	if quest == "active" then
+		label.Text = "Іскри: " .. (player:GetAttribute("Sparks") or 0) .. " / 5"
+	elseif quest == "done" then
+		label.Text = "Ліс врятовано!"
+	end
+end
+player:GetAttributeChangedSignal("Quest"):Connect(update)
+player:GetAttributeChangedSignal("Sparks"):Connect(update)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-11/">урок 11</a> і <a href="../urok-15/">урок 15</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>LocalScript QuestTimer</span><button class="copy" type="button" id="copy-13">Копіювати</button></div><pre><code>-- Таймер: рахує час від початку квесту до перемоги
+local player = game.Players.LocalPlayer
+local label = script.Parent.TimerLabel
+local seconds = 0
+repeat
+	task.wait()
+until player:GetAttribute("Quest") == "active"
+while player:GetAttribute("Quest") == "active" do
+	label.Text = "Час: " .. string.format("%.1f", seconds)
+	task.wait(0.1)
+	seconds = seconds + 0.1
+end
+label.Text = "Твій час: " .. string.format("%.1f", seconds) .. " с"</code></pre></div><ul class="explain"><li><code>repeat … until</code> — чекаємо, поки гравець візьме квест</li><li><code>while Quest == "active"</code> — рахуємо час, доки квест триває</li><li>після перемоги показуємо підсумок</li></ul><figure class="shot"><figcaption>QuestGui і ShopGui у StarterGui</figcaption><img src="media/EX_GUI.png" alt="Explorer: у QuestGui — QuestHUD, QuestTimer, QuestLabel, TimerLabel; у ShopGui — ShopClient, ShopFrame" loading="lazy" style="max-height:260px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-9" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 9 з 9 · 10 хв · здача</p>
+<h3>Ніч, перевірка й здача</h3>
+<ol class="chips"><li><b>Lighting → ClockTime 22</b></li><li><b>Workspace → Sound → NightSounds</b>: <code>rbxassetid://9112764573</code>, Looped ✓, Playing ✓</li><li><kbd>F5</kbd> — пройди гру від початку до кінця</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, поклич учителя</li></ol><p class="callout info"><b>Розкажи вчителеві</b>, навіщо духові атрибут <b>State</b> і в які три стани він переходить.</p>
+<p class="note">Згадай: <a href="../urok-14/">урок 14</a></p>
+    </div>
+    <div class="media">
+<ul class="check"><li>Лісник махає й дає квест</li><li>Монети рахуються на екрані</li><li>Замало монет — «Замало монет!»</li><li>Паличка з’являється після покупки</li><li>Дух від кулі стає іскрою</li><li>Іскра без квесту не збирається</li><li>Табличка рахує до 5 / 5, таймер іде</li><li>Вогонь, конфеті, танець — і настає ранок</li><li>Уранці ліхтарі гаснуть</li></ul><figure class="shot"><figcaption>Buy, Leaderstats і Shop на своїх місцях</figcaption><img src="media/EX_SHOP.png" alt="Explorer: у ReplicatedStorage — Buy, у ServerScriptService — Leaderstats і Shop" loading="lazy" style="max-height:260px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="otsinka" class="block accent">
+  <p class="eyebrow">Оцінювання</p>
+  <h2>12 балів: за що їх дають</h2>
+  <table class="props"><tr><th>Що перевіряємо</th><th>Балів</th></tr><tr><td>Галявина, багаття й ліхтарі</td><td class="num">2</td></tr><tr><td>Монети рахуються й видно їх на екрані</td><td class="num">1</td></tr><tr><td>Лісник: розмова, анімація, квест</td><td class="num">2</td></tr><tr><td>Паличка стріляє, духи стають іскрами</td><td class="num">2</td></tr><tr><td>Крамниця продає й перевіряє гроші</td><td class="num">2</td></tr><tr><td>Табличка квесту й таймер</td><td class="num">1</td></tr><tr><td>Фінал: вогонь і світанок</td><td class="num">1</td></tr><tr><td>Пояснив один скрипт своїми словами</td><td class="num">1</td></tr></table>
+  <p class="note">Кожна частина оцінюється окремо. Щось не вийшло — решта балів твоя.</p>
+</section>
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props"><tr><th>Проблема</th><th>Що зробити</th></tr><tr><td>Немає кнопки E біля лісника</td><td>ProximityPrompt — у <b>HumanoidRootPart</b>, RequiresLineOfSight ☐</td></tr><tr><td>Лісник падає</td><td>HumanoidRootPart → Anchored ✓</td></tr><tr><td>Паличка не купується</td><td><b>Buy</b> — у ReplicatedStorage, <b>Паличка</b> — у ServerStorage, назви точні</td></tr><tr><td>Куля пролітає крізь духа</td><td>Зачекай, поки дух опуститься, і стань до нього обличчям</td></tr><tr><td>Іскра не збирається</td><td>Спершу візьми квест у лісника</td></tr><tr><td>Ранок не настає</td><td>Деталь багаття зветься <b>Bonfire</b>, у ній є Fire, Smoke, PointLight і <b>Crackle</b></td></tr><tr><td>Надто темно</td><td>Додай ліхтарів або постав ClockTime 20</td></tr></table>
+</section>
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики — теж лише з вивченого</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p><p><b>Твій лісник:</b> інше ім’я, кольори й власні фрази</p><p><b>Світлячки:</b> ParticleEmitter над галявиною — як в уроці 14</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p><p><b>Лісник дивиться на тебе:</b> бонус уроку 15 — три рядки з <code>CFrame.lookAt</code></p><p><b>Паличка лише раз:</b> бонус уроку 13</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p><p><b>Третій товар:</b> суперстрибок за 8 монет. Потрібні кнопка <b>Jump</b>, ціна у ShopClient і <code>elseif</code> у Shop</p><p><b>Таймер червоніє</b>, якщо минуло понад 120 секунд: бонус уроку 11</p></div>
+  </div>
+</section>
+<section id="pidsumok" class="block dark">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Підсумок</p>
+<h2>Справжня пригода — твоя!</h2>
+<p>Інтерфейс, інструменти, магазин, атмосфера й персонаж працюють в одній історії.</p>
+<p class="big">Далі — <a href="../urok-16/">урок 16: Вороги</a></p>
+    </div>
+    <div class="media">
+<ul class="tags"><li>ScreenGui</li><li>LocalScript</li><li>Tool</li><li>RemoteEvent</li><li>Магазин</li><li>ClockTime</li><li>Fire і Sound</li><li>NPC та анімації</li><li>Квест на атрибутах</li><li>TweenService</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Залікова робота 3. Гру пройдено від старту до фіналу в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>

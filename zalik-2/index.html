@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Залікова робота 2. Втеча з фабрики</title>
+<meta name="description" content="Залікова робота 2 курсу Roblox Studio для 5–6 класу: гра «Втеча з фабрики» за матеріалом уроків 1–10. Покрокові інструкції, код і критерії оцінювання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>.num { white-space: nowrap; } .block.accent a { color: #fff; }</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Залікова робота 2 з 4 · Уроки 6–10 · Roblox Studio</p>
+    <h1>Залік 2: «Втеча з фабрики»</h1>
+    <p class="lead">Монети, пастки, ліфт, ключ і сховище — усе, що ти вмієш після 10 уроків, в одній великій грі. <b>Нічого нового вчити не треба.</b></p>
+    <ul class="meta">
+      <li>2 години</li><li>повторення 5 хв</li><li>практика 105 хв</li><li>здача 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст залікової роботи">
+  <p class="side-title">Залікова робота 2</p>
+  <p class="side-group">Завдання</p>
+  <a href="#gra">Що будуємо</a>
+  <a href="#povtor">Повторення</a>
+  <a href="#plan">План</a>
+  <p class="side-group">Практика</p>
+  <a href="#krok-1">Крок 1 · Двір</a>
+  <a href="#krok-1b">Монети</a>
+  <a href="#krok-2">Крок 2 · Етапи</a>
+  <a href="#krok-2b">Етапи: частина 2</a>
+  <a href="#krok-3">Крок 3 · Батут</a>
+  <a href="#krok-4">Крок 4 · Лава</a>
+  <a href="#krok-5">Крок 5 · Балка й міст</a>
+  <a href="#krok-5b">Рухомі стіни</a>
+  <a href="#krok-6">Крок 6 · Ключ і ліфт</a>
+  <a href="#krok-7">Крок 7 · Сховище</a>
+  <a href="#krok-7b">Двері й скриня</a>
+  <a href="#krok-8">Крок 8 · Здача</a>
+  <p class="side-group">Підсумок</p>
+  <a href="#otsinka">Бали</a>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<section id="gra" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Твоє завдання</p>
+<h2>Що будуємо</h2>
+<p class="big">Велика гра-втеча з усього, що було на уроках 1–10. <span class="hl">Нових команд немає!</span></p>
+<p>Ти замкнений на старій фабриці. Збери 10 монет, пройди пастки, знайди ключ-картку, піднімись ліфтом і відчини сховище.</p>
+<table class="keys"><tr><td><b>Двір</b></td><td>10 монет, прискорювач, батут</td></tr><tr><td><b>Пастки</b></td><td>зникаючі платформи, балка, міст, стіни</td></tr><tr><td><b>Ключ</b></td><td>кнопка E і ліфт</td></tr><tr><td><b>Сховище</b></td><td>двері: потрібні ключ <b>і</b> 10 монет</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Уся гра від двору до скарбу</figcaption><img src="media/FULL.gif" alt="Гравець збирає монети у дворі, злітає на батуті, проходить зникаючі платформи, балку, міст і рухомі стіни, піднімається ліфтом і відкриває скриню" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section id="povtor" class="block accent">
+  <div class="two">
+    <div class="text">
+<h3>Повторення за 5 хвилин</h3>
+<p>Усі частини гри вже були на уроках:</p>
+<table class="keys"><tr><td><a href="../urok-6/">урок 6</a></td><td>прискорювач, батут, зникаюча платформа</td></tr><tr><td><a href="../urok-7/">урок 7</a></td><td>TweenService: ліфт і стіни; балка й міст</td></tr><tr><td><a href="../urok-8/">урок 8</a></td><td>ProximityPrompt, ключ, <code>if … else</code></td></tr><tr><td><a href="../urok-9/">урок 9</a></td><td>монети й таблиця очок</td></tr><tr><td><a href="../urok-10/">урок 10</a></td><td>теги, чекпоінти, етапи</td></tr></table><p class="callout warn">Скрипти з уроків можна копіювати. Але поясни собі, <b>що</b> робить кожен.</p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Рядок коду</th><th>Що робить</th></tr><tr><td><code>TweenInfo.new(2, …, -1, true)</code></td><td>2 секунди, без кінця, туди й назад</td></tr><tr><td><code>tween:Play()</code></td><td>запустити рух</td></tr><tr><td><code>prompt.Triggered</code></td><td>гравець натиснув <kbd>E</kbd></td></tr><tr><td><code>player:SetAttribute("HasKey", true)</code></td><td>запам’ятати: у гравця є ключ</td></tr><tr><td><code>player.leaderstats.Coins.Value</code></td><td>скільки в гравця монет</td></tr><tr><td><code>CollectionService:GetTagged("Lava")</code></td><td>усі деталі з тегом Lava</td></tr><tr><td><code>if … then … else … end</code></td><td>якщо так — одне, інакше — інше</td></tr></table>
+    </div>
+  </div>
+</section>
+<section id="plan" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Практика</p>
+<h2>План на 2 години</h2>
+<table class="props"><tr><th>Крок</th><th>Хвилин</th></tr><tr><td>Повторення</td><td class="num">5</td></tr><tr><td>1. Двір і монети</td><td class="num">15</td></tr><tr><td>2. Етапи й чекпоінти</td><td class="num">15</td></tr><tr><td>3. Прискорювач і батут</td><td class="num">10</td></tr><tr><td>4. Лава й платформи</td><td class="num">15</td></tr><tr><td>5. Балка, міст, стіни</td><td class="num">20</td></tr><tr><td>6. Ключ і ліфт</td><td class="num">15</td></tr><tr><td>7. Двері й скриня</td><td class="num">15</td></tr><tr><td>8. Перевірка й здача</td><td class="num">10</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Двір фабрики, а далі — пастки над лавою</figcaption><img src="media/OVER1.jpg" alt="Вигляд згори: двір з монетами, зелений прискорювач, синій батут, за стіною — помаранчева лава з пастками" loading="lazy"></figure><p class="callout info">Гра йде по прямій: щоразу <b>Z</b> стає меншим. Постав деталі за таблицями — і все зійдеться.</p><p class="note">Не встигаєш? Обов’язкові кроки <b>1–4</b>, <b>6</b> і <b>7</b>. Із кроку 5 зроби лише міст.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 1 з 8 · 15 хв · будівництво</p>
+<h3>Двір фабрики</h3>
+<ol class="chips"><li><b>New → Baseplate</b>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, назва <b>Zalik2</b>. Видали Baseplate</li><li>Folder <b>Factory</b> — у ній підлога й стіни з таблиці, Anchored ✓</li><li><b>SpawnLocation</b> — Position <b>0, 0.5, 2</b></li><li>Для краси: бочки й ящики — не більше 3 хвилин</li></ol><table class="props"><tr><th>Назва</th><th>Size</th><th>Position</th></tr><tr><td><b>Yard</b> — підлога</td><td class="num">60, 2, 72</td><td class="num">0, -1, -26</td></tr><tr><td>Паркан × 2</td><td class="num">2, 10, 72</td><td>-31, 4, -26 і 31, 4, -26</td></tr><tr><td>Паркан ззаду</td><td class="num">64, 10, 2</td><td class="num">0, 4, 11</td></tr><tr><td><b>Hall</b> — стіна попереду</td><td class="num">64, 20, 14</td><td class="num">0, 9, -69</td></tr><tr><td><b>Deck1</b> — дах</td><td class="num">64, 2, 16</td><td class="num">0, 19, -70</td></tr></table>
+<p class="note">Згадай: <a href="../urok-1/">урок 1</a> і <a href="../urok-2/">урок 2</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Двір: монети й прискорювач</figcaption><img src="media/COINS.gif" alt="Гравець біжить двором фабрики двома рядами монет і збирає їх" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-1b" class="block step">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 1 з 8 · продовження · Script</p>
+<h3>Монети</h3>
+<ol class="chips"><li>Folder <b>Coins</b>, у ній монета <b>Coin</b>: Cylinder <b>0.6, 3, 3</b>, золота, CanCollide ☐</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — усього <b>10</b> монет у два ряди: X = <b>-9</b> і <b>9</b>, Y = <b>3</b></li><li><b>Coins → + → Script</b>, встав код</li></ol><p class="note">Скрипт і таблиця очок — з уроку 9. Саму таблицю додамо на кроці 2.</p>
+<p class="note">Згадай: <a href="../urok-9/">урок 9</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Coins</span><button class="copy" type="button" id="copy-1">Копіювати</button></div><pre><code>-- Монети: торкнися, щоб зібрати
+local folder = script.Parent
+for _, coin in folder:GetChildren() do
+	if coin:IsA("BasePart") then
+		coin.Touched:Connect(function(hit)
+			local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+			if player and coin.Transparency == 0 then
+				coin.Transparency = 1
+				player.leaderstats.Coins.Value = player.leaderstats.Coins.Value + 1
+				task.wait(10)
+				coin.Transparency = 0
+			end
+		end)
+	end
+end</code></pre></div><ul class="explain"><li><code>for _, coin in folder:GetChildren()</code> — один скрипт на всі монети</li><li><code>coin.Transparency == 0</code> — монета ще не зібрана</li><li>через 10 секунд монета з’являється знову</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-2" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 2 з 8 · 15 хв · Script</p>
+<h3>Етапи й чекпоінти</h3>
+<ol class="chips"><li>Workspace → Folder <b>Checkpoints</b></li><li>4 сині деталі за таблицею. Name — просто <b>номер</b></li><li><b>ServerScriptService → + → Script → Stages</b></li><li>Встав частину 1, під нею — частину 2</li></ol><table class="props"><tr><th>Name</th><th>Size</th><th>Position</th></tr><tr><td><b>1</b></td><td class="num">16, 0.6, 6</td><td class="num">0, 20.3, -74.5</td></tr><tr><td><b>2</b></td><td class="num">8, 0.6, 6</td><td class="num">0, 20.3, -138</td></tr><tr><td><b>3</b></td><td class="num">8, 0.6, 6</td><td class="num">-2.5, 20.3, -204</td></tr><tr><td><b>4</b></td><td class="num">8, 0.6, 6</td><td class="num">0, 40.3, -225</td></tr></table><figure class="shot"><figcaption>Папка Checkpoints</figcaption><img src="media/EX_CHECK.png" alt="Explorer: у папці Checkpoints деталі 1, 2, 3 і 4" loading="lazy" style="max-height:150px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-9/">урок 9</a> і <a href="../urok-10/">урок 10</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Stages · частина 1</span><button class="copy" type="button" id="copy-2">Копіювати</button></div><pre><code>-- Таблиця очок: етап і монети, відродження на чекпоінті
+local Players = game:GetService("Players")
+local checkpoints = workspace.Checkpoints
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+	local stage = Instance.new("IntValue")
+	stage.Name = "Stage"
+	stage.Value = 0
+	stage.Parent = leaderstats
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Value = 0
+	coins.Parent = leaderstats
+	player.CharacterAdded:Connect(function(character)
+		local checkpoint = checkpoints:FindFirstChild(tostring(stage.Value))
+		if checkpoint then
+			task.wait(0.1)
+			character:PivotTo(checkpoint.CFrame + Vector3.new(0, 4, 0))
+		end
+	end)
+end)</code></pre></div><ul class="explain"><li>В уроці 9 у таблиці були <b>Coins</b>, в уроці 10 — <b>Stage</b>. Тепер в одному скрипті <b>обидва</b> числа</li><li><code>tostring(stage.Value)</code> — номер етапу стає назвою деталі</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-2b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 2 з 8 · продовження</p>
+<h3>Етапи: частина 2</h3>
+<ol class="chips"><li>Встав одразу під частиною 1</li><li><kbd>F5</kbd> — угорі праворуч видно <b>Stage</b> і <b>Coins</b></li></ol><figure class="shot"><figcaption>Упав — повернувся на свій чекпоінт</figcaption><img src="media/BACK.gif" alt="Гравець падає в лаву й з’являється на зеленому чекпоінті перед сховищем" loading="lazy" style="max-height:420px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-10/">урок 10</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Stages · частина 2</span><button class="copy" type="button" id="copy-3">Копіювати</button></div><pre><code>for _, checkpoint in checkpoints:GetChildren() do
+	checkpoint.Touched:Connect(function(hit)
+		local player = Players:GetPlayerFromCharacter(hit.Parent)
+		local number = tonumber(checkpoint.Name)
+		if player and number &gt; player.leaderstats.Stage.Value then
+			player.leaderstats.Stage.Value = number
+			checkpoint.Material = Enum.Material.Neon
+			checkpoint.Color = Color3.fromRGB(80, 220, 100)
+		end
+	end)
+end</code></pre></div><ul class="explain"><li><code>tonumber(checkpoint.Name)</code> — назва «2» стає числом 2</li><li><code>number > …Stage.Value</code> — етап може лише зростати, назад не повертає</li><li>пройдений чекпоінт стає зеленим</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 3 з 8 · 10 хв · 2 Script</p>
+<h3>Прискорювач і батут</h3>
+<ol class="chips"><li><b>SpeedPad</b>: <b>10, 1, 14</b>, Neon, зелений, Position <b>18, 0.1, -20</b></li><li><b>Trampoline</b>: Cylinder <b>1, 12, 12</b> лежачи, синій, Position <b>0, 0.6, -52</b></li><li>Обидва Anchored ✓. У кожен — свій Script</li><li><kbd>F5</kbd> — батут закидає на дах</li></ol><div class="code"><div class="code-bar"><span>Script у SpeedPad</span><button class="copy" type="button" id="copy-4">Копіювати</button></div><pre><code>-- Прискорювач: 3 секунди супершвидкості!
+local pad = script.Parent
+pad.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and humanoid.WalkSpeed == 16 then
+		humanoid.WalkSpeed = 45
+		pad.Color = Color3.fromRGB(255, 220, 50)
+		task.wait(3)
+		humanoid.WalkSpeed = 16
+		pad.Color = Color3.fromRGB(60, 220, 90)
+	end
+end)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-6/">урок 6</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Trampoline</span><button class="copy" type="button" id="copy-5">Копіювати</button></div><pre><code>-- Батут: підкидає високо вгору!
+local trampoline = script.Parent
+local power = 120
+trampoline.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.UseJumpPower = true
+		humanoid.JumpPower = power
+		humanoid.Jump = true
+		task.wait(1)
+		humanoid.JumpPower = 50
+	end
+end)</code></pre></div><ul class="explain"><li><code>power = 120</code> — сила стрибка. Дах на висоті 20, тож 120 вистачає із запасом</li><li><code>JumpPower = 50</code> — звичайний стрибок повертається</li></ul><figure class="shot"><figcaption>Стрибок на дах</figcaption><img src="media/TRAMP.gif" alt="Гравець забігає на синій батут і злітає на дах, за яким видно лаву й пастки" loading="lazy" style="max-height:320px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 4 з 8 · 15 хв · 2 Script + тег</p>
+<h3>Лава з тегом і зникаючі платформи</h3>
+<ol class="chips"><li><b>LavaFloor</b>: <b>300, 1, 260</b>, Neon, Position <b>0, -1, -206</b></li><li>Properties → <b>Tags → +</b> → <b>Lava</b></li><li><b>ServerScriptService → + → Script → Lava</b></li><li><b>Vanish1</b>: <b>7, 1, 7</b>, Glass, фіолетова + Script</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> × 2 — копії вже зі скриптом</li></ol><table class="props"><tr><th>Платформа</th><th>Position</th></tr><tr><td><b>Vanish1</b></td><td class="num">2, 19.5, -86</td></tr><tr><td><b>Vanish2</b></td><td class="num">-2, 19.5, -96</td></tr><tr><td><b>Vanish3</b></td><td class="num">2, 19.5, -106</td></tr></table>
+<p class="note">Згадай: <a href="../urok-6/">урок 6</a> і <a href="../urok-10/">урок 10</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Lava</span><button class="copy" type="button" id="copy-6">Копіювати</button></div><pre><code>-- Лава: усе з тегом Lava вбиває
+local CollectionService = game:GetService("CollectionService")
+for _, part in CollectionService:GetTagged("Lava") do
+	part.Touched:Connect(function(hit)
+		local humanoid = hit.Parent:FindFirstChild("Humanoid")
+		if humanoid then
+			humanoid.Health = 0
+		end
+	end)
+end</code></pre></div><div class="code"><div class="code-bar"><span>Script у Vanish1, 2, 3</span><button class="copy" type="button" id="copy-7">Копіювати</button></div><pre><code>-- Платформа, що зникає з-під ніг!
+local platform = script.Parent
+local busy = false
+platform.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and busy == false then
+		busy = true
+		for i = 1, 10 do
+			platform.Transparency = i / 10
+			task.wait(0.05)
+		end
+		platform.CanCollide = false
+		task.wait(3)
+		platform.CanCollide = true
+		platform.Transparency = 0
+		busy = false
+	end
+end)</code></pre></div><ul class="explain"><li><code>busy</code> — платформа вже зникає, другий дотик не рахуємо. Біжи не зупиняючись: у тебе пів секунди!</li><li><code>i / 10</code> — прозорість 0.1, 0.2 … 1</li><li>через 3 секунди платформа знову на місці</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 8 · 20 хв · 2 Script</p>
+<h3>Балка й мигаючий міст</h3>
+<ol class="chips"><li>Палуба <b>Deck2</b>: <b>20, 2, 32</b>, DiamondPlate, Position <b>0, 19, -128</b></li><li><b>Spinner</b>: <b>18, 1.2, 1.2</b>, червона, Neon, Position <b>0, 21.4, -124</b></li><li>Spinner → Tags → <b>Lava</b>. Окремий скрипт «вбивства» не потрібен!</li><li><b>Bridge</b>: <b>6, 1, 20</b>, Glass, Position <b>0, 19.5, -154</b></li><li>У Spinner і Bridge — по Script</li></ol><div class="code"><div class="code-bar"><span>Script у Spinner</span><button class="copy" type="button" id="copy-8">Копіювати</button></div><pre><code>-- Обертова балка (убиває її тег Lava)
+local bar = script.Parent
+while true do
+	bar.CFrame = bar.CFrame * CFrame.Angles(0, math.rad(1), 0)
+	task.wait()
+end</code></pre></div><figure class="shot"><figcaption>Платформи й балка</figcaption><img src="media/SPIN.gif" alt="Гравець пробігає зникаючі платформи й перестрибує червону балку, що обертається" loading="lazy" style="max-height:165px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-7/">урок 7</a> і <a href="../urok-10/">урок 10</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Bridge</span><button class="copy" type="button" id="copy-9">Копіювати</button></div><pre><code>-- Мигаючий міст: то є, то немає!
+local bridge = script.Parent
+while true do
+	bridge.Transparency = 0
+	bridge.CanCollide = true
+	bridge.Color = Color3.fromRGB(70, 220, 90)
+	task.wait(3)
+	bridge.Transparency = 0.7
+	bridge.CanCollide = false
+	bridge.Color = Color3.fromRGB(255, 70, 70)
+	task.wait(2)
+end</code></pre></div><ul class="explain"><li>зелений — 3 секунди можна йти</li><li>червоний — 2 секунди мосту немає</li><li><code>math.rad(1)</code> — балка повертається на 1 градус за кадр</li></ul><figure class="shot"><figcaption>Чекаємо зеленого — і вперед</figcaption><img src="media/BRIDGE.gif" alt="Гравець чекає, поки міст стане зеленим, перебігає його й проходить повз рухомі стіни" loading="lazy" style="max-height:260px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-5b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 8 · продовження · Script</p>
+<h3>Рухомі стіни</h3>
+<ol class="chips"><li>Палуба <b>Deck3</b>: <b>14, 2, 44</b>, Position <b>0, 19, -186</b></li><li><b>Slider1</b>: <b>8, 6, 2</b>, Neon, Position <b>-8, 23, -173</b> + Script</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> → <b>Slider2</b>, Position <b>-8, 23, -184</b></li><li><kbd>F5</kbd> — проскоч, коли стіна від’їхала</li></ol><p class="note">Щоб стіни їздили не разом, у Slider2 зміни <code>TweenInfo.new(2, …)</code> на <b>1.5</b>.</p>
+<p class="note">Згадай: <a href="../urok-7/">урок 7</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Slider1 і Slider2</span><button class="copy" type="button" id="copy-10">Копіювати</button></div><pre><code>-- Стіна, що їздить туди й назад
+local TweenService = game:GetService("TweenService")
+local wall = script.Parent
+local info = TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local goal = {Position = wall.Position + Vector3.new(16, 0, 0)}
+local tween = TweenService:Create(wall, info, goal)
+tween:Play()</code></pre></div><ul class="explain"><li><code>goal</code> — куди їхати: на 16 стадів праворуч</li><li><code>-1</code> — повторювати без кінця, <code>true</code> — вертатися назад</li><li><code>Sine</code>, <code>InOut</code> — плавний початок і кінець</li></ul><figure class="shot"><figcaption>Уся смуга перешкод</figcaption><img src="media/OVER2.jpg" alt="Вигляд збоку: фіолетові платформи, палуба з червоною балкою, зелений міст, жовті стіни й сховище нагорі" loading="lazy" style="max-height:380px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-6" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 6 з 8 · 15 хв · 2 Script</p>
+<h3>Ключ-картка й ліфт</h3>
+<ol class="chips"><li>Тумба: <b>3, 3, 3</b>, Position <b>4.5, 21.5, -200</b></li><li><b>Key</b>: <b>2.6, 0.4, 1.7</b>, Neon, жовтий, Position <b>4.5, 23.6, -200</b></li><li><b>Key → + → ProximityPrompt</b>: ActionText <b>Взяти</b>, ObjectText <b>Ключ-картка</b>, RequiresLineOfSight ☐</li><li><b>Lift</b>: <b>8, 1, 8</b>, Neon, Position <b>0, 19.5, -212.5</b></li><li>У Key і Lift — по Script</li></ol><div class="code"><div class="code-bar"><span>Script у Key</span><button class="copy" type="button" id="copy-11">Копіювати</button></div><pre><code>-- Ключ-картка: натисни E, щоб взяти
+local key = script.Parent
+local prompt = key.ProximityPrompt
+prompt.Triggered:Connect(function(player)
+	player:SetAttribute("HasKey", true)
+	key.Transparency = 1
+	prompt.Enabled = false
+	print(player.Name .. " отримав ключ!")
+	task.wait(10)
+	key.Transparency = 0
+	prompt.Enabled = true
+end)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-7/">урок 7</a> і <a href="../urok-8/">урок 8</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Lift</span><button class="copy" type="button" id="copy-12">Копіювати</button></div><pre><code>-- Ліфт: плавно їздить угору й униз
+local TweenService = game:GetService("TweenService")
+local lift = script.Parent
+local info = TweenInfo.new(3)
+local up = TweenService:Create(lift, info, {Position = lift.Position + Vector3.new(0, 20, 0)})
+local down = TweenService:Create(lift, info, {Position = lift.Position})
+while true do
+	task.wait(2)
+	up:Play()
+	up.Completed:Wait()
+	task.wait(2)
+	down:Play()
+	down.Completed:Wait()
+end</code></pre></div><ul class="explain"><li><code>up.Completed:Wait()</code> — зачекай, поки ліфт доїде</li><li>ліфт піднімається на 20 стадів: з 19.5 до 39.5</li></ul><figure class="shot"><figcaption>Ключ узято — їдемо вгору</figcaption><img src="media/LIFT.gif" alt="Гравець бере ключ-картку на тумбі, стає на жовтий ліфт і піднімається до сховища" loading="lazy" style="max-height:330px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 7 з 8 · 15 хв · будівництво</p>
+<h3>Сховище</h3>
+<ol class="chips"><li>Палуба <b>Deck4</b>: <b>28, 2, 45</b>, Position <b>0, 39, -239.5</b></li><li>Стіни сховища — за таблицею, Brick</li><li><b>Door</b>: <b>6, 8, 1</b>, золота, Position <b>0, 44, -238</b></li><li><b>Chest</b>: <b>5, 3.5, 3.5</b>, Wood, Position <b>0, 41.8, -254</b></li><li>В обох — <b>ProximityPrompt</b> і <b>BillboardGui Sign</b> з <b>TextLabel Label</b></li></ol><table class="props"><tr><th>Деталь</th><th>ActionText</th><th>Text у Label</th></tr><tr><td>Door</td><td>Відчинити</td><td>Ключ і 10 монет</td></tr><tr><td>Chest</td><td>Відкрити</td><td>Скарб фабрики</td></tr></table><p class="note">Sign: Size {0, 260}, {0, 54} · StudsOffset 0, 6, 0 (двері) і 0, 5, 0 (скриня). У дверей постав <b>AlwaysOnTop</b> ✓ — інакше напис сховається за стіною.</p>
+<p class="note">Згадай: <a href="../urok-8/">урок 8</a> і <a href="../urok-9/">урок 9</a></p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Стіна</th><th>Size</th><th>Position</th></tr><tr><td>Бічні × 2</td><td class="num">2, 12, 24</td><td>-13, 46, -250 і 13, 46, -250</td></tr><tr><td>Задня</td><td class="num">28, 12, 2</td><td class="num">0, 46, -261</td></tr><tr><td>Передні × 2</td><td class="num">11, 12, 2</td><td>-8.5, 46, -238 і 8.5, 46, -238</td></tr><tr><td>Над дверима</td><td class="num">6, 4, 2</td><td class="num">0, 50, -238</td></tr></table><figure class="shot"><figcaption>Ліфт підвозить до сховища</figcaption><img src="media/OVER3.jpg" alt="Нагорі палуба з цегляним сховищем і золотими дверима, внизу ліфт і тумба з ключем" loading="lazy" style="max-height:480px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-7b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 7 з 8 · продовження · 2 Script</p>
+<h3>Розумні двері й скриня</h3>
+<ol class="chips"><li><b>Door → + → Script</b>, <b>Chest → + → Script</b></li></ol><div class="code"><div class="code-bar"><span>Script у Chest</span><button class="copy" type="button" id="copy-13">Копіювати</button></div><pre><code>-- Скриня: фінал гри!
+local chest = script.Parent
+local prompt = chest.ProximityPrompt
+local label = chest.Sign.Label
+prompt.Triggered:Connect(function(player)
+	chest.Color = Color3.fromRGB(255, 200, 40)
+	chest.Material = Enum.Material.Neon
+	local sparkles = Instance.new("Sparkles")
+	sparkles.Parent = chest
+	prompt.Enabled = false
+	label.Text = "Ти втік із фабрики!"
+	print(player.Name .. " пройшов гру!")
+end)</code></pre></div><figure class="shot"><figcaption>Без ключа — ні. Без монет — ні. Усе є — заходь!</figcaption><img src="media/DOOR.gif" alt="Гравець пробує двері: спершу напис Потрібен ключ, потім Треба ще монет 7, потім Відчинено, і він заходить до скрині" loading="lazy" style="max-height:310px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-8/">урок 8</a> і <a href="../urok-9/">урок 9</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Door</span><button class="copy" type="button" id="copy-14">Копіювати</button></div><pre><code>-- Двері сховища: потрібні ключ І 10 монет
+local door = script.Parent
+local prompt = door.ProximityPrompt
+local label = door.Sign.Label
+prompt.Triggered:Connect(function(player)
+	local coins = player.leaderstats.Coins
+	if player:GetAttribute("HasKey") == true then
+		if coins.Value &gt;= 10 then
+			label.Text = "Відчинено!"
+			door.Transparency = 0.8
+			door.CanCollide = false
+			task.wait(3)
+			door.Transparency = 0
+			door.CanCollide = true
+		else
+			label.Text = "Треба ще монет: " .. (10 - coins.Value)
+			task.wait(2)
+		end
+	else
+		label.Text = "Потрібен ключ!"
+		task.wait(2)
+	end
+	label.Text = "Ключ і 10 монет"
+end)</code></pre></div><ul class="explain"><li>Двері з уроку 8 питали ключ, ворота з уроку 9 — монети. Тут <b>дві перевірки, одна в одній</b></li><li>перший <code>if</code> — чи є ключ, другий — чи вистачає монет</li><li><code>10 - coins.Value</code> — скільки ще зібрати</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 8 з 8 · 10 хв · здача</p>
+<h3>Перевір і здай</h3>
+<ul class="check"><li>Монети рахуються й з’являються знову</li><li>Прискорювач і батут працюють</li><li>Після падіння ти на останньому чекпоінті</li><li>Балка вбиває завдяки тегу Lava</li><li>Міст мигає, стіни їздять</li><li>Без ключа двері не відчиняються</li><li>З ключем, але без монет — теж ні</li><li>Скриня стає золотою</li></ul><ol class="chips"><li><kbd>F5</kbd> — пройди гру від початку до кінця</li><li>Дай зіграти другові</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Поклич учителя</li></ol>
+
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>У ServerScriptService — лише Lava і Stages. Решта скриптів — у своїх деталях</figcaption><img src="media/EX_LAVA.png" alt="Explorer: у ServerScriptService скрипти Lava і Stages" loading="lazy" style="max-height:300px;width:auto"></figure><p class="callout info"><b>Розкажи вчителеві</b>, як працюють двері: що перевіряє перший <code>if</code>, а що — другий.</p>
+    </div>
+  </div>
+</section>
+<section id="otsinka" class="block accent">
+  <p class="eyebrow">Оцінювання</p>
+  <h2>12 балів: за що їх дають</h2>
+  <table class="props"><tr><th>Що перевіряємо</th><th>Балів</th></tr><tr><td>Двір: монети рахуються в таблиці</td><td class="num">2</td></tr><tr><td>Чекпоінти й етапи</td><td class="num">2</td></tr><tr><td>Прискорювач і батут</td><td class="num">1</td></tr><tr><td>Лава з тегом і зникаючі платформи</td><td class="num">2</td></tr><tr><td>Балка, міст або рухомі стіни (хоча б два)</td><td class="num">2</td></tr><tr><td>Ключ, ліфт і двері з двома перевірками</td><td class="num">2</td></tr><tr><td>Пояснив один скрипт своїми словами</td><td class="num">1</td></tr></table>
+  <p class="note">Кожна частина оцінюється окремо. Щось не вийшло — решта балів твоя.</p>
+</section>
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props"><tr><th>Проблема</th><th>Що зробити</th></tr><tr><td>Монети не рахуються</td><td>Скрипт <b>Stages</b> — у ServerScriptService; назва <b>Coins</b> з великої літери</td></tr><tr><td>Після смерті з’являюся у дворі</td><td>Деталі в <b>Checkpoints</b> звуться просто <b>1, 2, 3, 4</b></td></tr><tr><td>Лава чи балка не вбиває</td><td>Тег <b>Lava</b> — без пробілів, з великої літери; перевір обидві деталі</td></tr><tr><td>Батут не докидає</td><td>Збільш <code>power</code> до 140</td></tr><tr><td>Не видно кнопки E</td><td>ProximityPrompt лежить <b>у самій деталі</b>; RequiresLineOfSight ☐</td></tr><tr><td>Ліфт їде не туди</td><td>Перевір Position ліфта <b>до</b> запуску: Y = 19.5</td></tr><tr><td>Напису над дверима немає</td><td>У Sign постав AlwaysOnTop ✓, а Label має Size {1, 0}, {1, 0}</td></tr></table>
+</section>
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики — теж лише з вивченого</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p><p><b>Монети крутяться:</b> візьми бонусний скрипт з уроку 9</p><p><b>Швидша балка:</b> <code>math.rad(2)</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p><p><b>Діамант:</b> захований самоцвіт, що дає одразу <b>+10</b> монет. Згадай бонус уроку 9</p><p><b>Дорожчі двері:</b> 15 монет. Знайди всі числа 10 у скрипті Door</p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p><p><b>П’ятий етап:</b> нова палуба після сховища з чекпоінтом <b>5</b></p><p><b>Друга картка:</b> ще один ключ з атрибутом <b>HasKey2</b> і свої двері</p></div>
+  </div>
+</section>
+<section id="pidsumok" class="block dark">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Підсумок</p>
+<h2>10 уроків в одній грі!</h2>
+<p>Події, цикли, анімації, умови, монети, теги й чекпоінти тепер працюють разом.</p>
+<p class="big">Далі — <a href="../urok-11/">урок 11: Інтерфейс</a></p>
+    </div>
+    <div class="media">
+<ul class="tags"><li>Touched</li><li>WalkSpeed і JumpPower</li><li>TweenService</li><li>ProximityPrompt</li><li>Атрибути</li><li>if … else</li><li>leaderstats</li><li>Теги</li><li>Чекпоінти</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Залікова робота 2. Гру пройдено від старту до фіналу в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>

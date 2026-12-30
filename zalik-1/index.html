@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Залікова робота 1. Ракетна місія</title>
+<meta name="description" content="Залікова робота 1 курсу Roblox Studio для 5–6 класу: гра «Ракетна місія» за матеріалом уроків 1–5. Покрокові інструкції, код і критерії оцінювання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>.num { white-space: nowrap; } .block.accent a { color: #fff; }</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Залікова робота 1 з 4 · Уроки 1–5 · Roblox Studio</p>
+    <h1>Залік 1: «Ракетна місія»</h1>
+    <p class="lead">Велика гра з усього, що було на уроках 1–5: паркур, фортеця, острів і ракета. <b>Нічого нового вчити не треба</b> — лише зібрати вже знайоме в одну гру.</p>
+    <ul class="meta">
+      <li>2 години</li><li>повторення 5 хв</li><li>практика 105 хв</li><li>здача 10 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст залікової роботи">
+  <p class="side-title">Залікова робота 1</p>
+  <p class="side-group">Завдання</p>
+  <a href="#gra">Що будуємо</a>
+  <a href="#povtor">Повторення</a>
+  <a href="#plan">План</a>
+  <p class="side-group">Практика</p>
+  <a href="#krok-1">Крок 1 · Лава</a>
+  <a href="#krok-2">Крок 2 · Платформи</a>
+  <a href="#krok-3">Крок 3 · Чекпоінти</a>
+  <a href="#krok-4">Крок 4 · Стежка</a>
+  <a href="#krok-5">Крок 5 · Фортеця</a>
+  <a href="#krok-5b">Двері й маяк</a>
+  <a href="#krok-6">Крок 6 · Острів</a>
+  <a href="#krok-6b">Портал і скарб</a>
+  <a href="#krok-7">Крок 7 · Ракета</a>
+  <a href="#krok-7b">Скрипт заправки</a>
+  <a href="#krok-8">Крок 8 · Здача</a>
+  <p class="side-group">Підсумок</p>
+  <a href="#otsinka">Бали</a>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<section id="gra" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Твоє завдання</p>
+<h2>Що будуємо</h2>
+<p class="big">Одна велика гра з усього, що ти вже вмієш. <span class="hl">Нових команд немає!</span></p>
+<p>Лава заливає долину. Пройди паркур, відшукай таємні двері у фортеці, стрибни в портал — і запусти ракету з острова.</p>
+<table class="keys"><tr><td><b>Етап 1</b></td><td>різнокольорові платформи над лавою</td></tr><tr><td><b>Етап 2</b></td><td>вузька стежка з рухомою лавою</td></tr><tr><td><b>Етап 3</b></td><td>фортеця, таємні двері й портал</td></tr><tr><td><b>Фінал</b></td><td>острів, скарб у печері та ракета</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Уся гра від старту до запуску ракети</figcaption><img src="media/FULL.gif" alt="Гравець стрибає кольоровими платформами над лавою, пробігає повз рухому лаву, проходить крізь таємні двері, потрапляє через портал на острів і запускає ракету" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section id="povtor" class="block accent">
+  <div class="two">
+    <div class="text">
+<h3>Повторення за 5 хвилин</h3>
+<p>Усе, що знадобиться, вже було. Забув — відкрий потрібний урок.</p>
+<table class="keys"><tr><td><a href="../urok-1/">урок 1</a></td><td>деталі, Script, Touched, <code>while true do</code>, випадковий колір, Sparkles</td></tr><tr><td><a href="../urok-2/">урок 2</a></td><td>Model, PointLight, таємні двері</td></tr><tr><td><a href="../urok-3/">урок 3</a></td><td>Terrain, обертання, портал</td></tr><tr><td><a href="../urok-4/">урок 4</a></td><td>лава, команди й чекпоінти, цикл <code>for</code></td></tr><tr><td><a href="../urok-5/">урок 5</a></td><td>змінні, табличка, лічильник, ракета</td></tr></table>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Рядок коду</th><th>Що робить</th></tr>
+<tr><td><code>script.Parent</code></td><td>деталь, у якій лежить скрипт</td></tr>
+<tr><td><code>.Touched:Connect(...)</code></td><td>виконай код, коли хтось торкнувся</td></tr>
+<tr><td><code>FindFirstChild("Humanoid")</code></td><td>перевіряє, чи це персонаж</td></tr>
+<tr><td><code>while true do … end</code></td><td>повторюй без кінця</td></tr>
+<tr><td><code>for i = 1, 100 do … end</code></td><td>повтори 100 разів</td></tr>
+<tr><td><code>count = count + 1</code></td><td>збільш лічильник на 1</td></tr>
+<tr><td><code>task.wait(1)</code></td><td>зачекай 1 секунду</td></tr></table>
+<p class="callout warn">У циклі <code>while true do</code> завжди має бути <code>task.wait</code>, інакше гра зависне.</p>
+    </div>
+  </div>
+</section>
+<section id="plan" class="block">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Практика</p>
+<h2>План на 2 години</h2>
+<table class="props"><tr><th>Крок</th><th>Хвилин</th></tr><tr><td>Повторення</td><td class="num">5</td></tr><tr><td>1. Лава й старт</td><td class="num">10</td></tr><tr><td>2. Платформи</td><td class="num">10</td></tr><tr><td>3. Чекпоінти</td><td class="num">15</td></tr><tr><td>4. Стежка з лавою</td><td class="num">15</td></tr><tr><td>5. Фортеця</td><td class="num">20</td></tr><tr><td>6. Острів і портал</td><td class="num">20</td></tr><tr><td>7. Ракета</td><td class="num">15</td></tr><tr><td>8. Перевірка й здача</td><td class="num">10</td></tr></table>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Карта гри: старт, платформи, стежка, фортеця, острів</figcaption><img src="media/OVER.jpg" alt="Вигляд згори: зелений старт, п’ять платформ, стежка, фортеця з двома вежами, далі острів з горою і ракетою" loading="lazy"></figure><p class="callout info"><b>Position</b> у таблицях допоможе поставити деталь точно. Її вписують у <b>Properties</b>. Можна й на око — головне, щоб гравець міг дострибнути.</p><p class="note">Не встигаєш? Обов’язкові кроки <b>1–5</b> і <b>7</b>. Ракету тоді постав прямо у фортеці.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-1" class="block step">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 1 з 8 · 10 хв · Script</p>
+<h3>Лава й стартовий острів</h3>
+<ol class="chips"><li><b>New → Baseplate</b>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, назва <b>Zalik1</b></li><li>Видали <b>Baseplate</b> і старий <b>SpawnLocation</b></li><li>Додай два <b>Part</b> з таблиці, обидва <b>Anchored</b> ✓</li><li><b>LavaFloor → + → Script</b>, встав код</li></ol><table class="props"><tr><th>Назва</th><th>Size</th><th>Position</th><th>Вигляд</th></tr><tr><td><b>LavaFloor</b></td><td class="num">300, 1, 200</td><td class="num">0, 1, -45</td><td>Neon, оранжева</td></tr><tr><td><b>StartIsland</b></td><td class="num">24, 4, 20</td><td class="num">0, 10, 20</td><td>Grass, зелений</td></tr></table>
+<p class="note">Згадай: <a href="../urok-1/">урок 1</a> і <a href="../urok-4/">урок 4</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у LavaFloor</span><button class="copy" type="button" id="copy-1">Копіювати</button></div><pre><code>-- Лава: торкнувся — спочатку!
+local lava = script.Parent
+lava.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)</code></pre></div><ul class="explain"><li><code>hit</code> — те, що торкнулося лави: нога чи рука персонажа</li><li><code>hit.Parent</code> — сам персонаж</li><li><code>humanoid.Health = 0</code> — здоров’я на нуль, персонаж з’являється знову</li></ul><p class="callout info">Цей самий скрипт знадобиться ще тричі. Просто копіюй його в кожну нову лаву.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-2" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 2 з 8 · 10 хв · Script</p>
+<h3>П’ять платформ</h3>
+<ol class="chips"><li>Part <b>6, 1, 6</b> → назва <b>Platform</b>, Anchored ✓</li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — ще 4, розстав за таблицею</li><li>Кожній — свій яскравий колір</li><li>Третю назви <b>Chameleon</b> і додай у неї Script</li></ol><table class="props"><tr><th>Платформа</th><th>Position</th></tr><tr><td class="num">1</td><td class="num">2, 11.5, 3</td></tr><tr><td class="num">2</td><td class="num">-2, 11.5, -7</td></tr><tr><td>3 · Chameleon</td><td class="num">2, 11.5, -17</td></tr><tr><td class="num">4</td><td class="num">-2, 11.5, -27</td></tr><tr><td class="num">5</td><td class="num">2, 11.5, -37</td></tr></table>
+<p class="note">Згадай: <a href="../urok-1/">урок 1</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Chameleon</span><button class="copy" type="button" id="copy-2">Копіювати</button></div><pre><code>-- Платформа-хамелеон
+local platform = script.Parent
+while true do
+	local r = math.random(0, 255)
+	local g = math.random(0, 255)
+	local b = math.random(0, 255)
+	platform.Color = Color3.fromRGB(r, g, b)
+	task.wait(0.5)
+end</code></pre></div><ul class="explain"><li><code>math.random(0, 255)</code> — випадкове число</li><li><code>Color3.fromRGB(r, g, b)</code> — колір із трьох чисел</li></ul><figure class="shot"><figcaption>Етап 1 і стежка етапу 2</figcaption><img src="media/PARK.gif" alt="Гравець перестрибує з платформи на платформу, далі біжить стежкою повз рухому червону лаву" loading="lazy" style="max-height:330px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-3" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 3 з 8 · 15 хв</p>
+<h3>Чекпоінти</h3>
+<ol class="chips"><li>Майданчик <b>Checkpoint</b>: Part <b>12, 4, 12</b>, Slate, Position <b>0, 10, -50</b></li><li>Немає <b>Teams</b> в Explorer? <b>View → Command Bar</b>, встав рядок праворуч, <kbd>Enter</kbd></li><li><b>Teams → + → Team</b> × 3: «Етап 1», «Етап 2», «Етап 3»</li><li>TeamColor: синій, жовтий, зелений</li><li>AutoAssignable ✓ лише в «Етап 1»</li><li>Додай три <b>SpawnLocation</b> за таблицею</li></ol><p class="callout warn">У кожному SpawnLocation: <b>Neutral</b> ☐, <b>AllowTeamChangeOnTouch</b> ✓. Інакше чекпоінт не спрацює.</p>
+<p class="note">Згадай: <a href="../urok-4/">урок 4</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Command Bar</span><button class="copy" type="button" id="copy-3">Копіювати</button></div><pre><code>game:GetService("Teams")</code></pre></div><table class="props"><tr><th>Чекпоінт</th><th>TeamColor</th><th>Position</th></tr><tr><td>Етап 1</td><td>Bright blue</td><td class="num">0, 12.5, 23</td></tr><tr><td>Етап 2</td><td>Bright yellow</td><td class="num">0, 12.5, -50</td></tr><tr><td>Етап 3</td><td>Bright green</td><td class="num">0, 12.5, -100</td></tr></table><figure class="shot"><figcaption>Упав у лаву — повернувся на свій чекпоінт</figcaption><img src="media/BACK.gif" alt="Персонаж падає в лаву і з’являється на зеленому чекпоінті у фортеці" loading="lazy" style="max-height:400px;width:auto"></figure><p class="note">Третій чекпоінт поки висить у повітрі. Фортецю під ним збудуємо на кроці 5.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-4" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 4 з 8 · 15 хв · Script</p>
+<h3>Стежка з рухомою лавою</h3>
+<ol class="chips"><li>Побудуй деталі з таблиці, усі Anchored ✓</li><li>У кожну <b>LavaBrick</b> і в <b>MovingLava</b> скопіюй скрипт лави з кроку 1</li><li><b>MovingLava → + → Script</b> → назва <b>Mover</b>, встав код</li><li><kbd>F5</kbd> — проскоч, поки лава збоку</li></ol><table class="props"><tr><th>Назва</th><th>Size</th><th>Position</th></tr><tr><td><b>Path</b></td><td class="num">5, 4, 30</td><td class="num">0, 10, -71</td></tr><tr><td><b>LavaBrick</b></td><td class="num">5, 1, 2</td><td class="num">0, 12.3, -63</td></tr><tr><td><b>LavaBrick</b></td><td class="num">5, 1, 2</td><td class="num">0, 12.3, -79</td></tr><tr><td><b>MovingLava</b></td><td class="num">2, 3, 2</td><td class="num">-4, 13.5, -71</td></tr></table><figure class="shot"><figcaption>У MovingLava два скрипти</figcaption><img src="media/EX_LAVA.png" alt="Explorer: у MovingLava лежать Mover і Script" loading="lazy" style="max-height:210px;width:auto"></figure>
+<p class="note">Згадай: <a href="../urok-4/">урок 4</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script Mover</span><button class="copy" type="button" id="copy-4">Копіювати</button></div><pre><code>-- Лава, що їздить туди-сюди!
+local lava = script.Parent
+local start = lava.Position
+while true do
+	for i = 0, 40 do
+		lava.Position = start + Vector3.new(i * 0.2, 0, 0)
+		task.wait(0.03)
+	end
+	for i = 40, 0, -1 do
+		lava.Position = start + Vector3.new(i * 0.2, 0, 0)
+		task.wait(0.03)
+	end
+end</code></pre></div><ul class="explain"><li><code>start</code> — запам’ятали, звідки лава почала</li><li>Перший <code>for</code> везе її вправо: 40 кроків по 0.2 стада</li><li>Другий <code>for</code> рахує назад: 40, 39, 38 … 0</li></ul><p class="callout info">В уроці 4 лава їздила по <b>Z</b>. Тут стежка йде вздовж Z, тому лава їздить <b>упоперек</b> — по <b>X</b>. Змінилося лише місце числа у Vector3.new.</p>
+    </div>
+  </div>
+</section>
+<section id="krok-5" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 5 з 8 · 20 хв · будівництво</p>
+<h3>Фортеця</h3>
+<ol class="chips"><li>Підлога <b>Base</b>: <b>28, 4, 42</b>, Slate, Position <b>0, 10, -107</b></li><li>Стіни — за таблицею, Material <b>Brick</b></li><li>Зубці: 7 кубиків <b>2, 2, 2</b> нагорі передньої стіни, <kbd>Ctrl</kbd> + <kbd>D</kbd></li><li>Вежа: Cylinder <b>22, 8, 8</b> стоячи + Cylinder <b>2, 10, 10</b> зверху. Виділи обидва → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Tower</b></li><li><kbd>Ctrl</kbd> + <kbd>D</kbd> — друга вежа</li></ol><p class="note">Вежі стоять по кутах: X = <b>-14</b> і <b>14</b>, Z = <b>-92</b>. Прапорець на вежі — за бажанням.</p>
+<p class="note">Згадай: <a href="../urok-2/">урок 2</a></p>
+    </div>
+    <div class="media">
+<table class="props"><tr><th>Стіна</th><th>Size</th><th>Position</th></tr><tr><td>Передня ліворуч і праворуч</td><td class="num">11, 12, 2</td><td>-8.5, 18, -91 і 8.5, 18, -91</td></tr><tr><td>Над дверима</td><td class="num">6, 4, 2</td><td class="num">0, 22, -91</td></tr><tr><td>Бічні</td><td class="num">2, 12, 38</td><td>-13, 18, -109 і 13, 18, -109</td></tr><tr><td>Задня</td><td class="num">28, 12, 2</td><td class="num">0, 18, -127</td></tr><tr><td><b>SecretDoor</b></td><td class="num">6, 8, 2</td><td class="num">0, 16, -91</td></tr></table><figure class="shot"><figcaption>Фортеця: двері сховані в передній стіні</figcaption><img src="media/CASTLE.jpg" alt="Цегляна фортеця з двома круглими вежами, прапорцем і жовтим маяком; до неї веде стежка з лавою" loading="lazy" style="max-height:470px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-5b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 5 з 8 · продовження · 2 Script</p>
+<h3>Таємні двері й маяк</h3>
+<ol class="chips"><li><b>SecretDoor → + → Script</b>, встав код</li><li>На праву вежу — куля <b>Beacon</b> <b>5, 5, 5</b>, жовта, Anchored ✓</li><li>У Beacon: <b>PointLight</b> (Range <b>25</b>) і <b>Script</b></li><li><kbd>F5</kbd> — торкнись стіни посередині</li></ol><div class="code"><div class="code-bar"><span>Script у Beacon</span><button class="copy" type="button" id="copy-5">Копіювати</button></div><pre><code>-- Маяк на вежі
+local beacon = script.Parent
+local light = beacon.PointLight
+while true do
+	beacon.Material = Enum.Material.Neon
+	light.Enabled = true
+	task.wait(1)
+	beacon.Material = Enum.Material.SmoothPlastic
+	light.Enabled = false
+	task.wait(1)
+end</code></pre></div>
+<p class="note">Згадай: <a href="../urok-2/">урок 2</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у SecretDoor</span><button class="copy" type="button" id="copy-6">Копіювати</button></div><pre><code>-- Таємні двері: торкнись — і пройдеш крізь стіну!
+local door = script.Parent
+local open = false
+door.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and open == false then
+		open = true
+		door.Transparency = 0.7
+		door.CanCollide = false
+		task.wait(3)
+		door.Transparency = 0
+		door.CanCollide = true
+		open = false
+	end
+end)</code></pre></div><ul class="explain"><li><code>open == false</code> — двері зараз зачинені</li><li><code>Transparency = 0.7</code> і <code>CanCollide = false</code> — видно й можна пройти</li><li>через 3 секунди все повертається назад</li></ul><figure class="shot"><figcaption>Крізь стіну — у фортецю, далі — в портал</figcaption><img src="media/DOOR.gif" alt="Гравець торкається цегляної стіни, вона стає прозорою, він проходить усередину" loading="lazy" style="max-height:300px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-6" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 6 з 8 · 20 хв · Terrain</p>
+<h3>Острів за фортецею</h3>
+<ol class="chips"><li><b>Terrain → Edit → Sea Level</b> або Draw з матеріалом <b>Water</b> — море за фортецею</li><li><b>Draw · Add</b>: Rock — основа, Sand — берег, Grass — середина. Острів десь за <b>100</b> стадів від фортеці</li><li>Гора: <b>Rock</b> знизу вгору, шапка — <b>Snow</b></li><li>Озеро й печера — <b>Subtract</b>, далі вода</li><li>Верх острова — на висоті приблизно <b>20</b></li></ol><p class="callout warn">Стеж, щоб вода й острів <b>не накрили</b> фортецю та стежку. Постав камеру збоку й перевір.</p><p class="note">На скріншоті центр острова має координати 0, 20, -240.</p>
+<p class="note">Згадай: <a href="../urok-3/">урок 3</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Острів: гора, печера, озеро й місце для ракети</figcaption><img src="media/ISLAND.jpg" alt="Острів із піщаним берегом, травою, скелястою горою зі сніжною шапкою, озером, червоною кнопкою і ракетою" loading="lazy" style="max-height:400px;width:auto"></figure><figure class="shot"><figcaption>У печері — кристал і скриня</figcaption><img src="media/CAVE.jpg" alt="Вхід до печери в горі, всередині блакитний кристал і дерев’яна скриня" loading="lazy" style="max-height:330px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-6b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 6 з 8 · продовження · 3 Script</p>
+<h3>Портал, кристал і скарб</h3>
+<ol class="chips"><li>Усі Anchored ✓. Portal: Neon, Transparency <b>0.25</b>, <b>CanCollide</b> ☐</li><li>У <b>Portal</b>, <b>Crystal</b> і <b>Treasure</b> додай по Script. У скрині <code>found</code> стежить, щоб вона спрацювала лише раз</li></ol><div class="code"><div class="code-bar"><span>Script у Portal</span><button class="copy" type="button" id="copy-7">Копіювати</button></div><pre><code>-- Портал: зайди — і ти біля ракети!
+local portal = script.Parent
+local peak = workspace.Peak
+portal.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		local root = hit.Parent.HumanoidRootPart
+		root.CFrame = peak.CFrame + Vector3.new(0, 5, 0)
+	end
+end)</code></pre></div><ul class="explain"><li><code>+ Vector3.new(0, 5, 0)</code> — з’явитися трохи вище, щоб не застрягти</li></ul>
+<p class="note">Згадай: <a href="../urok-1/">урок 1</a> і <a href="../urok-3/">урок 3</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Crystal</span><button class="copy" type="button" id="copy-8">Копіювати</button></div><pre><code>-- Чарівний кристал: крутиться й світиться!
+local crystal = script.Parent
+while true do
+	crystal.CFrame = crystal.CFrame * CFrame.Angles(0, math.rad(5), 0)
+	task.wait(0.03)
+end</code></pre></div><table class="props"><tr><th>Назва</th><th>Size</th><th>Куди</th></tr><tr><td><b>Peak</b></td><td class="num">6, 1, 6</td><td>на вершину гори</td></tr><tr><td><b>Portal</b></td><td class="num">8, 9, 1</td><td>0, 16.5, -121 — у фортеці</td></tr><tr><td><b>Crystal</b></td><td class="num">2, 5, 2</td><td>у печеру, + PointLight</td></tr><tr><td><b>Treasure</b></td><td class="num">4, 3, 3</td><td>біля кристала, Wood</td></tr></table><div class="code"><div class="code-bar"><span>Script у Treasure</span><button class="copy" type="button" id="copy-9">Копіювати</button></div><pre><code>-- Скриня: стає золотою й блищить
+local treasure = script.Parent
+local found = false
+treasure.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and found == false then
+		found = true
+		treasure.Color = Color3.fromRGB(255, 200, 0)
+		treasure.Material = Enum.Material.Neon
+		local sparkles = Instance.new("Sparkles")
+		sparkles.Parent = treasure
+		print(hit.Parent.Name .. " знайшов скарб!")
+	end
+end)</code></pre></div>
+    </div>
+  </div>
+</section>
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 7 з 8 · 15 хв · будівництво</p>
+<h3>Кнопка, табличка й ракета</h3>
+<ol class="chips"><li>Ракета: Cylinder <b>12, 5, 5</b> стоячи → <b>Body</b>; червона Sphere <b>5, 5, 5</b> → <b>Nose</b>; 4 крила <b>Fin</b></li><li>Виділи все → <kbd>Ctrl</kbd> + <kbd>G</kbd> → <b>Rocket</b>, усе Anchored ✓</li><li>Майданчик <b>LaunchPad</b> <b>12, 1, 12</b>, DiamondPlate</li><li><b>ButtonBase</b> <b>8, 1, 8</b> і на ньому <b>Button</b> <b>5, 1, 5</b>, Neon, червона</li><li><b>Button → + → BillboardGui → Sign</b>, у ньому <b>TextLabel → Label</b></li></ol><table class="props"><tr><th>Об’єкт</th><th>Властивості</th></tr><tr><td><b>Sign</b></td><td>Size {0, 300}, {0, 70} · StudsOffset 0, 8, 0</td></tr><tr><td><b>Label</b></td><td>Size {1, 0}, {1, 0} · TextScaled ✓ · Text «Паливо: 0 / 5»</td></tr></table><p class="callout warn">Назви точно: <b>Rocket</b>, <b>Body</b>, <b>Sign</b>, <b>Label</b>. Скрипт шукає їх за іменем.</p>
+<p class="note">Згадай: <a href="../urok-5/">урок 5</a></p>
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>П’ять натискань — і старт</figcaption><img src="media/ROCKET.gif" alt="Гравець п’ять разів стає на кнопку, табличка рахує паливо до 5 з 5, ракета злітає з вогнем" loading="lazy" style="max-height:440px;width:auto"></figure><figure class="shot"><figcaption>Button: Script і Sign з Label</figcaption><img src="media/EX_BUTTON.png" alt="Explorer: у Button лежать Script і Sign, у Sign — Label" loading="lazy" style="max-height:250px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+<section id="krok-7b" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+<p class="pill">Крок 7 з 8 · продовження · Script</p>
+<h3>Скрипт заправки</h3>
+<ol class="chips"><li><b>Button → + → Script</b></li><li>Встав <b>частину 1</b></li><li>Одразу під нею — <b>частину 2</b></li><li><kbd>F5</kbd> — стань на кнопку, зійди, стань знову. Так 5 разів</li></ol><div class="code"><div class="code-bar"><span>Script у Button · частина 1</span><button class="copy" type="button" id="copy-10">Копіювати</button></div><pre><code>-- Заправка: 5 натискань — і ракета летить!
+local button = script.Parent
+local label = button.Sign.Label
+local rocket = workspace.Rocket
+local count = 0
+local ready = true
+button.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid and ready then
+		ready = false
+		count = count + 1
+		label.Text = "Паливо: " .. count .. " / 5"
+		print("Паливо: " .. count)
+		button.Color = Color3.fromRGB(70, 220, 90)
+		task.wait(1)
+		button.Color = Color3.fromRGB(255, 70, 70)</code></pre></div>
+<p class="note">Згадай: <a href="../urok-5/">урок 5</a></p>
+    </div>
+    <div class="media">
+<div class="code"><div class="code-bar"><span>Script у Button · частина 2</span><button class="copy" type="button" id="copy-11">Копіювати</button></div><pre><code>		if count == 5 then
+			label.Text = "Місію виконано!"
+			local fire = Instance.new("Fire")
+			fire.Parent = rocket.Body
+			for i = 1, 100 do
+				rocket:PivotTo(rocket:GetPivot() + Vector3.new(0, 1, 0))
+				task.wait(0.03)
+			end
+			task.wait(2)
+			rocket:PivotTo(rocket:GetPivot() - Vector3.new(0, 100, 0))
+			fire:Destroy()
+			count = 0
+			label.Text = "Паливо: 0 / 5"
+		end
+		ready = true
+	end
+end)</code></pre></div><ul class="explain"><li><code>ready</code> — поки false, нові дотики не рахуються</li><li><code>count == 5</code> — паливо повне, можна летіти</li><li><code>for i = 1, 100</code> — 100 маленьких кроків угору по 1 стаду</li><li><code>- Vector3.new(0, 100, 0)</code> — ракета повертається, а <code>count = 0</code> починає все спочатку</li></ul>
+    </div>
+  </div>
+</section>
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+<p class="pill">Крок 8 з 8 · 10 хв · здача</p>
+<h3>Перевір і здай</h3>
+<ul class="check"><li>Старт на синьому SpawnLocation</li><li>Лава повертає на останній чекпоінт</li><li>Chameleon змінює колір</li><li>Рухома лава їздить і вбиває</li><li>Таємні двері відчиняються й зачиняються</li><li>Портал переносить на гору</li><li>Кристал крутиться, скриня блищить</li><li>Після 5 натискань ракета злітає</li></ul><ol class="chips"><li><kbd>F5</kbd> — пройди гру <b>від початку до кінця</b></li><li>Дай зіграти другові</li><li><kbd>Shift</kbd> + <kbd>F5</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li>Поклич учителя</li></ol>
+
+    </div>
+    <div class="media">
+<figure class="shot"><figcaption>Скарб знайдено!</figcaption><img src="media/CHEST.gif" alt="Персонаж торкається скрині в печері, вона стає золотою і блищить" loading="lazy" style="max-height:430px;width:auto"></figure><p class="callout info"><b>Розкажи вчителеві</b> про один свій скрипт: що він робить і навіщо в ньому кожна змінна.</p>
+    </div>
+  </div>
+</section>
+<section id="otsinka" class="block accent">
+  <p class="eyebrow">Оцінювання</p>
+  <h2>12 балів: за що їх дають</h2>
+  <table class="props"><tr><th>Що перевіряємо</th><th>Балів</th></tr><tr><td>Лава, платформи й стартовий острів</td><td class="num">2</td></tr><tr><td>Три чекпоінти працюють</td><td class="num">2</td></tr><tr><td>Рухома лава їздить і вбиває</td><td class="num">1</td></tr><tr><td>Фортеця з таємними дверима</td><td class="num">2</td></tr><tr><td>Острів, портал і кристал</td><td class="num">2</td></tr><tr><td>Кнопка рахує, ракета злітає</td><td class="num">2</td></tr><tr><td>Пояснив один скрипт своїми словами</td><td class="num">1</td></tr></table>
+  <p class="note">Кожна частина оцінюється окремо. Щось не вийшло — решта балів твоя.</p>
+</section>
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props"><tr><th>Проблема</th><th>Що зробити</th></tr><tr><td>З’являюся не на тому чекпоінті</td><td>У всіх SpawnLocation <b>Neutral</b> ☐; AutoAssignable ✓ лише в «Етап 1»</td></tr><tr><td>Не можу дострибнути</td><td>Між платформами має бути 4–6 стадів. Перевір Position</td></tr><tr><td>Лава не вбиває</td><td>Script лежить <b>всередині</b> кожної лави, <code>Humanoid</code> і <code>Health</code> — з великої літери</td></tr><tr><td>Двері не відчиняються</td><td>Скрипт — у <b>SecretDoor</b>, а не в сусідній стіні</td></tr><tr><td>Портал не працює</td><td>Деталь на горі зветься точно <b>Peak</b> і лежить просто у Workspace</td></tr><tr><td>Ракета не летить</td><td>Модель — <b>Rocket</b>, у ній є <b>Body</b>; у Button є <b>Sign</b> з <b>Label</b></td></tr><tr><td>Ракета розсипалась</td><td>Усі її деталі Anchored ✓</td></tr></table>
+</section>
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики — теж лише з вивченого</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p><p><b>Свій стиль:</b> зміни кольори фортеці, прикрась острів деревами й камінням</p><p><b>Швидша лава:</b> у Mover зміни <code>0.03</code> на <code>0.015</code></p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p><p><b>Дим:</b> додай ракеті ще й Smoke — так само, як Fire. Не забудь <code>:Destroy()</code></p><p><b>Відлік:</b> перед стартом покажи на табличці 3, 2, 1. Потрібні <code>for i = 3, 1, -1 do</code>, <code>label.Text = "Старт: " .. i</code> і <code>task.wait(1)</code></p></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p><p><b>Етап 4:</b> власна ділянка паркуру з новою командою й чекпоінтом</p><p><b>Другий портал:</b> з острова назад на старт. Скопіюй Portal і зміни деталь, до якої він веде</p></div>
+  </div>
+</section>
+<section id="pidsumok" class="block dark">
+  <div class="two">
+    <div class="text">
+<p class="eyebrow">Підсумок</p>
+<h2>Перші 5 уроків — твої!</h2>
+<p>Ти сам склав велику гру з чотирьох частин: паркур, фортеця, острів і ракета.</p>
+<p class="big">Далі — <a href="../urok-6/">урок 6: Пастки й події</a></p>
+    </div>
+    <div class="media">
+<ul class="tags"><li>Деталі й моделі</li><li>Terrain</li><li>Touched</li><li>while і for</li><li>if … and</li><li>Змінні й лічильник</li><li>Чекпоінти</li><li>Табличка</li><li>Fire і Sparkles</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Залікова робота 1. Гру пройдено від старту до фіналу в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+</body>
+</html>
