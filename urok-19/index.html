@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 19. Гейм-дизайн — створи власну гру</title>
+<meta name="description" content="Курс Roblox Studio для 5–6 класу. Урок 19: гейм-дизайн — мета, правила, виклик і нагорода, жанри, сірий прототип, складність і плейтест. Рушій гри на тегах для паркуру, збирача й виживання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<style>
+.dice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dice div { background: var(--blue-soft); border-radius: 14px; padding: 14px 18px; }
+.dice span { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.dice b { font-family: var(--display); font-size: 22px; line-height: 1.25; }
+.roll { align-self: flex-start; font: 700 18px var(--display); color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 12px; padding: 12px 22px; cursor: pointer; }
+.roll:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 600px) { .dice { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← Усі уроки</a>
+    <p class="eyebrow">Урок 19 з 20 · Roblox Studio · Гейм-дизайн</p>
+    <h1>Створи власну гру</h1>
+    <p class="lead">Сьогодні немає однієї гри для всіх. Ти — <b>гейм-дизайнер</b>: сам обираєш жанр, вигадуєш правила й будуєш свій світ. А «рушій», який рахує час, зірки й перемоги, — спільний для всіх трьох жанрів.</p>
+    <ul class="meta">
+      <li>100 хвилин</li><li>теорія 20 хв</li><li>практика 65 хв</li><li>плейтест 15 хв</li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="side" aria-label="Зміст уроку">
+  <p class="side-title">Зміст уроку</p>
+  <p class="side-group">Теорія</p>
+  <a href="#teoriya">Що робить гру грою</a>
+  <a href="#zhanry">Три жанри</a>
+  <a href="#vyklyk">Спробуй ще раз</a>
+  <a href="#prototyp">Сірий прототип</a>
+  <a href="#skladnist">Складність</a>
+  <p class="side-group">Практика</p>
+  <a href="#praktyka">Твоя гра</a>
+  <a href="#krok-1">Крок 1 · Ідея</a>
+  <a href="#krok-2">Крок 2 · Рушій</a>
+  <a href="#krok-3">Крок 3 · Чотири теги</a>
+  <a href="#krok-4">Крок 4 · Раунд</a>
+  <a href="#krok-5">Крок 5 · Табличка</a>
+  <a href="#krok-6">Крок 6 · Полігон</a>
+  <a href="#krok-7">Крок 7 · Обери жанр</a>
+  <a href="#parkur">— Паркур</a>
+  <a href="#zbyrach">— Збирач</a>
+  <a href="#vyzhyvannya">— Виживання</a>
+  <a href="#krok-8">Крок 8 · Краса й тест</a>
+  <p class="side-group">Наприкінці</p>
+  <a href="#pomylky">Помилки</a>
+  <a href="#bonus">Бонуси</a>
+  <a href="#pidsumok">Підсумок</a>
+</nav>
+
+<main>
+
+<!-- Кожен блок: текст ліворуч (~35%), скріни й GIF праворуч (~65%) -->
+
+<section id="teoriya" class="block">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 1 · Теорія</p>
+      <h2>Що робить гру грою?</h2>
+      <p class="big">Не графіка, а <span class="hl">чотири речі</span>:</p>
+      <table class="keys">
+        <tr><td><b>Мета</b></td><td>чого хоче гравець: дійти, зібрати, вижити</td></tr>
+        <tr><td><b>Правила</b></td><td>що можна, а що ні: «червоного не торкайся»</td></tr>
+        <tr><td><b>Виклик</b></td><td>що заважає: прірва, час, балка</td></tr>
+        <tr><td><b>Нагорода</b></td><td>за що старатися: зірка, «Перемога!», рекорд</td></tr>
+      </table>
+      <p class="note">Пригадай улюблену гру. Яка в ній мета? А що заважає?</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Три різні гри — і один скрипт на всіх</figcaption><img src="media/S0.jpg" alt="Три гри: паркур на зелених острівцях серед хмар над фіолетовим туманом; лабіринт із живоплоту з жовтими зірками й червоними пастками; крижана арена з червоною балкою, що обертається" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zhanry" class="block accent">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Головне сьогодні</p>
+      <h3>Три жанри на вибір</h3>
+      <table class="keys">
+        <tr><td><b>Паркур</b></td><td>дійди до фінішу. Весело, бо треба <b>точно стрибати</b></td></tr>
+        <tr><td><b>Збирач</b></td><td>знайди всі зірки. Весело <b>шукати</b> й обирати шлях</td></tr>
+        <tr><td><b>Виживання</b></td><td>протримайся до кінця. Весело, бо <b>страшно програти</b></td></tr>
+      </table>
+      <p class="callout info">Жанр — це <b>що робить гравець</b>. А тема — <b>де це відбувається</b>. Паркур буває і в хмарах, і на кухні, і в космосі!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Паркур → збирач → виживання</figcaption><img src="media/FULL.gif" alt="По черзі три гри: гравець перестрибує червоні смуги й добігає до фінішу; гравець у лабіринті збирає останню зірку й біжить до воріт; гравець на крижаній арені перестрибує балку. Щоразу з’являється напис Перемога!" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vyklyk" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Помилився — спробуй ще раз</h3>
+      <p>Гравець ходить по колу, і це коло тримає його в грі:</p>
+      <ol class="chips"><li><b>Спробував</b></li><li><b>Помилився</b> — і зрозумів чому</li><li><b>Спробував інакше</b></li><li><b>Вийшло!</b> → складніше завдання</li></ol>
+      <table class="keys">
+        <tr><td>Чесна пастка</td><td>червона, її видно здалеку: «сам винен, спробую ще»</td></tr>
+        <tr><td>Нечесна пастка</td><td>невидима або одразу за рогом: «дурна гра, йду»</td></tr>
+      </table>
+      <p class="note">Домовимося: <b>червоне = небезпека</b>, <b>жовте = мета</b>, <b>синє = допомога</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Зачепив червоне — знову на старті</figcaption><img src="media/FAIL.gif" alt="Гравець біжить острівцями, чіпляє червону смугу й розсипається; за кілька секунд він знову стоїть на старті, а час іде далі" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prototyp" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Спершу сіре, потім гарне</h3>
+      <p>Справжні студії спочатку будують рівень із <b>простих сірих блоків</b>. Це <b>прототип</b>.</p>
+      <ol class="chips"><li>Побудуй із сірих блоків</li><li>Пограй сам: чи цікаво?</li><li>Нецікаво — перестав блоки, це 10 секунд</li><li>Цікаво — <b>тепер</b> прикрашай</li></ol>
+      <p class="callout warn">Якщо спершу прикрасити, шкода буде міняти. А міняти доведеться <b>завжди</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Той самий рівень: прототип і готова гра</figcaption><img src="media/GREYBOX.jpg" alt="Ліворуч рівень із сірих платформ, кольорові лише червоні смуги й жовтий фініш; праворуч той самий рівень із травою, рожевими деревами, хмарами, аркою і фіолетовим туманом" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="skladnist" class="block">
+  <div class="two">
+    <div class="text">
+      <h3>Складність — це сходинки</h3>
+      <table class="keys">
+        <tr><td>1. <b>Навчи</b></td><td>перший стрибок короткий, упасти майже неможливо</td></tr>
+        <tr><td>2. <b>Дай звикнути</b></td><td>ще кілька таких самих</td></tr>
+        <tr><td>3. <b>Додай нове</b></td><td>з’являються червоні смуги</td></tr>
+        <tr><td>4. <b>Перевір</b></td><td>останній стрибок перед фінішем — найважчий</td></tr>
+      </table>
+      <p class="callout info">Ти граєш у свою гру краще за всіх — ти ж її зробив. Якщо тобі «нормально», новачкові <b>дуже важко</b>. Роби легше!</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Від простого стрибка — до двох смуг поспіль</figcaption><img src="media/OBBY.gif" alt="Гравець проходить увесь паркур: спершу прості острівці, потім дві червоні смуги, ще два острівці й фініш із написом Перемога!" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="praktyka" class="block dark">
+  <div class="two">
+    <div class="text">
+      <p class="eyebrow">Частина 2 · Практика · 65 хвилин</p>
+      <h2>Твоя власна гра</h2>
+      <p>Спершу збираємо рушій: він однаковий у всіх. Потім кожен обирає <b>один</b> жанр і будує свій рівень. Щоб деталь ожила, досить дати їй <b>тег</b>.</p>
+      <ul class="tags"><li>8 кроків</li><li>1 Script</li><li>1 LocalScript</li><li>4 теги</li><li>3 жанри</li></ul>
+    </div>
+    <div class="media">
+      <table class="keys">
+        <tr><td><b>Star</b></td><td>зірка: +1, коли торкнешся</td></tr>
+        <tr><td><b>Danger</b></td><td>небезпека: торкнувся — програв</td></tr>
+        <tr><td><b>Boost</b></td><td>прискорення на 3 секунди</td></tr>
+        <tr><td><b>Finish</b></td><td>перемога, якщо зірок досить</td></tr>
+      </table>
+      <p>Теги ти вже знаєш з <a href="../urok-10/">уроку 10</a>: один скрипт керує всіма деталями з тегом. Хочеш 20 пасток — просто скопіюй деталь 20 разів.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-1" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 1 з 8 · 7 хв · Зошит</p>
+      <h3>Придумай ідею</h3>
+      <p>Заповни в зошиті <b>картку гри</b> й намалюй план рівня: вигляд згори.</p>
+      <table class="keys">
+        <tr><td>Назва</td><td>…</td></tr>
+        <tr><td>Жанр</td><td>паркур / збирач / виживання</td></tr>
+        <tr><td>Де це?</td><td>…</td></tr>
+        <tr><td>Мета</td><td>«Гравець має …»</td></tr>
+        <tr><td>Що заважає?</td><td>…</td></tr>
+      </table>
+      <p class="note">Мету можна сказати <b>одним реченням</b>? Тоді ідея готова.</p>
+    </div>
+    <div class="media">
+      <h3>Кубик ідей</h3>
+      <p>Немає ідеї? Кидай, доки не сподобається. Можна змінити що завгодно.</p>
+      <div class="dice" aria-live="polite">
+        <div><span>Жанр</span><b id="d-genre">Паркур</b></div>
+        <div><span>Де</span><b id="d-place">на дахах міста</b></div>
+        <div><span>Небезпека</span><b id="d-danger">калюжі лави</b></div>
+        <div><span>Родзинка</span><b id="d-twist">усе величезне, а ти маленький</b></div>
+      </div>
+      <button class="roll" type="button" id="roll">Кинути кубик</button>
+    </div>
+  </div>
+</section>
+
+<section id="krok-2" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 2 з 8 · 3 хв · Script, частина 1</p>
+      <h3>Рушій: налаштування</h3>
+      <ol class="chips"><li>New → Baseplate, <kbd>Ctrl</kbd> + <kbd>S</kbd></li><li><b>ServerScriptService</b> → <b>+</b> → <b>Script</b> → <b>GameKit</b></li><li>Видали <code>print</code> і встав частину 1</li></ol>
+      <div class="code"><div class="code-bar"><span>Script · частина 1</span><button class="copy" type="button" id="copy-kit1">Копіювати</button></div><pre><code>-- Рушій гри: теги оживляють деталі
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+
+-- НАЛАШТУВАННЯ: міняй тут!
+local GAME_TIME = 60   -- секунд на раунд
+local GOAL = 1         -- скільки зірок треба зібрати
+local SURVIVE = false  -- true: перемагає той, хто дожив до кінця
+
+workspace:SetAttribute("Goal", GOAL)
+
+local function onTouch(tag, action)
+	for _, part in CollectionService:GetTagged(tag) do
+		part.Touched:Connect(function(hit)
+			local player = Players:GetPlayerFromCharacter(hit.Parent)
+			if player and player:GetAttribute("Result") == "" then
+				action(player, part, hit.Parent.Humanoid)
+			end
+		end)
+	end
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>GameKit у редакторі</figcaption><img src="media/ED_KIT.png" alt="Редактор скриптів: GameKit — налаштування GAME_TIME, GOAL, SURVIVE, функція onTouch і початок тегів Star та Danger" loading="lazy"></figure>
+      <ul class="explain">
+        <li>Три налаштування — і жанр уже інший. Решту коду міняти не треба</li>
+        <li><code>onTouch(тег, дія)</code> — наша власна команда: «коли торкнуться деталі з тегом, зроби це»</li>
+        <li><b>Result</b> порожній (<code>""</code>) — гравець ще грає</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-3" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 3 з 8 · 3 хв · Script, частина 2</p>
+      <h3>Чотири теги</h3>
+      <div class="code"><div class="code-bar"><span>Script · частина 2 — під частиною 1</span><button class="copy" type="button" id="copy-kit2">Копіювати</button></div><pre><code>onTouch("Star", function(player, part)
+	if part.Transparency == 0 then
+		part.Transparency = 1
+		player:SetAttribute("Stars", player:GetAttribute("Stars") + 1)
+	end
+end)
+
+onTouch("Danger", function(player, part, humanoid)
+	if humanoid.Parent:FindFirstChild("ForceField") then
+		return
+	end
+	if SURVIVE then
+		player:SetAttribute("Result", "lose")
+	end
+	humanoid.Health = 0
+end)
+
+onTouch("Boost", function(player, part, humanoid)
+	humanoid.WalkSpeed = 32
+	task.wait(3)
+	humanoid.WalkSpeed = 16
+end)
+
+onTouch("Finish", function(player)
+	if player:GetAttribute("Stars") >= GOAL then
+		player:SetAttribute("Result", "win")
+	end
+end)</code></pre></div>
+    </div>
+    <div class="media">
+      <table class="keys">
+        <tr><td><b>Star</b></td><td>зірка зникає, гравцеві +1</td></tr>
+        <tr><td><b>Danger</b></td><td>гравець гине й починає зі старту. У <b>виживанні</b> це програш усього раунду</td></tr>
+        <tr><td><b>Boost</b></td><td>швидкість 32 замість 16 на 3 секунди</td></tr>
+        <tr><td><b>Finish</b></td><td>зірок не менше за <code>GOAL</code>? Перемога!</td></tr>
+      </table>
+      <ul class="explain">
+        <li><b>ForceField</b> — прозорий щит, який гравець може мати одразу після появи. Поки він є, небезпека не діє</li>
+        <li>Усі чотири теги написані <b>однаково</b>: назва тегу → що зробити. Свій тег додаси так само (бонус 3)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-4" class="block step tight">
+  <p class="pill">Крок 4 з 8 · 4 хв · Script, частини 3 і 4</p>
+  <h3>Раунд</h3>
+  <p>Встав обидві частини одну за одною <b>під</b> частиною 2. Це ігровий цикл з <a href="../urok-17/">уроку 17</a>: почати → рахувати час → підбити підсумок → знову.</p>
+  <div class="two code-side">
+    <div class="text">
+      <div class="code"><div class="code-bar"><span>Script · частина 3</span><button class="copy" type="button" id="copy-kit3">Копіювати</button></div><pre><code>local function everyoneDone()
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Result") == "" then
+			return false
+		end
+	end
+	return true
+end
+
+while true do
+	for _, star in CollectionService:GetTagged("Star") do
+		star.Transparency = 0
+	end
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("Stars", 0)
+		player:SetAttribute("Result", "")
+		player:LoadCharacterAsync()
+	end</code></pre></div>
+    </div>
+    <div class="media">
+      <div class="code"><div class="code-bar"><span>Script · частина 4</span><button class="copy" type="button" id="copy-kit4">Копіювати</button></div><pre><code>	for t = GAME_TIME, 1, -1 do
+		workspace:SetAttribute("TimeLeft", t)
+		task.wait(1)
+		if everyoneDone() then
+			break
+		end
+	end
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Result") == "" then
+			player:SetAttribute("Result", if SURVIVE then "win" else "lose")
+		end
+	end
+	task.wait(4)
+end</code></pre></div>
+      <ul class="explain">
+        <li><code>LoadCharacterAsync()</code> — поставити гравця на старт заново</li>
+        <li><code>break</code> — вийти з циклу раніше: усі вже дограли</li>
+        <li>Час вийшов: у виживанні це <b>перемога</b>, в інших жанрах — <b>програш</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="krok-5" class="block step tight">
+  <div class="two code-side">
+    <div class="text">
+      <p class="pill">Крок 5 з 8 · 8 хв · LocalScript</p>
+      <h3>Табличка</h3>
+      <ol class="chips"><li><b>StarterGui</b> → <b>ScreenGui</b> → <b>KitGui</b>, ResetOnSpawn ☐</li><li>У ньому два <b>TextLabel</b>: <b>InfoLabel</b> і <b>ResultLabel</b></li><li>KitGui → <b>+</b> → <b>LocalScript</b> → <b>KitHUD</b></li></ol>
+      <div class="code"><div class="code-bar"><span>LocalScript</span><button class="copy" type="button" id="copy-hud">Копіювати</button></div><pre><code>-- Табличка: час, зірки й результат
+local player = game.Players.LocalPlayer
+local info = script.Parent.InfoLabel
+local result = script.Parent.ResultLabel
+
+local function update()
+	local text = "Час: " .. (workspace:GetAttribute("TimeLeft") or 0)
+	local goal = workspace:GetAttribute("Goal") or 0
+	if goal > 0 then
+		text ..= "   Зірки: " .. (player:GetAttribute("Stars") or 0) .. "/" .. goal
+	end
+	info.Text = text
+	local r = player:GetAttribute("Result")
+	result.Visible = r == "win" or r == "lose"
+	result.Text = if r == "win" then "Перемога!" else "Спробуй ще раз"
+end
+
+workspace.AttributeChanged:Connect(update)
+player.AttributeChanged:Connect(update)
+update()</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Explorer: GameKit і KitGui</figcaption><img src="media/EX_SCRIPTS.png" alt="Explorer: ServerScriptService зі скриптом GameKit; StarterGui з KitGui, у якому KitHUD, InfoLabel і ResultLabel" loading="lazy"></figure>
+      <table class="keys">
+        <tr><td><b>InfoLabel</b></td><td>AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 12}</b> · Size <b>{0, 420}, {0, 56}</b></td></tr>
+        <tr><td><b>ResultLabel</b></td><td>AnchorPoint <b>0.5, 0</b> · Position <b>{0.5, 0}, {0, 80}</b> · Size <b>{0, 420}, {0, 70}</b></td></tr>
+        <tr><td>Обом</td><td>темний фон · TextScaled ✓ · FontFace <b>Montserrat</b> Bold · UICorner</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="krok-6" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 6 з 8 · 5 хв</p>
+      <h3>Полігон: оживи 4 деталі</h3>
+      <ol class="chips"><li>Workspace → Folder <b>Level</b>, перетягни туди <b>SpawnLocation</b>, Duration <b>0</b></li><li>Чотири Part: <b>Star</b>, <b>Danger</b>, <b>Boost</b>, <b>Finish</b> — Neon, Anchored ✓, CanCollide ☐</li><li>Кожній: Properties → унизу <b>Tags</b> → <b>+</b> → такий самий тег</li><li><kbd>F5</kbd> — торкнися всіх по черзі</li></ol>
+      <p class="callout warn">Рушій дивиться на <b>тег</b>, а не на ім’я. Тег пиши з великої літери: <b>Star</b>, а не star.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Червона вбиває, синя прискорює, жовті ведуть до перемоги</figcaption><img src="media/TEST.gif" alt="Сірий майданчик із чотирма деталями: гравець торкається червоної й повертається на старт, потім біжить через синю, збирає зірку, лічильник стає 1/1, торкається фінішу — Перемога!" loading="lazy" style="max-height:330px;width:auto"></figure>
+      <figure class="shot"><figcaption>Папка Level і тег у Properties</figcaption><img src="media/EX_TAGS.png" alt="Explorer: папка Level з SpawnLocation, Boost, Danger, Finish, Star; праворуч Properties деталі Danger, у розділі Tags — Danger" loading="lazy" style="max-height:270px;width:auto"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="krok-7" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 з 8 · 25 хв · Головна частина</p>
+      <h3>Обери ОДИН жанр</h3>
+      <p>Усе працює? Тепер зміни три налаштування вгорі <b>GameKit</b> і будуй свій рівень:</p>
+      <ol class="chips"><li><b>10 хв</b> — сірий прототип за твоїм планом</li><li><b>5 хв</b> — пограй і виправ</li><li><b>10 хв</b> — добудуй решту рівня</li></ol>
+      <p class="note">Деталі з полігону не викидай: переставляй їх і копіюй (<kbd>Ctrl</kbd> + <kbd>D</kbd>) — тег копіюється разом із деталлю.</p>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Жанр</th><th>GAME_TIME</th><th>GOAL</th><th>SURVIVE</th><th>Потрібні теги</th></tr>
+        <tr><td><a href="#parkur"><b>Паркур</b></a></td><td><code>60</code></td><td><code>0</code></td><td><code>false</code></td><td>Danger, Finish</td></tr>
+        <tr><td><a href="#zbyrach"><b>Збирач</b></a></td><td><code>60</code></td><td><code>5</code></td><td><code>false</code></td><td>Star, Danger, Boost, Finish</td></tr>
+        <tr><td><a href="#vyzhyvannya"><b>Виживання</b></a></td><td><code>30</code></td><td><code>0</code></td><td><code>true</code></td><td>Danger</td></tr>
+      </table>
+      <p class="callout info"><b>GOAL</b> — скільки зірок стоїть на рівні. Поставив 7 зірок — пиши <code>7</code>. Більше, ніж є, не можна: перемогти буде неможливо!</p>
+    </div>
+  </div>
+</section>
+
+<section id="parkur" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 · Варіант А</p>
+      <h3>Паркур</h3>
+      <ol class="chips"><li>Старт: Part <b>16, 2, 14</b> на висоті <b>10</b>, на ньому SpawnLocation</li><li>Острівці: Part <b>8, 2, 8</b>, між ними <b>3–5</b> студів порожнечі</li><li>Унизу величезна деталь <b>260, 1, 260</b> з тегом <b>Danger</b>: упав — на старт</li><li>Червоні смуги <b>9, 1.4, 1.4</b>, тег <b>Danger</b></li><li>На останньому острівці — <b>Finish</b></li></ol>
+      <p class="note">Гравець стрибає вгору приблизно на 7 студів. Щоб було зручно, став кожен наступний острівець вище лише на <b>1–2</b>.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Приклад: «Хмарна стежка»</figcaption><img src="media/OBBY.gif" alt="Паркур на зелених острівцях серед хмар: прості стрибки, дві червоні смуги, фініш під золотою аркою, напис Перемога!" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zbyrach" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 · Варіант Б</p>
+      <h3>Збирач</h3>
+      <ol class="chips"><li>Підлога <b>84, 1, 84</b> і стіни навколо, висота <b>5</b></li><li>Кілька стін усередині — щоб зірок не було видно одразу</li><li><b>5</b> зірок: Part <b>3, 3, 3</b>, тег <b>Star</b>, у різних кутках</li><li>Червоні пастки <b>біля</b> зірок, тег <b>Danger</b></li><li><b>Boost</b> біля старту, <b>Finish</b> — у протилежному кінці</li></ol>
+      <p class="note">Найцікавіша зірка — та, яку видно, але до якої треба здогадатися, як дійти.</p>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Приклад: «Зоряний сад»</figcaption><img src="media/COLLECT.gif" alt="Вигляд згори: гравець бігає лабіринтом із живоплоту, оминає червоні пастки, лічильник зірок росте від 0/5 до 5/5, потім гравець добігає до воріт — Перемога!" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vyzhyvannya" class="block step tight">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 7 · Варіант В</p>
+      <h3>Виживання</h3>
+      <ol class="chips"><li>Арена: Part, Shape <b>Cylinder</b>, Size <b>3, 56, 56</b>, Orientation <b>0, 0, 90</b>, Position <b>0, 10.5, 0</b></li><li><b>SpawnLocation</b> на арені, Duration <b>3</b> — щит на 3 секунди</li><li>Балка <b>Beam</b>: <b>54, 1.6, 1.6</b>, Position <b>0, 13, 0</b>, тег <b>Danger</b>, CanCollide ☐</li><li>Унизу деталь <b>260, 1, 260</b>, тег <b>Danger</b></li><li>У Beam → <b>+</b> → <b>Script</b> → <b>Spin</b></li></ol>
+      <div class="code"><div class="code-bar"><span>Script Spin</span><button class="copy" type="button" id="copy-spin">Копіювати</button></div><pre><code>-- Балка крутиться по колу
+local part = script.Parent
+while true do
+	part.CFrame *= CFrame.Angles(0, math.rad(1.5), 0)
+	task.wait()
+end</code></pre></div>
+    </div>
+    <div class="media">
+      <figure class="shot"><figcaption>Приклад: «Крижане коло»</figcaption><img src="media/SURVIVE.gif" alt="Крижана арена посеред води: червона балка обертається, гравець перестрибує її щоразу, коли вона наближається; час доходить до кінця — Перемога!" loading="lazy"></figure>
+      <p class="note">Заважко? Постав <code>math.rad(1)</code>. Залегко? Додай другу балку, яка крутиться в інший бік: <code>math.rad(-1)</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="krok-8" class="block step">
+  <div class="two">
+    <div class="text">
+      <p class="pill">Крок 8 з 8 · 10 хв + плейтест 15 хв</p>
+      <h3>Краса й плейтест</h3>
+      <ol class="chips"><li>Прикрась: матеріали, 2–3 головні кольори, дерева, небо (<b>Lighting</b> → ClockTime)</li><li>Поміняйся місцями із сусідом: він грає у твою гру, ти — в його</li><li><b>Мовчи й дивись!</b> Не підказуй — справжні гравці теж будуть самі</li><li>Запитай і запиши відповіді</li><li>Виправ <b>одну</b> найважливішу річ, <kbd>Ctrl</kbd> + <kbd>S</kbd></li></ol>
+    </div>
+    <div class="media">
+      <table class="props">
+        <tr><th>Запитай друга</th><th>Що це означає</th></tr>
+        <tr><td>«Що тут треба робити?»</td><td>Не зрозумів — мету не видно. Зроби фініш яскравішим або додай табличку</td></tr>
+        <tr><td>«Де було найважче?»</td><td>Програв там 5 разів — зроби це місце легшим</td></tr>
+        <tr><td>«Де було нудно?»</td><td>Прибери порожнє місце або постав там зірку</td></tr>
+        <tr><td>«Хочеш ще раз?»</td><td>«Так!» — гра вдалася</td></tr>
+      </table>
+      <ul class="check">
+        <li>Гру <b>можна</b> пройти — я сам її пройшов</li>
+        <li>Мета зрозуміла без пояснень</li>
+        <li>Небезпечне — червоне, його видно здалеку</li>
+        <li>Є початок, перемога і програш</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pomylky" class="block">
+  <p class="eyebrow">Мисливці на баги</p>
+  <h2>Щось не працює? Перевір!</h2>
+  <table class="props">
+    <tr><th>Проблема</th><th>Що зробити</th></tr>
+    <tr><td>Деталь не реагує на дотик</td><td>Тег написано точно: <b>Star</b>, <b>Danger</b>, <b>Boost</b>, <b>Finish</b>; CanTouch ✓. Тег додано <b>до</b> запуску гри</td></tr>
+    <tr><td>На фініші нічого не стається</td><td>Зірок менше, ніж <code>GOAL</code>. У паркурі без зірок <code>GOAL = 0</code></td></tr>
+    <tr><td>Нічого не працює, в Output червоне</td><td>Чотири частини GameKit вставлено <b>по порядку</b>: 1 → 2 → 3 → 4, кожну один раз</td></tr>
+    <tr><td>Гину одразу після появи</td><td>SpawnLocation не торкається Danger; у виживанні його Duration <b>3</b></td></tr>
+    <tr><td>Дожив до кінця, а пише «Спробуй ще раз»</td><td>Для виживання <code>SURVIVE = true</code></td></tr>
+    <tr><td>Не можу дострибнути</td><td>Зменш відстань до <b>3–5</b> студів, а висоту — до <b>1–2</b></td></tr>
+    <tr><td>Квадратики замість букв</td><td>FontFace — <b>Montserrat</b>: деякі шрифти не мають української</td></tr>
+  </table>
+</section>
+
+<section id="bonus" class="block">
+  <p class="eyebrow">Для тих, хто вже все зробив</p>
+  <h2>Бонусні виклики</h2>
+  <div class="levels">
+    <div class="level"><p class="lvl l1">Рівень 1 · легко</p>
+      <p><b>Змішай жанри:</b> постав 3 зірки на паркурі, <code>GOAL = 3</code>. Тепер треба і стрибати, і збирати!</p>
+      <p><b>Короткий шлях:</b> зроби другу дорогу до фінішу — коротшу, але небезпечнішу</p></div>
+    <div class="level"><p class="lvl l2">Рівень 2 · середньо</p>
+      <p><b>Балка прискорюється</b> до кінця раунду: у Spin заміни рядок <code>part.CFrame *= …</code> на два</p>
+      <div class="code"><div class="code-bar"><span>Рядки</span><button class="copy" type="button" id="copy-faster">Копіювати</button></div><pre><code>	local t = workspace:GetAttribute("TimeLeft") or 30
+	part.CFrame *= CFrame.Angles(0, math.rad(1 + (30 - t) / 20), 0)</code></pre></div></div>
+    <div class="level"><p class="lvl l3">Рівень 3 · складно</p>
+      <p><b>Власний тег HighJump</b> — суперстрибок на 3 секунди. Встав у GameKit <b>перед</b> <code>local function everyoneDone()</code></p>
+      <div class="code"><div class="code-bar"><span>Новий тег</span><button class="copy" type="button" id="copy-jump">Копіювати</button></div><pre><code>onTouch("HighJump", function(player, part, humanoid)
+	humanoid.JumpHeight = 25
+	task.wait(3)
+	humanoid.JumpHeight = 7.2
+end)</code></pre></div></div>
+  </div>
+</section>
+
+<section id="pidsumok" class="block dark">
+  <p class="eyebrow">Підсумок</p>
+  <h2>Сьогодні ти навчився</h2>
+  <ul class="tags"><li>Мета, правила, виклик, нагорода</li><li>Жанр і тема</li><li>Сірий прототип</li><li>Сходинки складності</li><li>Чесні пастки</li><li>Рушій на тегах</li><li>Власна функція onTouch</li><li>Плейтест із другом</li></ul>
+  <p><b>Збережи свою гру!</b> Це вже не вправа з уроку, а твій власний проєкт. Дай пограти ще двом людям і запиши, що їм сподобалося.</p>
+</section>
+
+</main>
+</div>
+<footer class="wrap foot"><p>Курс «Створюємо ігри в Roblox Studio» · Урок 19. Рушій, усі три приклади ігор і бонусний код перевірено в Roblox Studio.</p></footer>
+<script src="../copy.js?v=3"></script>
+<script src="../nav.js?v=2"></script>
+<script>
+// Кубик ідей
+(function () {
+  var ideas = {
+    genre: ["Паркур", "Збирач", "Виживання"],
+    place: ["на дахах міста", "у хмарах", "на велетенській кухні", "у космосі", "на дні океану", "у джунглях", "в країні солодощів", "у замку привидів", "на вулкані", "у зимовому лісі", "у шкільному рюкзаку", "на піратському кораблі"],
+    danger: ["калюжі лави", "колючі кущі", "лазерні промені", "гострі бурульки", "отруйний туман", "балка, що крутиться", "липке варення", "електричні дроти", "гарячі сковорідки", "чорна діра"],
+    twist: ["усе величезне, а ти маленький", "на рівні є секретна кімната", "дорога щоразу вужчає", "є короткий, але небезпечний шлях", "усе лише двох кольорів", "рівень іде по спіралі вгору", "надворі ніч, світяться лише зірки", "фініш видно з самого початку", "час дуже короткий, але є прискорення"]
+  };
+  document.getElementById("roll").addEventListener("click", function () {
+    Object.keys(ideas).forEach(function (k) {
+      var el = document.getElementById("d-" + k), list = ideas[k], next;
+      do { next = list[Math.floor(Math.random() * list.length)]; } while (next === el.textContent);
+      el.textContent = next;
+    });
+  });
+})();
+</script>
+</body>
+</html>
